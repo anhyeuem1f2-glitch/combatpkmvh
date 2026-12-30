@@ -1,25 +1,27 @@
-HƯỚNG DẪN CÀI ĐẶT BẢN VIỆT HÓA POKEMON-BATTLE-NEW (ĐỢT 4 - OVERLAY v4)
-======================================================================
-Gói này chứa toàn bộ 55 tệp đã Việt hóa (cộng dồn Đợt 1 + 2 + 3 + 4), giữ nguyên cấu trúc thư mục của repo gốc.
+=== HƯỚNG DẪN CÀI ĐẶT BẢN VIỆT HÓA POKEMON-BATTLE-NEW (OVERLAY V5) ===
 
-CÁCH PUSH LÊN GITHUB REPO CỦA BẠN (combatpkmvh):
+Gói này là bản gộp đầy đủ (tích lũy từ Đợt 1 đến Đợt 5) gồm 65 file đã được Việt hóa và kiểm tra cú pháp 100%, giữ nguyên cấu trúc thư mục gốc của repo hongshengh4-cmd/pokemon-battle-new.
+
+--- CÁCH PUSH LÊN GITHUB REPO CỦA BẠN (combatpkmvh) TRÊN WINDOWS CMD ---
+
 1. Giải nén toàn bộ file ZIP này vào một thư mục trên máy (ví dụ: D:\combatpkmvh).
-2. Mở Command Prompt (cmd) và chạy từng lệnh:
+2. Mở Command Prompt (cmd) và chạy các lệnh sau:
 
    cd /d D:\combatpkmvh
-   git init -b main
-   git add .
-   git commit -m "Viet hoa pokemon-battle-new dot 4 (55 files)"
+   git init
+   git branch -M main
    git remote add origin https://github.com/anhyeuem1f2-glitch/combatpkmvh.git
-   git push origin main
+   git add .
+   git commit -m "Viet hoa Pokemon Battle New - Wave 5"
+   git push -u origin main
 
-(Nếu thư mục đã từng git init/remote trước đó rồi, chỉ cần giải nén đè vào thư mục đó rồi chạy:
+(Nếu thư mục đã khởi tạo git và đã có sẵn remote origin từ các đợt trước, bạn chỉ cần giải nén ghi đè vào thư mục đó rồi chạy:
    cd /d D:\combatpkmvh
    git add .
-   git commit -m "Cap nhat Viet hoa dot 4"
+   git commit -m "Cap nhat Viet hoa Wave 5"
    git push origin main
 )
 
-LƯU Ý QUAN TRỌNG:
-- Gói này là gói overlay (chỉ gồm các tệp đã Việt hóa + cấu trúc thư mục chuẩn).
-- Để web chạy đầy đủ không thiếu ảnh sprite/engine của repo gốc, bạn nên Fork repo gốc trên GitHub rồi giải nén đè gói này lên nhánh main của repo đã fork.
+--- LƯU Ý QUAN TRỌNG ---
+- Đây là gói overlay chỉ chứa các file đã Việt hóa. Để chạy độc lập trên GitHub Pages (https://anhyeuem1f2-glitch.github.io/combatpkmvh/), repo của bạn cần có cả các file ảnh/assets/engine chưa đổi từ repo gốc (hoặc ghi đè gói này lên bản clone của repo gốc rồi push).
+- Toàn bộ tên Pokémon, Chiêu thức, Đặc tính, Vật phẩm đã được chuẩn hóa sang tên tiếng Anh quốc tế; Hệ, Tính cách, Mô tả chiêu thức (951/951), Nhật ký chiến đấu, Giao diện, Trình đọc truyện và Kịch bản mở màn đã được Việt hóa.

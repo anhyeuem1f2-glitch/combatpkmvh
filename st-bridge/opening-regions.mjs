@@ -7,7 +7,7 @@ export const OPENING_FIX = 'opening-fix-v2';
 export const TYPE_COLOR = {草: '#3fa65a', 毒: '#9b4fc0', 火: '#ef6a2a', 水: '#3a86e8', 电: '#e6b400', 一般: '#9a9a7c', 飞行: '#7f8ff0', 冰: '#4fb8c8', 格斗: '#c2452f', 地面: '#c79a45', 超能力: '#e8558a', 虫: '#8fa81f', 岩石: '#a8923a', 幽灵: '#6b56a0', 龙: '#5a45e0', 恶: '#5a4a44', 钢: '#8e8ea8', 妖精: '#e58fc0'};
 export const TYPE_SOFT = {草: '#5fbf7f', 毒: '#b48ad6', 火: '#ff8a4c', 水: '#4aa8ff', 电: '#ffcc33', 一般: '#c9a36b', 飞行: '#8fa7ff', 冰: '#7fd3e0', 格斗: '#e07a5f', 地面: '#d9b36a', 超能力: '#f58fb0', 虫: '#a8c84a', 岩石: '#c4ad5a', 幽灵: '#8f7ac4', 龙: '#7f6cf0', 恶: '#8a7a74', 钢: '#a9a9c4', 妖精: '#f0a8d0'};
 export const GEN_ZH = ['', 'Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos', 'Alola', 'Galar', 'Paldea'];
-export const BAN_LABEL = {传说: 'Pokémon Huyền Thoại', 幻: 'Pokémon Ảo Ảnh', 究极异兽: 'Ultra Beast', 悖谬: 'Pokémon Nghịch Lý'};
+export const BAN_LABEL = {传说: 'Pokémon Huyền Thoại', 幻: 'Pokémon Huyễn Ảo', 究极异兽: 'Ultra Beast', 悖谬: 'Pokémon Paradox', 'Huyền Thoại': 'Pokémon Huyền Thoại', 'Huyễn Ảo': 'Pokémon Huyễn Ảo', 'Ultra Beast': 'Ultra Beast', 'Paradox': 'Pokémon Paradox'};
 
 /* ---------- 地区 ---------- */
 export const REGIONS = {
@@ -69,64 +69,64 @@ const meetTime = r => r.date + ' ' + (r.meet || '07:00');
 /* 任选开局的蛋是在哪里孵化的（清晨）。同行模式在城都 / 丰缘的开场在研究所，孵化地点仍是家里。 */
 export function eggPlace({region, mode, hometown}) {
   const k = normalizeRegion(region);
-  if (mode === '小智模式' && k === '丰缘') return '前往未白镇的渡轮·船舱';
-  return `${homeOf({region: k, mode, hometown})}·家中卧室`;
+  if (mode === '小智模式' && k === '丰缘') return 'Khoang tàu phà tới Thị trấn Littleroot';
+  return `${homeOf({region: k, mode, hometown})} · Phòng ngủ tại nhà`;
 }
 
 /* 每种“地区 × 模式”在模式卡上显示的时间、地点、说明 */
 export function modeInfo(region, mode) {
   const k = normalizeRegion(region), r = REGIONS[k], time = r.date + ' 07:00';
-  if (mode === '同行模式') return {time: meetTime(r), loc: `${r.town}·${r.lab}`, desc: k === '关都' ? '你是同一天从真新镇出发的新人训练家。小智、小霞、小刚都是 NPC，可以同行，也可以各走各的路。'
-    : k === '城都' ? '你是今天在空木博士研究所领到伙伴的新人训练家。开场就是小智、小霞、小刚赶到研究所的那个下午；可以同行，也可以各走各的路。'
-    : '你是今天在小田卷博士研究所领到伙伴的新人训练家。开场就是小田卷博士把小智和发烧的皮卡丘带回研究所的那个上午，小遥也在今天领取伙伴；可以同行，也可以各走各的路。'};
-  if (mode === '小智模式') return k === '关都' ? {time, loc: '真新镇·家中', desc: '你扮演小智的位置，从家中的清晨开始。皮卡丘先预登记，到研究所的节点由你确认领取，不会提前进入队伍。'}
-    : k === '城都' ? {time, loc: '若叶镇郊外·浓雾森林', desc: '你站在小智的位置，从前往若叶镇的这一天继续。皮卡丘和原作此时的伙伴按剧情进度写入队伍。'}
-    : {time, loc: '未白镇·码头', desc: '你站在小智的位置，只带着皮卡丘抵达丰缘；其余伙伴留在大木研究所。'};
-  return {time, loc: `${r.town}·${r.lab}后院`, desc: `你是${k}的一名训练家，自由旅行。动画主线剧情全部关闭，不会触发任何主线事件；原作人物只在你主动遇到时出现。`};
+  if (mode === '同行模式') return {time: meetTime(r), loc: `${r.town}·${r.lab}`, desc: k === '关都' ? 'Bạn là Huấn Luyện Viên tân thủ xuất phát từ Thị trấn Pallet trong cùng ngày. Ash, Misty và Brock là NPC — bạn có thể đồng hành hoặc tự đi con đường riêng.'
+    : k === '城都' ? 'Bạn là Huấn Luyện Viên tân thủ nhận đồng hành tại Viện Nghiên Cứu Giáo sư Elm hôm nay. Mở màn đúng buổi chiều Ash, Misty và Brock chạy tới viện; bạn có thể đồng hành hoặc tự đi con đường riêng.'
+    : 'Bạn là Huấn Luyện Viên tân thủ nhận đồng hành tại Viện Nghiên Cứu Giáo sư Birch hôm nay. Mở màn đúng buổi sáng Giáo sư Birch đưa Ash và Pikachu đang sốt về viện, May cũng nhận đồng hành trong ngày này; bạn có thể đồng hành hoặc tự đi riêng.'};
+  if (mode === '小智模式') return k === '关都' ? {time, loc: 'Thị trấn Pallet · Tại nhà', desc: 'Bạn vào vai Ash, bắt đầu từ buổi sáng tại nhà. Pikachu được đăng ký trước và chỉ chính thức vào đội khi bạn tới Viện Nghiên Cứu xác nhận nhận.'}
+    : k === '城都' ? {time, loc: 'Ngoại ô Thị trấn New Bark · Rừng Sương Mù', desc: 'Bạn vào vai Ash, tiếp nối hành trình từ ngày tiến vào Thị trấn New Bark. Pikachu và các đồng hành nguyên tác thời điểm này được ghi sẵn vào đội theo tiến độ cốt truyện.'}
+    : {time, loc: 'Thị trấn Littleroot · Bến cảng', desc: 'Bạn vào vai Ash, chỉ mang theo Pikachu đặt chân tới vùng Hoenn; các đồng hành khác gửi lại Viện Nghiên Cứu Giáo sư Oak.'};
+  return {time, loc: `${r.town} · Sân sau ${r.lab}`, desc: `Bạn là Huấn Luyện Viên tự do chu du vùng ${r.en}. Toàn bộ cốt truyện chính anime đều tắt, không tự kích hoạt sự kiện chính; nhân vật nguyên tác chỉ xuất hiện khi bạn chủ động gặp.`};
 }
 
 // 城都 / 丰缘同行开场里遇到小智的那一句（不写“少年”：同行的小智可以设成智子）
-const JOHTO_MEET = '大门被推开，一位肩上趴着皮卡丘的训练家带着两位同伴走了进来。听空木博士说完经过，那位训练家立刻开口：“博士，交给我们，我们帮君莎小姐把小锯鳄夺回来！”';
-const HOENN_MEET = '“快，把它放到这台仪器上！”博士一边启动仪器一边喊。那位训练家抬头看见了你，又立刻低下头去安抚怀里的皮卡丘。';
+const JOHTO_MEET = 'Cánh cửa bật mở, một Huấn Luyện Viên có Pikachu nằm trên vai cùng hai người bạn bước vào. Nghe Giáo sư Elm kể xong sự việc, người đó lập tức lên tiếng: "Giáo sư cứ giao cho bọn cháu, bọn cháu sẽ giúp Cảnh sát Jenny giành lại Totodile!"';
+const HOENN_MEET = '"Nhanh lên, đặt nó lên chiếc máy này!" Giáo sư vừa khởi động thiết bị vừa hô lớn. Người Huấn Luyện Viên kia ngẩng đầu nhìn thấy bạn, rồi lại vội cúi xuống dỗ dành chú Pikachu trong lòng.';
 /* 开场：时间、地点、一段开场白（确认页的预告；第一条回复从这里写起） */
 export function openingScene({region, mode, way, partner, hometown}) {
-  const k = normalizeRegion(region), r = REGIONS[k], p = partner || '宝可梦', d = shortDate(r), info = modeInfo(k, mode), time = r.date + ' 07:00';
+  const k = normalizeRegion(region), r = REGIONS[k], p = partner || 'Pokémon', d = shortDate(r), info = modeInfo(k, mode), time = r.date + ' 07:00';
   if (isEggStart(mode, way)) {
     const ash = mode === '小智模式', h = homeOf({region: k, mode, hometown});
     // opening-fix-v2：城都 / 丰缘的同行模式——蛋在清晨孵化，开场接在研究所、小智到达的时候
-    if (!ash && k !== '关都') return {art: r.img, title: '蛋孵化的那一天', time: meetTime(r), loc: `${r.town}·${r.lab}`,
-      text: k === '城都' ? [`${d}，${r.meetZh}。今天清晨，你照看了很久的那颗蛋在${h}家中的卧室里孵化了——${p}第一眼看见的就是你。`,
-          `下午你带着${p}来到空木博士研究所办出发的手续，可研究所里已经乱成一团：培育箱里留给明天那批新人的三只宝可梦，小锯鳄不见了。乔伊小姐在帮忙清点，君莎小姐守在门外。`,
+    if (!ash && k !== '关都') return {art: r.img, title: 'Ngày Trứng Nở', time: meetTime(r), loc: `${r.town}·${r.lab}`,
+      text: k === '城都' ? [`${d}. Sáng sớm hôm nay, quả trứng bạn chăm sóc bấy lâu đã nở trong phòng ngủ tại ${h} — người đầu tiên ${p} nhìn thấy chính là bạn.`,
+          `Buổi chiều bạn đưa ${p} tới Viện Nghiên Cứu Giáo sư Elm làm thủ tục xuất phát, nhưng cả viện đang rối tung lên: trong ba Pokémon tân thủ để dành cho ngày mai trong lồng ấp, Totodile đã biến mất. Y tá Joy đang phụ kiểm đếm, còn Cảnh sát Jenny đứng canh ngoài cửa.`,
           JOHTO_MEET]
-        : [`${d}，${r.meetZh}。今天清晨，你照看了很久的那颗蛋在${h}家中的卧室里孵化了——${p}第一眼看见的就是你。`,
-          `你带着${p}来到小田卷博士研究所办出发的手续，助手说博士一早就出门做野外调查了。话音刚落，门外传来越野车急刹的声音：小田卷博士冲进研究所，身后跟着一个从码头赶来的训练家，怀里抱着一只发着高烧、浑身迸出电火花的皮卡丘。`,
+        : [`${d}. Sáng sớm hôm nay, quả trứng bạn chăm sóc bấy lâu đã nở trong phòng ngủ tại ${h} — người đầu tiên ${p} nhìn thấy chính là bạn.`,
+          `Bạn đưa ${p} tới Viện Nghiên Cứu Giáo sư Birch làm thủ tục xuất phát, trợ lý nói giáo sư đã ra ngoài khảo sát thực địa từ sớm. Vừa dứt lời, bên ngoài vang lên tiếng phanh gấp của xe địa hình: Giáo sư Birch lao vào viện, theo sau là một Huấn Luyện Viên vừa chạy từ bến cảng tới, ôm trong lòng chú Pikachu đang sốt cao và bắn ra tia điện khắp người.`,
           HOENN_MEET]};
-    if (ash && k === '丰缘') return {art: 'start-egg', title: '蛋孵化的早晨', time, loc: '前往未白镇的渡轮·船舱',
-      text: [`${d}，清晨七点。渡轮的舷窗外，未白镇的海岸线已经出现在远处。`,
-        '床头的孵化器里，那颗你带上船的宝可梦蛋忽然亮了起来——“咔”，蛋壳上裂开了第一道缝。',
-        `光散去之后，一只${p}坐在碎蛋壳中间，眨了眨眼睛，第一眼看见的就是你。`,
-        '皮卡丘蜷在毯子里，脸颊烫得厉害。船就要靠岸了，接下来怎么做，由你决定。']};
-    const mom = ash ? '花子' : '妈妈';
-    const tail = ash ? (k === '关都' ? '今天是去大木研究所领取宝可梦的日子——而你，已经有了第一位伙伴。' : `今天是动身前往${k}的日子。`) : `今天是${r.town}的新人训练家出发的日子——而你，已经有了第一位伙伴。`;
-    return {art: 'start-egg', title: '蛋孵化的早晨', time, loc: `${h}·家中卧室`,
-      text: [`${d}，清晨七点。${h}的晨光从窗帘缝里透进卧室。`,
-        '书桌上的孵化器里，那颗你照看了很久的宝可梦蛋忽然亮了起来——“咔”，蛋壳上裂开了第一道缝。',
-        `光散去之后，一只${p}坐在碎蛋壳中间，眨了眨眼睛，第一眼看见的就是你。`,
-        `楼下传来${mom}的声音。${tail}接下来怎么做，由你决定。`]};
+    if (ash && k === '丰缘') return {art: 'start-egg', title: 'Buổi Sáng Trứng Nở', time, loc: 'Khoang tàu phà tới Thị trấn Littleroot',
+      text: [`${d}, 7 giờ sáng. Ngoài ô cửa sổ khoang phà, đường bờ biển Thị trấn Littleroot đã hiện ra phía xa.`,
+        'Trong máy ấp đầu giường, quả trứng Pokémon bạn mang lên tàu chợt phát sáng — "rắc", vết nứt đầu tiên xuất hiện trên vỏ trứng.',
+        `Khi ánh sáng tan đi, một chú ${p} ngồi giữa những mảnh vỏ trứng vỡ, chớp chớp mắt — người đầu tiên nó nhìn thấy chính là bạn.`,
+        'Pikachu cuộn tròn trong chăn, hai má nóng rực. Con tàu sắp cập bến rồi, bước tiếp theo làm gì đều do bạn quyết định.']};
+    const mom = ash ? 'Mẹ Delia' : 'Mẹ';
+    const tail = ash ? (k === '关都' ? 'Hôm nay là ngày tới Viện Nghiên Cứu Giáo sư Oak nhận Pokémon — còn bạn thì đã có người đồng hành đầu tiên rồi.' : `Hôm nay là ngày lên đường tới vùng ${r.en}.`) : `Hôm nay là ngày các tân thủ ở ${r.town} xuất phát — còn bạn thì đã có người đồng hành đầu tiên rồi.`;
+    return {art: 'start-egg', title: 'Buổi Sáng Trứng Nở', time, loc: `${h} · Phòng ngủ tại nhà`,
+      text: [`${d}, 7 giờ sáng. Ánh nắng sớm của ${h} len qua khe rèm chiếu vào phòng ngủ.`,
+        'Trong máy ấp trên bàn học, quả trứng Pokémon bạn chăm sóc bấy lâu chợt phát sáng — "rắc", vết nứt đầu tiên xuất hiện trên vỏ trứng.',
+        `Khi ánh sáng tan đi, một chú ${p} ngồi giữa những mảnh vỏ trứng vỡ, chớp chớp mắt — người đầu tiên nó nhìn thấy chính là bạn.`,
+        `Dưới nhà vang lên tiếng gọi của ${mom}. ${tail} Bước tiếp theo làm gì đều do bạn quyết định.`]};
   }
-  if (mode === '同行模式') return {art: r.img, title: `${r.lab}的${r.part || '早晨'}`, time: info.time, loc: info.loc,
-    text: k === '关都' ? [`${d}，清晨七点。你背着收拾了一整晚的背包，比约好的时间早半个小时站在大木研究所门口。`, `博士看过你的训练家档案，把${p}交到你手里。坡道上停着一辆红色敞篷跑车——小茂天没亮就来过了。`, '远处隐约传来一声惨叫：“我的闹钟——！”']
-      : k === '城都' ? [`${d}，${r.meetZh}。若叶镇的风车在风里转个不停，你在空木博士研究所里，刚从博士手里接过${p}——博士另外为你准备的那一只。`,
-          '可研究所里已经乱成一团：培育箱里留给明天那批新人的三只宝可梦，小锯鳄不见了。乔伊小姐在帮忙清点，君莎小姐守在门外。',
+  if (mode === '同行模式') return {art: r.img, title: `Khởi hành tại ${r.lab}`, time: info.time, loc: info.loc,
+    text: k === '关都' ? [`${d}, 7 giờ sáng. Bạn đeo chiếc ba lô soạn cả đêm, đứng trước cổng Viện Nghiên Cứu Giáo sư Oak sớm hơn giờ hẹn nửa tiếng.`, `Giáo sư xem qua hồ sơ Huấn Luyện Viên rồi trao ${p} vào tay bạn. Trên con dốc đậu sẵn một chiếc xe mui trần màu đỏ — Gary đã tới từ trước khi trời sáng.`, 'Phía xa thoang thoảng vang lên một tiếng hét thảm thiết: "Đồng hồ báo thức của tôi——!"']
+      : k === '城都' ? [`${d}. Những cánh quạt gió ở Thị trấn New Bark quay không ngừng trong gió; tại Viện Nghiên Cứu Giáo sư Elm, bạn vừa nhận ${p} từ tay giáo sư — chú Pokémon được chuẩn bị riêng cho bạn.`,
+          'Nhưng cả viện đang rối tung lên: trong ba Pokémon tân thủ để dành cho ngày mai trong lồng ấp, Totodile đã biến mất. Y tá Joy đang phụ kiểm đếm, còn Cảnh sát Jenny đứng canh ngoài cửa.',
           JOHTO_MEET]
-      : [`${d}，${r.meetZh}。未白镇被海风和树叶的气味包着，你在小田卷博士研究所里。助手刚把博士出门前留给你的那颗精灵球交到你手上——里面是${p}。`,
-          '门外传来越野车急刹的声音。小田卷博士冲进研究所，身后跟着一个从码头赶来的训练家，怀里抱着一只发着高烧、浑身迸出电火花的皮卡丘。',
+      : [`${d}. Thị trấn Littleroot ngập tràn hương gió biển và lá cây; bạn đang ở Viện Nghiên Cứu Giáo sư Birch. Trợ lý vừa trao cho bạn quả Poké Ball mà giáo sư để lại trước khi ra ngoài — bên trong là ${p}.`,
+          'Bên ngoài vang lên tiếng phanh gấp của xe địa hình. Giáo sư Birch lao vào viện, theo sau là một Huấn Luyện Viên vừa chạy từ bến cảng tới, ôm trong lòng chú Pikachu đang sốt cao và bắn tia điện khắp người.',
           HOENN_MEET]};
-  if (mode === '小智模式') return {art: k === '关都' ? 'mode-ash' : r.img, title: k === '关都' ? '睡过头的早晨' : k === '城都' ? '前往若叶镇' : `抵达${r.town}`, time: info.time, loc: info.loc,
-    text: k === '关都' ? [`${d}，清晨七点。真新镇的晨光透进房间，你还躺在床上——床边的闹钟昨晚摔坏了。`, '楼下传来花子的声音。皮卡丘已经预登记，到研究所的时候由你确认领取。']
-      : k === '城都' ? [`${d}。你和小霞、小刚走在通往若叶镇的边界森林里，林间的白雾越来越浓。`, '皮卡丘趴在你肩上；妙蛙种子、喷火龙、杰尼龟在腰间的精灵球里，其余伙伴留在大木研究所。']
-      : [`${d}。渡轮在未白镇靠岸，你抱着发烧的皮卡丘冲下码头。`, '其余伙伴都留在了大木研究所，这一次从头开始。']};
-  return {art: r.img, title: '自由旅行', time: info.time, loc: info.loc, text: [`${d}，清晨七点。${r.prof}在研究所后院的草地上等你，脚边几只宝可梦正在晒太阳。`, `你带上了${p}。${k}很大，从这里出发，往哪里走都可以。`]};
+  if (mode === '小智模式') return {art: k === '关都' ? 'mode-ash' : r.img, title: k === '关都' ? 'Buổi Sáng Ngủ Quên' : k === '城都' ? 'Tiến Vào Thị Trấn New Bark' : `Đặt Chân Tới ${r.town}`, time: info.time, loc: info.loc,
+    text: k === '关都' ? [`${d}, 7 giờ sáng. Nắng sớm Thị trấn Pallet chiếu vào phòng mà bạn vẫn đang nằm trên giường — chiếc đồng hồ báo thức đầu giường đã bị ném vỡ từ tối qua.`, 'Dưới nhà vang lên tiếng gọi của mẹ Delia. Pikachu đã được đăng ký trước, khi tới Viện Nghiên Cứu bạn sẽ xác nhận nhận nó.']
+      : k === '城都' ? [`${d}. Bạn cùng Misty và Brock đang bước đi trong khu rừng biên giới dẫn tới Thị trấn New Bark, màn sương trắng giữa rừng ngày một dày đặc.`, 'Pikachu nằm trên vai bạn; Bulbasaur, Charizard và Squirtle ở trong Poké Ball bên hông, các đồng hành còn lại đang gửi tại Viện Nghiên Cứu Giáo sư Oak.']
+      : [`${d}. Chuyến phà cập bến Thị trấn Littleroot, bạn ôm chú Pikachu đang sốt cao lao xuống cầu cảng.`, 'Các đồng hành khác đều đã gửi lại Viện Nghiên Cứu Giáo sư Oak — lần này bắt đầu lại từ đầu.']};
+  return {art: r.img, title: 'Hành Trình Tự Do', time: info.time, loc: info.loc, text: [`${d}, 7 giờ sáng. ${r.prof} đang đợi bạn trên bãi cỏ sân sau viện nghiên cứu, dưới chân vài chú Pokémon đang tắm nắng.`, `Bạn mang theo ${p}. Vùng ${r.en} rộng lớn lắm — từ đây xuất phát, đi đâu cũng được.`]};
 }
 
 /* 登记时要写进存档的内容（只描述，不写入） */
@@ -142,8 +142,8 @@ export function openingPlan({region, mode, way, hometown}) {
     // 伙伴是否在登记时直接入队：任选的蛋总是入队；关都小智的原作开局只预登记。
     partnerJoins: egg || !ash,
     partnerSpecies: egg ? null : ash ? '皮卡丘' : null,
-    met: egg ? `${r.date} · ${eggPlace({region: k, mode, hometown})}，从自己照看的蛋里孵化` : sandbox ? `${r.date} · ${r.town}·${r.lab}后院，${r.prof}托付` : `${r.date} · ${r.town}·${r.lab}，${r.prof}赠送`,
-    notes: egg ? '出发那天早晨从蛋里孵出来的第一位伙伴' : ash ? '大木博士给的最后一只宝可梦，不肯进精灵球' : `${r.prof}给的第一只宝可梦`,
+    met: egg ? `${r.date} · ${eggPlace({region: k, mode, hometown})}, nở từ quả trứng tự tay chăm sóc` : sandbox ? `${r.date} · Sân sau ${r.lab} (${r.town}), do ${r.prof} gửi gắm` : `${r.date} · ${r.lab} (${r.town}), do ${r.prof} trao tặng`,
+    notes: egg ? 'Người đồng hành đầu tiên nở từ trứng vào buổi sáng ngày xuất phát' : ash ? 'Chú Pokémon cuối cùng Giáo sư Oak trao, không chịu vào Poké Ball' : `Pokémon đầu tiên do ${r.prof} trao tặng`,
     metProfessor: !egg && !ash && k === '关都',
     knownNpcs: ash ? (k === '关都' ? ['delia'] : ['delia', 'oak', 'misty', 'brock', 'gary', 'jessie', 'james', 'meowth']) : [],
     dexItems: r.dex ? ['关都图鉴', r.dex] : [], activeDex: r.dex ? r.key : null,
@@ -164,13 +164,13 @@ export function openingReference(profile) {
 function meetLines(k, r) {
   const at = `${shortDate(r)} ${r.meet} 前后`;
   return k === '城都' ? [
-    `- 开局的时刻（${at}）正是小智、小霞、小刚赶到研究所的时候，{{user}} 与他们就是在这时碰面的，此前互不认识。节点1的前半段——浓雾森林迷路、湖上遇见水君、在宝可梦中心等乔伊小姐——已经在 {{user}} 不在场时发生，不要倒回去重演，也不要把时间写回上午。`,
-    '- 碰面之后按节点1的后半段演：小智提出帮君莎小姐夺回小锯鳄、卡蒂狗循气味追踪、在郊外公园对上火箭队、小锯鳄被送回研究所、小智办好城都联盟的登记。',
-    '- 是否一起追查、之后是否同行，由玩家决定，不代写。本条只调整开场衔接，不改变节点内容和顺序。',
+    `- Thời điểm mở màn (${at}) đúng lúc Ash, Misty và Brock chạy tới Viện Nghiên Cứu; {{user}} gặp họ vào đúng lúc này và trước đó chưa từng quen biết. Nửa đầu Nút 1 (lạc trong rừng sương mù, gặp Suicune trên mặt hồ, chờ Y tá Joy tại Trung tâm Pokémon) đã diễn ra khi {{user}} không có mặt — không quay ngược diễn lại và không kéo thời gian về buổi sáng.`,
+    '- Sau khi chạm mặt thì diễn tiếp nửa sau Nút 1: Ash đề nghị giúp Cảnh sát Jenny giành lại Totodile, Growlithe đánh hơi truy dấu, đụng độ Đội Rocket ở công viên ngoại ô, đưa Totodile về viện, Ash hoàn tất đăng ký Liên Minh Johto.',
+    '- Có cùng truy tìm hay đồng hành sau đó không là do người chơi tự quyết định, không viết thay. Mục này chỉ điều chỉnh mạch nối mở màn, không đổi nội dung và thứ tự nút cốt truyện.',
   ] : [
-    `- 开局的时刻（${at}）正是小田卷博士开车把小智和发烧的皮卡丘带回研究所的时候，{{user}} 与小智就是在这时碰面的，此前互不认识。节点1的前半段——渡轮靠岸、港口没有宝可梦中心、打电话求助、博士驱车赶到码头——已经在 {{user}} 不在场时发生，不要倒回去重演，也不要把时间写回清晨。`,
-    '- 碰面之后按节点1的后半段演：仪器超负荷炸开、皮卡丘冲进郊外的森林、小智和博士分头寻找、小遥赶到并用水跃鱼帮博士解围、火箭队的电池机甲、当晚小遥选择火稚鸡。小遥此时还在骑车赶来的路上，不要让她提前出现在研究所。',
-    '- 小智此时只带着皮卡丘，小霞和小刚不在丰缘。是否帮忙寻找皮卡丘、之后是否同行，由玩家决定，不代写。本条只调整开场衔接，不改变节点内容和顺序。',
+    `- Thời điểm mở màn (${at}) đúng lúc Giáo sư Birch lái xe đưa Ash và Pikachu đang sốt về Viện Nghiên Cứu; {{user}} gặp Ash vào đúng lúc này và trước đó chưa từng quen biết. Nửa đầu Nút 1 (phà cập bến, cảng không có Trung tâm Pokémon, gọi điện cầu cứu, giáo sư lái xe ra bến) đã diễn ra khi {{user}} không có mặt — không quay ngược diễn lại và không kéo thời gian về sáng sớm.`,
+    '- Sau khi chạm mặt thì diễn tiếp nửa sau Nút 1: thiết bị quá tải phát nổ, Pikachu lao vào rừng ngoại ô, Ash và giáo sư chia nhau đi tìm, May chạy tới dùng Mudkip giải vây cho giáo sư, giáp pin của Đội Rocket, tối đó May chọn Torchic. Lúc này May vẫn đang đạp xe tới, không cho cô xuất hiện sớm tại viện.',
+    '- Lúc này Ash chỉ mang theo Pikachu, Misty và Brock không ở vùng Hoenn. Có phụ tìm Pikachu hay đồng hành sau đó không do người chơi quyết định, không viết thay. Mục này chỉ điều chỉnh mạch nối mở màn, không đổi nội dung và thứ tự nút.',
   ];
 }
 export function continuityPrompt(profile, eventId) {
@@ -180,18 +180,18 @@ export function continuityPrompt(profile, eventId) {
   const p = profile.starter || '伙伴', out = [];
   if (egg) {
     const where = eggPlace({region: k, mode: profile.mode, hometown: profile.hometown});
-    out.push(`【任选开局·蛋孵化】{{user}} 的${p}是今天早晨（${where}）从 {{user}} 自己照看的蛋里孵出来的，已经写入队伍；它不是博士发的初始宝可梦，不要再让任何人把它“交给”{{user}}，也不要把它写成研究所里的那几只之一。`);
-    if (ash && k === '关都') out.push('小智模式的皮卡丘仍按原作在大木研究所登场，由玩家确认领取；蛋里孵出的伙伴与它并存。');
-    else if (ash) out.push(k === '城都' ? '孵化发生在出发前的家里；之后与小霞、小刚动身前往若叶镇，本事件的节点照常。' : '孵化发生在靠岸前的船舱里；皮卡丘发烧、下船求助的节点照常。');
-    else if (k === '关都') out.push('{{user}} 是今天出发的新人：可以照常去大木研究所办手续、见到小茂和迟到的小智，但研究所的三只初始宝可梦已被领完这件事不变。是否同行由玩家决定，不代写。');
-    else out.push(`{{user}} 是今天出发的新人，${r.part}带着${p}到${r.lab}办出发的手续。${k === '城都' ? '培育箱里留给明天新人的三只是菊草叶、火球鼠、小锯鳄，其中小锯鳄此时已经被盗，“小智一行帮忙夺回”照常发生。' : '博士带在身上的木守宫、水跃鱼、火稚鸡三只齐全，“小遥用水跃鱼帮博士解围、当晚选择火稚鸡”照常发生。'}`, ...meetLines(k, r));
+    out.push(`[Mở màn tự chọn · Trứng nở] ${p} của {{user}} nở sáng nay (${where}) từ quả trứng do chính {{user}} chăm sóc và đã có sẵn trong đội; đây không phải Pokémon tân thủ do giáo sư phát, không để ai "trao" nó cho {{user}} hay viết thành một trong các Pokémon ở viện.`);
+    if (ash && k === '关都') out.push('Pikachu trong Chế độ Ash vẫn xuất hiện tại Viện Nghiên Cứu Giáo sư Oak theo nguyên tác để người chơi xác nhận nhận; đồng hành nở từ trứng cùng tồn tại song song.');
+    else if (ash) out.push(k === '城都' ? 'Trứng nở tại nhà trước lúc xuất phát; sau đó cùng Misty và Brock lên đường tới Thị trấn New Bark, các nút sự kiện diễn ra bình thường.' : 'Trứng nở trong khoang tàu trước khi cập bến; các nút Pikachu bị sốt và xuống tàu cầu cứu diễn ra bình thường.');
+    else if (k === '关都') out.push('{{user}} là tân thủ xuất phát hôm nay: vẫn có thể tới Viện Nghiên Cứu Giáo sư Oak làm thủ tục, gặp Gary và Ash đến muộn, nhưng việc 3 Pokémon khởi đầu ở viện đã được nhận hết không thay đổi. Có đồng hành hay không do người chơi quyết định.');
+    else out.push(`{{user}} là tân thủ xuất phát hôm nay, đưa ${p} tới ${r.lab} làm thủ tục xuất phát. ${k === '城都' ? 'Trong lồng ấp để dành cho tân thủ ngày mai có Chikorita, Cyndaquil, Totodile, trong đó Totodile vừa bị đánh cắp và diễn biến nhóm Ash giúp giành lại xảy ra bình thường.' : 'Giáo sư vẫn mang đủ Treecko, Mudkip, Torchic bên mình; diễn biến May dùng Mudkip giải vây và tối đó chọn Torchic xảy ra bình thường.'}`, ...meetLines(k, r));
     return out.join('\n');
   }
   if (ash) return '';
-  if (k === '关都') return p === '杰尼龟' ? '【同行模式·杰尼龟】大木研究所这一批杰尼龟不止一只：{{user}} 领到的杰尼龟和小茂领走的杰尼龟是两只不同的个体。小茂的队伍与成长轨迹不变；小智到达时三只初始宝可梦都已被领完、只剩皮卡丘这件事也不变。' : '';
+  if (k === '关都') return p === '杰尼龟' ? '[Chế độ Đồng hành · Squirtle] Đợt Squirtle tại Viện Nghiên Cứu Giáo sư Oak có nhiều hơn một con: Squirtle của {{user}} và Squirtle của Gary là hai cá thể khác nhau. Đội hình và lộ trình của Gary không đổi; khi Ash tới thì 3 Pokémon khởi đầu đã được nhận hết chỉ còn Pikachu cũng không đổi.' : '';
   const head = k === '城都'
-    ? `【同行模式·EP118 开场衔接】{{user}} 是今天下午在空木博士研究所领到伙伴的新人，比原定“明天来领”的那批新人早一天；{{user}} 的${p}是博士另外准备的一只，不是培育箱里留给明天新人的那三只（菊草叶、火球鼠、小锯鳄），所以节点1里“小锯鳄被盗、小智一行帮忙夺回”照常发生。`
-    : `【同行模式·EP276 开场衔接】{{user}} 是今天上午在小田卷博士研究所领到伙伴的新人；{{user}} 的${p}是博士出门前另外留在研究所的一只，博士带在身上的木守宫、水跃鱼、火稚鸡三只仍然齐全，所以“小遥用水跃鱼帮博士解围、当晚选择火稚鸡”照常发生。`;
+    ? `[Chế độ Đồng hành · Nối mở màn EP118] {{user}} nhận đồng hành chiều nay tại Viện Nghiên Cứu Giáo sư Elm, sớm hơn nhóm tân thủ ngày mai một ngày; ${p} của {{user}} là con được giáo sư chuẩn bị riêng, không thuộc 3 con trong lồng ấp (Chikorita, Cyndaquil, Totodile), nên sự kiện Totodile bị trộm ở Nút 1 vẫn diễn ra bình thường.`
+    : `[Chế độ Đồng hành · Nối mở màn EP276] {{user}} nhận đồng hành sáng nay tại Viện Nghiên Cứu Giáo sư Birch; ${p} của {{user}} là con giáo sư để lại riêng trước khi ra ngoài, 3 con mang theo người (Treecko, Mudkip, Torchic) vẫn đủ, nên diễn biến May dùng Mudkip giải vây và tối đó chọn Torchic vẫn xảy ra bình thường.`;
   return [head, ...meetLines(k, r)].join('\n');
 }
 
@@ -214,15 +214,15 @@ const placeWords = r => [...r.towns, r.lab, r.prof.replace(/博士$/, '')];
 export function openingMismatch(profile, st) {
   const start = startOf(profile); if (!start || !st) return [];
   const out = [], t = dayNum(st.time), t0 = dayNum(start.time);
-  if (t && t0 && t < t0) out.push(`时间写成了“${String(st.time).trim()}”，比登记的开局（${start.time}）还早`);
+  if (t && t0 && t < t0) out.push(`Thời gian ghi là "${String(st.time).trim()}", sớm hơn mốc mở màn đã đăng ký (${start.time})`);
   const loc = String(st.location || ''), own = placeWords(REGIONS[start.region]);
   if (loc && !own.some(n => loc.includes(n))) {
     let hit = '';
     for (const [name, r] of Object.entries(REGIONS)) { if (name === start.region || hit) continue; hit = placeWords(r).find(n => loc.includes(n) && !start.location.includes(n)) ? name : ''; }
-    if (hit) out.push(`地点写成了“${loc.trim()}”，那是${hit}，登记的出发地区是${start.region}`);
+    if (hit) out.push(`Địa điểm ghi là "${loc.trim()}" thuộc ${hit}, trong khi vùng xuất phát đã đăng ký là ${start.region}`);
   }
   const m = String(st.plot || '').match(/EP(\d{3})/), n0 = start.event ? +start.event.slice(2) : 0;
-  if (m && n0 && +m[1] < n0) out.push(`剧情行写成了 EP${m[1]}，登记的开局事件是 ${start.event}`);
+  if (m && n0 && +m[1] < n0) out.push(`Dòng cốt truyện ghi là EP${m[1]}, trong khi sự kiện mở màn đã đăng ký là ${start.event}`);
   return out;
 }
 
@@ -238,8 +238,8 @@ export function castFromLock(content, mode) {
 // 城都篇的事件详情没有逐集名单：只在开局那一集（EP118）给出原作此时的阵容；EP276 作为状态锁缺失时的后备。
 export function originalCast(eventId, mode) {
   const ash = /小智/.test(String(mode || ''));
-  if (eventId === 'EP118') return (ash ? '' : '小智：皮卡丘（王牌）、妙蛙种子、喷火龙、杰尼龟，其余寄放在大木研究所；') + '小霞：海星星、角金鱼、可达鸭、蚊香蝌蚪，怀里抱着波克比；小刚：小拳石、大岩蛇（王牌）、超音蝠、六尾';
-  if (eventId === 'EP276') return (ash ? '' : '小智：只带着发烧的皮卡丘，其余伙伴都寄放在大木研究所；') + '小霞、小刚此时不在丰缘；小遥今天才来领第一只宝可梦，在选定之前她没有自己的宝可梦';
+  if (eventId === 'EP118') return (ash ? '' : 'Ash: Pikachu (Chủ lực), Bulbasaur, Charizard, Squirtle, số còn lại gửi tại Viện Giáo sư Oak; ') + 'Misty: Staryu, Goldeen, Psyduck, Poliwag và Togepi ôm trong lòng; Brock: Geodude, Onix (Chủ lực), Zubat, Vulpix';
+  if (eventId === 'EP276') return (ash ? '' : 'Ash: chỉ mang theo Pikachu đang sốt, các đồng hành khác gửi tại Viện Giáo sư Oak; ') + 'Misty và Brock lúc này không ở Hoenn; May hôm nay mới tới nhận Pokémon đầu tiên nên trước khi chọn cô chưa có Pokémon nào';
   return '';
 }
 
@@ -256,9 +256,9 @@ export function filterPick(index, {q = '', gen = 0, type = '', baseOnly = false}
 export function banHit(index, q) { const s = String(q || '').trim(); return s ? Object.keys(index.banned).find(n => n === s || (s.length >= 2 && n.includes(s))) || '' : ''; }
 // 登记时再核对一次：只认名单里有的；名单外一律拒绝（传说 / 幻 / 究极异兽 / 悖谬给出原因）。
 export function pickCheck(index, name) {
-  if (!index || !index.list.length) return {ok: false, reason: '任选名单还没有加载完成，请检查网络后重试。'};
-  if (index.banned[name]) return {ok: false, reason: `${name}是${BAN_LABEL[index.banned[name]] || '不能选的宝可梦'}，不能作为蛋里孵出的初始伙伴。`};
-  if (!index.byName[name]) return {ok: false, reason: name ? `${name}不在可选名单里，请重新选择。` : '还没有选择蛋里孵出的宝可梦。'};
+  if (!index || !index.list.length) return {ok: false, reason: 'Danh sách Pokémon tự chọn chưa tải xong, vui lòng kiểm tra mạng rồi thử lại.'};
+  if (index.banned[name]) return {ok: false, reason: `${name} là ${BAN_LABEL[index.banned[name]] || 'Pokémon không được chọn'}, không thể chọn làm đồng hành khởi đầu nở từ trứng.`};
+  if (!index.byName[name]) return {ok: false, reason: name ? `${name} không nằm trong danh sách được chọn, vui lòng chọn lại.` : 'Bạn chưa chọn Pokémon nở từ trứng.'};
   return {ok: true, reason: ''};
 }
 // 按等级取招式：rows = [{level, move, name}]（站点的升级招式表）；取到该等级为止最后学会的 4 招，
