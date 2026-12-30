@@ -1831,7 +1831,7 @@ function migrateMissingLevelEvolutions(pkm){
  pkm.integration=isObj(pkm.integration)?pkm.integration:{};pkm.integration.evo52RepairVersion=1;
  if(records.length){
   pkm.integration.evo52Repair=records.slice(0,12);
-  if(!evo52RepairToasted){evo52RepairToasted=true;setTimeout(()=>{try{toast('进化表补全：已达到进化等级的宝可梦完成进化（'+records.join('、')+'）','info');}catch(_){}} ,0);}
+  if(!evo52RepairToasted){evo52RepairToasted=true;setTimeout(()=>{try{toast('Bổ sung bảng tiến hóa: Pokémon đạt cấp đã tiến hóa ('+records.join(', ')+')','info');}catch(_){}} ,0);}
   if(!evo52RepairSaved){evo52RepairSaved=true;setTimeout(()=>{try{writePkm(()=>{}).catch(e=>LOG('进化表补全写回失败',e));}catch(_){}},400);}
  }
  return records.length>0;
@@ -2852,7 +2852,7 @@ async function healAtCenter(){
   if(!pkm.party.slots.some(hasMon))throw Error('队伍里还没有宝可梦。');
   applyCenterHealing(pkm,lastAiId());healParty(pkm);
  });
- toast('宝可梦中心：队伍 HP、异常状态和 PP 已全部恢复；未消耗物品。');
+ toast('Trung tâm Pokémon: Toàn đội đã hồi đầy HP, trạng thái và PP (không tốn vật phẩm).');
 }
 function repairCenterHealing(){const id=lastAiId();if(id<0)return;const probe=readPkm();if(applyCenterHealing(probe,id))writePkm(p=>{applyCenterHealing(p,id);}).catch(e=>LOG('中心治疗同步失败',e));}
 
@@ -2999,7 +2999,7 @@ function openingGuard(pkm,mesid,st){
     if(!openingGuardToasted.has(key)){
       openingGuardToasted.add(key);
       const text=`第一条回复没有按登记的开局来写：${bad.join('；')}。存档里的时间和地点没有改动（${pkm.world?.time||'—'} · ${pkm.world?.location||'—'}）。建议重新生成这一条；反复出现时，请检查预设、总结或记忆类插件有没有带进别的聊天内容。`;
-      setTimeout(()=>{try{if(P.toastr?.warning){P.toastr.warning(text,'关都之旅',{timeOut:15000,extendedTimeOut:5000});return;}}catch(_){}toast(text,'warning');},0);
+      setTimeout(()=>{try{if(P.toastr?.warning){P.toastr.warning(text,'Hành Trình Kanto',{timeOut:15000,extendedTimeOut:5000});return;}}catch(_){}toast(text,'warning');},0);
       LOG('开局核对：第一条回复与登记的开局不符',bad);
     }
     return true;
@@ -4248,7 +4248,7 @@ function renderSetup(el) {
         <li>📕 Cuối mỗi lượt trả lời là thanh trạng thái Pokédex (HLV / Pokédex / Túi đồ / Thân thiết / Bản đồ / Gần đây).</li>
         <li>🔴 Quả Poké Ball góc dưới bên phải là Đội hình & Hộp PC, giúp đổi tiên phong hoặc cho Pokémon ra ngoài đi cùng bạn.</li></ul></div>` : ''}
       <div class="pko-hero-footer"><span>Pallet Town · New Bark · Littleroot</span><span>POKÉMON · INDIGO · JOHTO · HOENN</span></div>
-      <span class="pko-credit">画面 © Nintendo · Creatures · GAME FREAK · TV Tokyo · ShoPro · JR Kikaku · Pokémon (Dự án fan phi thương mại)</span>
+      <span class="pko-credit">Hình ảnh © Nintendo · Creatures · GAME FREAK · TV Tokyo · ShoPro · JR Kikaku · Pokémon (Dự án fan phi thương mại)</span>
     </div>`;
     return;
   }
@@ -4355,7 +4355,7 @@ function drawOpenGrid(el) {
   const wrap = el.querySelector('[data-grid-wrap]'); if (!wrap) return;
   const S = setupState;
   if (!OPEN_PICK) {
-    wrap.innerHTML = `<div class="pko-grid"><div class="pko-grid-empty">${OPEN_PICK_ERROR ? `任选名单没有加载出来（${esc(OPEN_PICK_ERROR)}）。请确认网站已上传 st-bridge/opening-species.json，再点重新加载。<br><button type="button" class="pko-chip" data-act="pick-retry" style="margin-top:8px">Tải lại</button>` : '任选名单加载中……'}</div></div>`;
+    wrap.innerHTML = `<div class="pko-grid"><div class="pko-grid-empty">${OPEN_PICK_ERROR ? `Không tải được danh sách tự chọn (${esc(OPEN_PICK_ERROR)}). Vui lòng kiểm tra st-bridge/opening-species.json rồi bấm tải lại.<br><button type="button" class="pko-chip" data-act="pick-retry" style="margin-top:8px">Tải lại</button>` : '任选名单加载中……'}</div></div>`;
     return;
   }
   const list = OPENING.filterPick(OPEN_PICK, { q: S.q, gen: S.gen, type: S.type, baseOnly: S.baseOnly }), hit = OPENING.banHit(OPEN_PICK, S.q);
@@ -4396,9 +4396,9 @@ function bindSetup(el) {
     if (act === 'dice') { if (!OPEN_PICK) return; const l = OPENING.filterPick(OPEN_PICK, { q: S.q, gen: S.gen, type: S.type, baseOnly: S.baseOnly }); if (l.length) { if(!selectEgg(S,l[Math.floor(Math.random()*l.length)].n))return; drawOpenGrid(el); drawOpenHatch(el); } return; }
     if (act === 'pick-retry') { OPEN_PICK_ERROR = ''; drawOpenGrid(el); loadOpenPick().then(redrawOpenPick); return; }
     if (act === 'next') {
-      if (S.step === 3 && !String(S.name).trim()) { toast('请填写名字'); return; }
+      if (S.step === 3 && !String(S.name).trim()) { toast('Vui lòng nhập tên'); return; }
       if (S.step === 4 && !validateCustom()) return;
-      if (S.step === 4 && openEgg() && !S.egg) { toast('请先选一只从蛋里孵出来的宝可梦'); return; }
+      if (S.step === 4 && openEgg() && !S.egg) { toast('Vui lòng chọn một Pokémon nở từ trứng trước'); return; }
       S.step = Math.min(5, S.step + 1); S.about = false;
     }
     else if (act === 'back') S.step = Math.max(0, S.step - 1);
@@ -4485,7 +4485,7 @@ function rerenderSetups(force=false){PD.querySelectorAll('[data-pkm-setup-mounte
 async function submitSetup() {
   const S=setupState;
   if(S.busy || !validateCustom()) return;
-  if(!String(S.name).trim()){toast('请填写名字');return;}
+  if(!String(S.name).trim()){toast('Vui lòng nhập tên');return;}
   // Freeze the originating conversation before any asynchronous data load;
   // never register in a newly selected chat when a pending wizard resumes.
   const originChat=chat(),originId=originChat.length-1,originMessage=originChat[originId],originSwipe=originMessage?.swipe_id??0,originText=originMessage?.mes,originChatId=ctx()?.chatId??null;
@@ -4615,12 +4615,12 @@ function setupProfileMessage(registered) {
 }
 function prepareSetupMessage() {
   const pkm=readPkm(),ta=PD.getElementById('send_textarea');
-  if(generationInFlight||!setupAnnouncementPending(pkm)){toast('开局状态已变化，请先核对聊天；未准备或发送消息。','warning');return;}
-  if(!ta){toast('找不到聊天输入框，请先检查宿主界面。','warning');return;}
+  if(generationInFlight||!setupAnnouncementPending(pkm)){toast('Trạng thái khởi đầu đã thay đổi, vui lòng kiểm tra lại khung chat; chưa gửi tin nhắn.','warning');return;}
+  if(!ta){toast('Không tìm thấy ô nhập chat, vui lòng kiểm tra giao diện SillyTavern.','warning');return;}
   const text=setupProfileMessage(pkm.integration.profile);
-  if(ta.value.trim()&&ta.value!==text){toast('输入框已有草稿；为避免覆盖，请先自行处理。','warning');return;}
+  if(ta.value.trim()&&ta.value!==text){toast('Ô nhập đang có bản nháp; vui lòng xử lý trước để tránh bị ghi đè.','warning');return;}
   ta.value=text;ta.dispatchEvent(new Event('input',{bubbles:true}));
-  toast('已准备开局档案，尚未发送；请确认聊天中没有重复记录后手动发送。','info');
+  toast('Đã chuẩn bị hồ sơ khởi đầu (chưa gửi); hãy kiểm tra khung chat không bị trùng rồi bấm gửi.','info');
 }
 async function sendUserMessage(text,isOrigin=()=>true) {
   const ta = PD.getElementById('send_textarea'), btn = PD.getElementById('send_but');
@@ -4704,7 +4704,7 @@ function renderDex(m) {
   const st = m.tab==='near'?currentNearbyState(m):parseState(chat()[mesid]?.mes) || latestState()?.state || {};
   let inner = '';
   try { inner = ({ trainer: dexTrainer, dex: dexDex, bag: dexBag, love: dexLove, map: dexMap, near: dexNear })[m.tab](pkm, st, m); }
-  catch (e) { inner = `<div class="empty">这一页渲染失败：${esc(e.message)}</div>`; }
+  catch (e) { inner = `<div class="empty">Lỗi hiển thị trang này: ${esc(e.message)}</div>`; }
   if(!(m.tab==='near'&&m.nearMode==='fishing'))stopFishingGame(m);
   m.root.innerHTML = `<div class="pkb pkdex ${m.tab === 'near' && m.nearMode === 'fishing' ? 'pkdex-fishing' : ''}"><div class="pkdex-top"><span class="pkdex-lens"></span><span class="pkdex-dots"><i></i><i></i><i></i></span><span class="pkdex-title">Pokédex</span>
     <span class="pkdex-state">${esc(st.时间 || pkm.world.time || '')}<br>${esc(st.地点 || pkm.world.location || '')}</span></div>
@@ -4729,19 +4729,19 @@ function dexTrainer(pkm, st) {
     <div><b>Danh hiệu</b>${esc(title)}</div><div><b>声望</b>${esc(pl.reputation)}</div><div><b>Tiền</b>₽ ${esc(pl.money)}</div><div><b>Giai đoạn</b>${esc(st.阶段 || '—')}</div>
     <div style="grid-column:1/-1"><b>Cốt truyện</b>${esc(st.剧情 || '—')}</div>${st.在场 ? `<div style="grid-column:1/-1"><b>Có mặt</b>${esc(st.在场)}</div>` : ''}</div>
     <div class="badges">${K.BADGES.map(b => `<span class="badge ${pl.badges.includes(b) ? 'on' : ''}" title="${esc(b)} · ${esc(K.BADGE_GYM[b])}" style="background:${K.BADGE_COLORS[b]}">${esc(b[0])}</span>`).join('')}<span class="muted" style="align-self:center;font-size:12px">Kanto ${pl.badges.filter(b=>K.BADGES.slice(0,8).includes(b)).length}/8 · Johto ${pl.badges.filter(b=>K.JOHTO_BADGES.includes(b)).length}/8${extraBadgeCountText(pl.badges,' · ')}</span></div>
-    ${party.length ? party.map(s => `<div class="mon-row">${spriteImg(s.species || s.name, { shiny: s.shiny })}<div class="grow">${monLine(s, pkm)}<small>${esc((s.moves || []).filter(Boolean).join(' / ') || '—')}${s.hp != null && s.maxHp ? ` · HP ${s.hp}/${s.maxHp}` : ''}</small>${hpBar(s)}</div></div>`).join('') : '<div class="empty">还没有宝可梦。</div>'}
-    ${canHealAtCenter(pkm)?'<div class="pk-note"><button type="button" class="blue" data-center-heal="1">Trung tâm Pokémon · Hồi đầy toàn đội</button> 恢复 HP、状态与 PP，不消耗物品。</div>':''}<div class="pk-note">队伍管理、换首发、跟随：点右下角的精灵球。</div>`;
+    ${party.length ? party.map(s => `<div class="mon-row">${spriteImg(s.species || s.name, { shiny: s.shiny })}<div class="grow">${monLine(s, pkm)}<small>${esc((s.moves || []).filter(Boolean).join(' / ') || '—')}${s.hp != null && s.maxHp ? ` · HP ${s.hp}/${s.maxHp}` : ''}</small>${hpBar(s)}</div></div>`).join('') : '<div class="empty">Chưa có Pokémon nào.</div>'}
+    ${canHealAtCenter(pkm)?'<div class="pk-note"><button type="button" class="blue" data-center-heal="1">Trung tâm Pokémon · Hồi đầy toàn đội</button> Hồi đầy HP, trạng thái & PP, không tốn vật phẩm.</div>':''}<div class="pk-note">Quản lý đội hình, đổi tiên phong, đi theo: bấm vào quả Poké Ball ở góc dưới bên phải.</div>`;
 }
 function dexDex(pkm) {
   const seen = Object.entries(pkm.dex.seen), caught = new Set(pkm.dex.caught);
   const kanto = seen.filter(([n]) => { const id = speciesId(n); const num = ZH?.speciesByNum ? Object.entries(ZH.speciesByNum).find(([, z]) => z === n)?.[0] : null; return id && num && +num <= 151; }).length;
-  return `<div class="dex-head"><span class="dex-num">${seen.length}</span><div>遇见 · 录入 <b>${caught.size}</b><br><span class="muted" style="font-size:12px">关都图鉴 ${kanto}/151${Object.keys(pkm.dex.shiny).length ? ' · 异色 ' + Object.keys(pkm.dex.shiny).length : ''}</span></div></div>
-    ${seen.length ? `<div class="dex-grid">${seen.map(([n, info]) => `<div class="dex-cell" title="${esc((info || []).join(' · '))}">${caught.has(n) ? '<span class="ball">🔴</span>' : ''}${spriteImg(n, { shiny: !!pkm.dex.shiny[n] })}<div>${esc(n)}</div><div class="muted" style="font-size:10.5px">${esc((info || [])[1] || '')}</div></div>`).join('')}</div>` : '<div class="empty">图鉴还是空的。亲眼见到的宝可梦会登记在这里。</div>'}`;
+  return `<div class="dex-head"><span class="dex-num">${seen.length}</span><div>Đã gặp · Đã bắt <b>${caught.size}</b><br><span class="muted" style="font-size:12px">Pokédex Kanto ${kanto}/151${Object.keys(pkm.dex.shiny).length ? ' · Shiny ' + Object.keys(pkm.dex.shiny).length : ''}</span></div></div>
+    ${seen.length ? `<div class="dex-grid">${seen.map(([n, info]) => `<div class="dex-cell" title="${esc((info || []).join(' · '))}">${caught.has(n) ? '<span class="ball">🔴</span>' : ''}${spriteImg(n, { shiny: !!pkm.dex.shiny[n] })}<div>${esc(n)}</div><div class="muted" style="font-size:10.5px">${esc((info || [])[1] || '')}</div></div>`).join('')}</div>` : '<div class="empty">Pokédex vẫn đang trống. Pokémon bạn tận mắt gặp sẽ được ghi lại tại đây.</div>'}`;
 }
 function dexBag(pkm) {
   const items = Object.entries(pkm.player.bag).filter(([, n]) => Number(n) > 0);
   return `<div class="st-grid"><div><b>Tiền</b>₽ ${esc(pkm.player.money)}</div><div><b>Vật phẩm</b>${items.length} loại</div></div>
-    ${items.length ? `<div class="bag-list">${items.map(([k, n]) => `<button type="button" class="bag-item" data-use-item="${esc(k)}" title="点击确认使用；喷雾可拖到地图空处，宝可梦道具可长按后拖到伙伴身上">${itemIcon(k)}<span>${esc(k)}</span><b>×${esc(n)}</b></button>`).join('')}</div>` : '<div class="empty">背包空空的。</div>'}`;
+    ${items.length ? `<div class="bag-list">${items.map(([k, n]) => `<button type="button" class="bag-item" data-use-item="${esc(k)}" title="Bấm để xác nhận dùng; thuốc xịt kéo ra vùng trống bản đồ, vật phẩm Pokémon nhấn giữ rồi kéo thả vào đồng hành">${itemIcon(k)}<span>${esc(k)}</span><b>×${esc(n)}</b></button>`).join('')}</div>` : '<div class="empty">Túi đồ đang trống.</div>'}`;
 }
 function dexLove(pkm, st, m) {
   let list = Object.entries(pkm.npcs.records).filter(([, r]) => isObj(r) && r.met === true);
@@ -4749,7 +4749,7 @@ function dexLove(pkm, st, m) {
   if (!m.loveAll) list = list.filter(([, r]) => r.gender === '女');
   list.sort((a, b) => (b[1].lastInteraction ?? -1) - (a[1].lastInteraction ?? -1) || (b[1].love ?? 0) - (a[1].love ?? 0));
   return `<div style="display:flex;align-items:center;margin-bottom:4px"><b>Nhân vật đã quen</b><span class="muted" style="margin-left:6px;font-size:12px">${list.length}/${total}</span><button class="tog ghost" data-love-all="1">${m.loveAll ? 'Chỉ xem nhân vật nữ' : 'Hiện tất cả'}</button></div>
-    ${list.length ? list.map(([, r]) => { const v = Math.max(-100, Math.min(100, Number(r.love) || 0)); return `<div class="love-row"><div style="width:84px"><b>${esc(r.name)}</b><br><span class="muted" style="font-size:11px">${esc(r.role || '')}</span></div><div class="love-bar"><i class="${v < 0 ? 'neg' : ''}" style="${v >= 0 ? `left:50%;width:${v / 2}%` : `left:${50 + v / 2}%;width:${-v / 2}%`}"></i></div><div style="width:70px;text-align:right"><b>${v}</b>${r.last ? `<span class="muted" style="font-size:11px"> ${r.last > 0 ? '+' : ''}${esc(r.last)}</span>` : ''}<br><span class="muted" style="font-size:11px">${esc(r.why || '')}</span></div></div>`; }).join('') : `<div class="empty">${total ? '还没有结识女性角色，可点“显示全部”。' : '还没有结识任何人。'}</div>`}`;
+    ${list.length ? list.map(([, r]) => { const v = Math.max(-100, Math.min(100, Number(r.love) || 0)); return `<div class="love-row"><div style="width:84px"><b>${esc(r.name)}</b><br><span class="muted" style="font-size:11px">${esc(r.role || '')}</span></div><div class="love-bar"><i class="${v < 0 ? 'neg' : ''}" style="${v >= 0 ? `left:50%;width:${v / 2}%` : `left:${50 + v / 2}%;width:${-v / 2}%`}"></i></div><div style="width:70px;text-align:right"><b>${v}</b>${r.last ? `<span class="muted" style="font-size:11px"> ${r.last > 0 ? '+' : ''}${esc(r.last)}</span>` : ''}<br><span class="muted" style="font-size:11px">${esc(r.why || '')}</span></div></div>`; }).join('') : `<div class="empty">${total ? 'Chưa quen nhân vật nữ nào, có thể bấm “Hiện tất cả”.' : 'Chưa quen biết ai.'}</div>`}`;
 }
 function locationRegionHint(st,pkm) { const text=[st?.阶段,st?.剧情,pkm?.world?.stage,pkm?.world?.event].filter(Boolean).join(' ');const m=text.match(/EP(\d{3})/i),n=m?Number(m[1]):0;return /(?:S1[1-8]|城都|白银大会)/i.test(text)||(n>=118&&n<=275)?'johto':''; }
 function locateNode(loc, hint='') {
@@ -4774,7 +4774,7 @@ function dexMap(pkm, st) {
     return `<g>${on ? `<circle cx="${sx(n.x)}" cy="${sy(n.y)}" r="14" fill="none" stroke="#dc0a2d" stroke-width="3"><animate attributeName="r" values="9;16;9" dur="1.6s" repeatCount="indefinite"/></circle>` : ''}<rect x="${sx(n.x) - 7}" y="${sy(n.y) - 7}" width="14" height="14" rx="${n.kind === 'wild' ? 7 : 3}" fill="${col}" stroke="#2b2f38" stroke-width="2"/><text x="${sx(n.x)}" y="${sy(n.y) + 20}" font-size="10.5" text-anchor="middle" font-weight="${on ? 800 : 600}" fill="#1d2433" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(n.name)}</text></g>`; }).join('');
   const land = `<path d="M20 30 Q60 10 150 20 Q250 10 300 40 Q318 90 290 140 Q250 190 170 200 Q120 214 80 190 Q30 175 20 120 Q8 70 20 30Z" fill="#cdeaa0" stroke="#8fbf62" stroke-width="2"/><path d="M40 196 l40 6 l30 -2" stroke="#8fbf62" fill="none"/>`;
   return `<div class="map-wrap"><svg viewBox="0 0 320 232" role="img" aria-label="${region==='johto'?'城都':'关都'}地图">${land}${edges}${nodes}</svg></div>
-    <div class="pk-note">📍 Vị trí hiện tại: <b>${esc(loc || 'Chưa rõ')}</b>${here ? (here.approx ? `（动画原创地点，地图上标在${esc(N[here.id].name)}附近）` : '') : '（不在地图收录的主要城镇里）'}</div>`;
+    <div class="pk-note">📍 Vị trí hiện tại: <b>${esc(loc || 'Chưa rõ')}</b>${here ? (here.approx ? ` (Địa điểm riêng của anime, đánh dấu gần ${esc(N[here.id].name)})` : '') : ' (Không nằm trong các thành phố chính trên bản đồ)'}</div>`;
 }
 // Local encounter ecology is independent from the illustrative map locator.
 // Species identity is chosen ONLY from the local reference, never by applying
@@ -4864,10 +4864,10 @@ function dexNear(pkm, st, m) {
   const lockedCount=list.filter(w=>w.fishRequired&&!w.fishReady).length;
   return `${intro}${repelNote}${list.length ? list.map(w => {
     const locked=!!(w.fishRequired&&!w.fishReady), disabled=locked||!canFight;
-    return `<div class="near-row near-wild ${locked?'near-fish-locked':''}" data-wild-cry="${w.key}" role="group" tabindex="0" aria-label="附近的${esc(w.species)}${locked?'，须先钓起':''}" title="${locked?'水域宝可梦需先钓获，才可进入战斗或捕捉':'点击可听叫声'}">${spriteImg(w.species, { anim: true, shiny: w.shiny })}<div class="grow"><b>${esc(w.species)}</b>${w.shiny ? '<span class="tag gold">✨</span>' : ''} <span class="muted">Lv${w.level} ${esc(genderMark(w.gender)||PKMGender.label(w.gender))}</span>${w.fishReady?'<span class="tag green">Đã câu được</span>':''}<br><span class="muted" style="font-size:11.5px">${w.fishReady?'刚才钓起的这次遭遇 · 可进入捕捉流程':locked?'水域遭遇 · 先钓鱼再对战 / 捕捉':esc(habitat&&habitat!=='land'?'在'+(HABITAT_LABELS[habitat]||'水域')+'中活动……':'在草丛里窸窸窣窣……')}</span></div><div class="acts"><button class="red" data-wild="${w.key}" data-mode="fight" ${disabled ? 'disabled' : ''}>Đấu</button><button class="blue" data-wild="${w.key}" data-mode="catch" ${disabled ? 'disabled' : ''}>Bắt</button></div></div>`;
-  }).join('') : '<div class="empty">暂时没有可挑战的遭遇，刷新图鉴或稍后再看。</div>'}
-    <div class="pk-note">${canFight ? `背包里的精灵球：${balls} 个。` : '队伍里没有能战斗的宝可梦，先去宝可梦中心吧。'}${water?`当前显示 ${list.length} 个附近遭遇，其中 ${lockedCount} 个尚未钓起。成功钓起的个体仍占用这六个名额之一；其他水域个体仍保持锁定。`:'点击“对战”沿用原有战斗流程，结束后自动补充附近遭遇。'}每场的变量立即结算，刷完再统一提交战斗摘要。</div>
-    ${pending ? `<div class="near-row"><div class="grow"><b>连续训练记录</b><br><span class="muted">Đã xong ${pending} trận; kết quả & lên cấp đã lưu. Nếu quên bấm cũng không sao: tin nhắn tiếp theo sẽ tự động tổng kết vào cốt truyện.</span></div><div class="acts"><button class="blue" data-wild-batch-finish="1">Xong luyện cấp & về cốt truyện</button></div></div>` : ''}`;
+    return `<div class="near-row near-wild ${locked?'near-fish-locked':''}" data-wild-cry="${w.key}" role="group" tabindex="0" aria-label="${esc(dispSpecies(w.species))} gần đây${locked?', cần câu lên trước':''}" title="${locked?'水域宝可梦需先钓获，才可进入战斗或捕捉':'点击可听叫声'}">${spriteImg(w.species, { anim: true, shiny: w.shiny })}<div class="grow"><b>${esc(w.species)}</b>${w.shiny ? '<span class="tag gold">✨</span>' : ''} <span class="muted">Lv${w.level} ${esc(genderMark(w.gender)||PKMGender.label(w.gender))}</span>${w.fishReady?'<span class="tag green">Đã câu được</span>':''}<br><span class="muted" style="font-size:11.5px">${w.fishReady?'刚才钓起的这次遭遇 · 可进入捕捉流程':locked?'水域遭遇 · 先钓鱼再对战 / 捕捉':esc(habitat&&habitat!=='land'?'在'+(HABITAT_LABELS[habitat]||'水域')+'中活动……':'在草丛里窸窸窣窣……')}</span></div><div class="acts"><button class="red" data-wild="${w.key}" data-mode="fight" ${disabled ? 'disabled' : ''}>Đấu</button><button class="blue" data-wild="${w.key}" data-mode="catch" ${disabled ? 'disabled' : ''}>Bắt</button></div></div>`;
+  }).join('') : '<div class="empty">Tạm thời chưa có chạm trán nào để thách đấu, hãy làm mới Pokédex hoặc thử lại sau.</div>'}
+    <div class="pk-note">${canFight ? `Poké Ball trong túi: ${balls} quả.` : 'Đội hình không còn Pokémon đủ sức chiến đấu, hãy tới Trung tâm Pokémon trước.'}${water?`Đang hiện ${list.length} chạm trán gần đây, trong đó ${lockedCount} cá thể chưa câu lên. Cá thể câu được vẫn chiếm 1 trong 6 suất này; các cá thể dưới nước khác vẫn bị khóa.`:'点击“对战”沿用原有战斗流程，结束后自动补充附近遭遇。'}每场的变量立即结算，刷完再统一提交战斗摘要。</div>
+    ${pending ? `<div class="near-row"><div class="grow"><b>Nhật ký huấn luyện liên tiếp</b><br><span class="muted">Đã xong ${pending} trận; kết quả & lên cấp đã lưu. Nếu quên bấm cũng không sao: tin nhắn tiếp theo sẽ tự động tổng kết vào cốt truyện.</span></div><div class="acts"><button class="blue" data-wild-batch-finish="1">Xong luyện cấp & về cốt truyện</button></div></div>` : ''}`;
 }
 // 钓竿：破旧 Lv20 以下、好钓竿 Lv50 以下、厉害钓竿不限；超出上限的咬钩会断线。
 const FISHING_RODS=[{key:'old',zh:'破旧钓竿',cap:20},{key:'good',zh:'好钓竿',cap:50},{key:'super',zh:'厉害钓竿',cap:999}];
@@ -4876,7 +4876,7 @@ function dexFishing(pkm,st){
  const bag=pkm.player?.bag||{},owned=FISHING_RODS.filter(r=>Number(bag[r.zh])>0),best=owned[owned.length-1],rodOptions=owned.length?owned.map(r=>`<option value="${r.key}"${r===best?' selected':''}>${r.zh} · ${r.cap>=999?'不限等级':'Lv'+r.cap+' 以下'}</option>`).join(''):'<option value="">背包里没有钓竿</option>';
  const near=nearbyList(pkm,st),loc=near.loc,hab=near.habitat,label=near.ecology.habitatLabel||'当地水域',gamePlace=hab==='lake'?'lake':(['sea','coast','estuary','shore'].includes(hab)?'sea':'river');
  return `<div class="pkm-fishing" id="pkmFishingApp"><section class="scene" aria-label="第一人称钓鱼画面"><canvas id="water"></canvas>
-  <div class="scene-top"><button class="exit" id="exit">‹ Về mục Gần đây</button><div class="place-name" id="placeName">${esc(loc||'当前水域')}<small>STATUS BAR LOCATION · AUTO</small></div><span class="weather">${esc(label)} · 真实地点${sprayTag}</span></div>
+  <div class="scene-top"><button class="exit" id="exit">‹ Về mục Gần đây</button><div class="place-name" id="placeName">${esc(loc||'Vùng nước hiện tại')}<small>STATUS BAR LOCATION · AUTO</small></div><span class="weather">${esc(label)} · 真实地点${sprayTag}</span></div>
   <div class="landing" id="landing"><div class="splash-pixels"></div><img id="landingSprite" alt="钓上来的宝可梦"><b id="landingName"></b></div>
   <div class="bite" id="bite"><b>Pokémon cắn câu rồi!</b><small id="biteTime">Giật cần ngay!</small></div>
   <div class="scene-bottom"><small>FIRST-PERSON / Góc nhìn thứ nhất</small><strong id="sceneNote">Mặt nước yên ả, thích hợp để quăng cần đầu tiên.</strong><span class="water-tag" id="poolTag">${esc(label)}</span></div>
@@ -4900,8 +4900,8 @@ function mountFishingGame(m,pkm,st){
  if(!pool.length){
   m.nearMode='list';renderDex(m);
   const rep=pkm.world?.repel;
-  if(isObj(rep)&&repelKind(rep)!==GOLDEN_REPEL&&!repelExpired(rep,pkm))toast(`${rep.item}生效中：等级低于基准 Lv${Math.max(1,Number(rep.minLevel)||1)} 的水域遭遇都不会靠近，所以暂时没有可钓的宝可梦。`,'info');
-  else if(isObj(rep)&&repelKind(rep)===GOLDEN_REPEL&&!repelExpired(rep,pkm))toast(`${rep.item}生效中：水域遭遇已提升到基准 Lv${repelFloor(pkm)} 以上。`,'info');
+  if(isObj(rep)&&repelKind(rep)!==GOLDEN_REPEL&&!repelExpired(rep,pkm))toast(`${rep.item} đang có hiệu lực: Pokémon dưới nước thấp hơn mốc Lv${Math.max(1,Number(rep.minLevel)||1)} sẽ không lại gần, tạm thời không có cá thể nào để câu.`,'info');
+  else if(isObj(rep)&&repelKind(rep)===GOLDEN_REPEL&&!repelExpired(rep,pkm))toast(`${rep.item} đang có hiệu lực: Pokémon dưới nước đã được nâng lên từ mốc Lv${repelFloor(pkm)} trở lên.`,'info');
   return;
  }
  m.win.__PKMKantoFishingContext={location:near.loc,habitat:near.habitat,pool:pool.map(x=>[x.species,x.level,x.level,1,x.key,!!x.shiny,x.gender]),sprites:Object.fromEntries(pool.map(x=>[x.species,spriteUrl(x.species)]).filter(x=>x[1])),quick:Object.assign({},isObj(pkm.wild.fishingQuick)?pkm.wild.fishingQuick:{})};
@@ -4947,17 +4947,17 @@ function recordWildAttention(key){
  lsSet(storeKey,JSON.stringify(store));return reaction;
 }
 function startWildBattle(w,ui=null){
- if(w?.fishRequired&&!w?.fishReady){toast(`${w.species}在水域中活动，必须先成功钓起才能进入战斗或捕捉。`,'warning');return false;}
+ if(w?.fishRequired&&!w?.fishReady){toast(`${dispSpecies(w.species)} đang ở dưới nước, phải câu lên trước mới có thể chiến đấu hoặc bắt.`,'warning');return false;}
  const pkm=readPkm(),repel=pkm.world?.repel,lead=pkm.party.slots.find(x=>hasMon(x)&&x.isLead)||pkm.party.slots.find(hasMon),leadLv=Number(lead?.lv)||1;
- if(repelBlocks(repel,w?.level,pkm)){toast(`${repel.item}生效：等级低于首发 Lv${repel.minLevel||leadLv} 的${w.species}没有接近。`,'info');return false;}
+ if(repelBlocks(repel,w?.level,pkm)){toast(`${repel.item} đang có hiệu lực: ${dispSpecies(w.species)} thấp hơn mốc Lv${repel.minLevel||leadLv} không lại gần.`,'info');return false;}
  openBattle({source:'wild',key:'wild|'+w.key,wildKey:w.key,cfg:{id:'野生-'+w.species,event:'自由',type:'wild',opponent:'野生'+w.species,title:`野生的${w.species}被惹恼了，主动发起进攻！`,team:[{species:w.species,level:w.level,gender:w.gender,shiny:w.shiny}]},ui});
 }
 async function fleeWildEncounter(m,w,canFight){
  try{
   await writePkm(pkm=>{pkm.wild.used[w.key]='fled';});
-  toast(canFight?`${w.species}被连番打扰后受惊逃走了，附近出现了新的宝可梦。`:`${w.species}被惹恼后趁机逃开了；队伍暂时无法应战，附近遭遇已刷新。`,'warning');
+  toast(canFight?`${dispSpecies(w.species)} bị làm phiền liên tục nên hoảng sợ bỏ chạy, Pokémon mới đã xuất hiện gần đây.`:`${dispSpecies(w.species)} nổi cáu rồi bỏ chạy; đội hình tạm không thể chiến đấu, danh sách gần đây đã làm mới.`,'warning');
   renderDex(m);
- }catch(e){toast('附近宝可梦逃走了，但刷新记录没有写入：'+(e.message||e),'warning');}
+ }catch(e){toast('Pokémon gần đây đã bỏ chạy nhưng không ghi được làm mới: '+(e.message||e),'warning');}
 }
 function wildCryAt(m,key) {
   const pkm=readPkm(),st=currentNearbyState(m,{});
@@ -4966,7 +4966,7 @@ function wildCryAt(m,key) {
   if(w.fishRequired&&!w.fishReady)return;
   const reaction=recordWildAttention(key);if(!reaction)return;
   const canFight=pkm.party.slots.some(s=>hasMon(s)&&s.status!=='濒死'&&s.hp!==0);
-  if(reaction==='attack'&&canFight){toast(`${w.species}被你连番点击激怒，主动发起进攻！`,'warning');startWildBattle(w);}
+  if(reaction==='attack'&&canFight){toast(`${dispSpecies(w.species)} bị bạn chọc tức liên tục và chủ động lao vào tấn công!`,'warning');startWildBattle(w);}
   else fleeWildEncounter(m,w,canFight);
 }
 let ambientCryTimer=0;
@@ -4991,7 +4991,7 @@ function onDexClick(m, e) {
   if(t.dataset.centerHeal){healAtCenter().catch(e=>toast(e.message,'warning'));return;}
   if(t.dataset.wildBatchFinish){finishWildBatch().catch(e=>toast(e.message||String(e),'warning'));return;}
   if (t.dataset.tab) { const previous=m.tab;m.tab = t.dataset.tab;if(m.tab!=='near')m.nearMode='list';else if(previous!=='near')m.nearMode='list';renderDex(m); return; }
-  if(t.dataset.fishOpen){const pkm=readPkm(),st=currentNearbyState(m,{});const x=nearbyList(pkm,st);if(!x.list.some(row=>row.fishRequired&&!row.fishReady)){toast('当前没有可钓个体。','warning');renderDex(m);return;}m.nearMode='fishing';renderDex(m);return;}
+  if(t.dataset.fishOpen){const pkm=readPkm(),st=currentNearbyState(m,{});const x=nearbyList(pkm,st);if(!x.list.some(row=>row.fishRequired&&!row.fishReady)){toast('Hiện không có cá thể nào để câu.','warning');renderDex(m);return;}m.nearMode='fishing';renderDex(m);return;}
   if (t.dataset.loveAll) { m.loveAll = !m.loveAll; renderDex(m); return; }
   if(t.dataset.repelRetarget){showGoldenRepelRetarget(m);return;}
   if(t.dataset.repelCancel){
@@ -4999,14 +4999,14 @@ function onDexClick(m, e) {
       const rep=isObj(pk.world?.repel)?pk.world.repel:null;if(!rep)return false;
       pk.world.repelEnded={item:rep.item,targetName:String(rep.targetName||''),endedAt:Date.now(),at:stateTimeText(latestState()?.state,pk)};
       delete pk.world.repel;return true;
-    }).then(()=>{toast('已提前结束喷雾效果（不会返还道具）。');renderDex(m);}).catch(err=>toast('结束喷雾失败：'+(err?.message||err),'warning'));
+    }).then(()=>{toast('Đã kết thúc sớm hiệu lực thuốc xịt (không hoàn lại vật phẩm).');renderDex(m);}).catch(err=>toast('Kết thúc thuốc xịt thất bại: '+(err?.message||err),'warning'));
     return;
   }
   if (t.dataset.wild) {
     const pkm = readPkm(); const st = currentNearbyState(m,{});
     const w = nearbyList(pkm, st).list.find(x => x.key === t.dataset.wild);
-    if (!w) { toast('这只宝可梦已经不在附近了'); renderDex(m); return; }
-    if(w.fishRequired&&!w.fishReady){toast(`${w.species}需要先钓起；成功钓获后才开放战斗与捕捉。`,'warning');return;}
+    if (!w) { toast('Pokémon này không còn ở gần đây nữa'); renderDex(m); return; }
+    if(w.fishRequired&&!w.fishReady){toast(`${dispSpecies(w.species)} cần được câu lên trước rồi mới mở chiến đấu và thu phục.`,'warning');return;}
     startWildBattle(w,t.dataset.mode==='catch'?{openBalls:true}:null);
   }
 }
@@ -9418,7 +9418,7 @@ function openPanel() {
 function voiceRow(s, where, i) {
   const pref = monVoicePref(s), eff = pref || globalVoice(), st = cryStatus(s);
   const chip = (v, label, title) => `<button type="button" data-op="voice" data-v="${v}" data-i="${i}" data-w="${where}" class="${(pref || '') === v ? 'on' : !pref && v === eff ? 'eff' : ''}" title="${esc(title)}">${label}</button>`;
-  return `<div class="vc"><span class="vl">Tiếng kêu</span><span class="seg">${chip('', 'Mặc định', `跟随下方的默认配音（现在是${VOICE_ZH[globalVoice()]}）`)}${chip('anime', '🎬 Anime', 'Dùng giọng anime cho Pokémon này')}${chip('game', '🎮 Game', 'Dùng tiếng kêu bản game gốc')}</span><button type="button" class="hear" data-op="hear" data-i="${i}" data-w="${where}" title="试听一声">▶</button><i class="vs ${st.cls}">${esc(st.text)}</i></div>`;
+  return `<div class="vc"><span class="vl">Tiếng kêu</span><span class="seg">${chip('', 'Mặc định', `Theo cài đặt giọng mặc định bên dưới (hiện là ${VOICE_ZH[globalVoice()]})`)}${chip('anime', '🎬 Anime', 'Dùng giọng anime cho Pokémon này')}${chip('game', '🎮 Game', 'Dùng tiếng kêu bản game gốc')}</span><button type="button" class="hear" data-op="hear" data-i="${i}" data-w="${where}" title="试听一声">▶</button><i class="vs ${st.cls}">${esc(st.text)}</i></div>`;
 }
 // 打开面板时探测这一页宝可梦有没有动漫录音，探测完刷新一次小字
 const cryUnsure = new Set();
@@ -9507,11 +9507,11 @@ function panelAudioSettings() {
   const seg = (op, v, label, on, title = '') => `<button type="button" data-op="${op}" data-v="${v}" class="${on ? 'on' : ''}"${title ? ` title="${esc(title)}"` : ''}>${label}</button>`;
   return `<div class="pk-snd">
     <div class="r"><span class="l">Âm lượng tiếng kêu</span><input type="range" min="0" max="100" step="5" value="${cvol}" data-op="vol" title="Âm lượng tiếng kêu"><b class="vv">${cvol}</b></div>
-    <div class="r"><span class="l">Giọng mặc định</span><span class="seg">${seg('gvoice', 'anime', '🎬 Giọng Anime', gv === 'anime', '没单独选过的宝可梦都用动漫配音')}${seg('gvoice', 'game', '🎮 Tiếng Game', gv === 'game', '没单独选过的宝可梦都用原作游戏叫声')}</span></div>
-    <div class="r"><span class="l">Khi không có âm thanh anime</span><span class="seg">${seg('fallback', 'tts', '🗣️ Giọng đọc TTS', fb === 'tts', tts ? '用浏览器的中文语音喊它的名字（按体型调音高）' : '这台设备暂时没有中文语音，会自动改播游戏叫声')}${seg('fallback', 'game', '🎮 游戏叫声', fb === 'game', '无动漫录音时播放原作游戏叫声；当前为默认')}${seg('fallback', 'mute', '🔇 不出声', fb === 'mute')}</span></div>
+    <div class="r"><span class="l">Giọng mặc định</span><span class="seg">${seg('gvoice', 'anime', '🎬 Giọng Anime', gv === 'anime', 'Pokémon chưa chọn riêng đều dùng giọng Anime')}${seg('gvoice', 'game', '🎮 Tiếng Game', gv === 'game', '没单独选过的宝可梦都用原作游戏叫声')}</span></div>
+    <div class="r"><span class="l">Khi không có âm thanh anime</span><span class="seg">${seg('fallback', 'tts', '🗣️ Giọng đọc TTS', fb === 'tts', tts ? 'Dùng giọng đọc trình duyệt gọi tên Pokémon (chỉnh cao độ theo kích thước)' : '这台设备暂时没有中文语音，会自动改播游戏叫声')}${seg('fallback', 'game', '🎮 游戏叫声', fb === 'game', '无动漫录音时播放原作游戏叫声；当前为默认')}${seg('fallback', 'mute', '🔇 不出声', fb === 'mute')}</span></div>
     ${fb === 'tts' && !tts ? '<div class="warn">这台设备的浏览器暂时没有中文语音：语音合成会自动改播游戏叫声（在系统设置里装上中文语音包后刷新即可）。</div>' : ''}
     <details class="adv"${baseVal ? ' open' : ''}><summary>Nguồn âm thanh Anime (Nâng cao)</summary><div class="r"><input type="text" data-op="cbase" value="${esc(baseVal)}" placeholder="留空 = 网站的 st-bridge/audio/cries/" spellcheck="false"><button type="button" data-op="cbase-save">Lưu</button></div><small>录音按「英文名小写.mp3」命名（pikachu.mp3、mrmime.mp3……对照表见网站 st-bridge/audio/cries/CHECKLIST.md）。只放在自己电脑上：放进酒馆的 public/pkm-cries/，这里填 /pkm-cries/。现在读取：${esc(CRY_BASE)}</small></details>
-    <div class="pk-note">🎬 动漫配音有录音就播你的录音；尚无录音时按上方设置回退。🎮 游戏配音为原作游戏叫声。配音设置保存在当前浏览器。</div>
+    <div class="pk-note">🎬 Giọng Anime phát bản thu nếu có, nếu chưa có sẽ lùi về cài đặt phía trên. 🎮 Tiếng Game là tiếng kêu nguyên bản. Cài đặt lưu trên trình duyệt hiện tại.</div>
   </div>`;
 }
 function expPanelMarkup(mon){
@@ -9629,7 +9629,7 @@ function genderRepairDetailMarkup(mon){
  const buttons=opts.map(g=>`<button type="button" class="action" data-op="gender-repair" data-gender-choice="${g}">${labels[g]}</button>`).join('');
  const random=rate!==null&&opts.length>1?'<button type="button" class="action primary" data-op="gender-repair" data-gender-choice="random">Ngẫu nhiên theo tỷ lệ loài</button>':'';
  const detail=rate===null?'物种性别表未收录，请根据可信记录手动选择。':rate===-1?'此物种为无性别。':rate===0?'此形态仅雄性。':rate===8?'此形态仅雌性。':`此物种雌性比例 ${rate}/8，雄性比例 ${8-rate}/8。`;
- return `<section class="detail-section"><h5 class="section-title">Sửa giới tính thiếu/lỗi</h5><p class="pk-note">${esc(detail)} 缺失记录无法还原历史；非法记录须按物种纠错。操作前会请求确认，合法的已有性别不会重抽。</p><div class="actions">${buttons}${random}</div></section>`;
+ return `<section class="detail-section"><h5 class="section-title">Sửa giới tính thiếu/lỗi</h5><p class="pk-note">${esc(detail)} Bản ghi thiếu không thể khôi phục lịch sử cũ; bản ghi sai sẽ được sửa theo đúng loài. Hệ thống sẽ hỏi xác nhận trước khi thực hiện và không đổi các giới tính hợp lệ.</p><div class="actions">${buttons}${random}</div></section>`;
 }
 function repairGenderWrite(plans, mode, expected){
  const run=async()=>{
@@ -9691,7 +9691,7 @@ async function promptGenderRepair(all,choice){
  if(!P.confirm(message))return;
  const plans=selected.map(x=>({scope:x.scope,index:x.index,speciesId:x.id,choice:x.choice,fingerprint:genderFingerprint(x.mon)}));
  const result=await repairGenderWrite(plans,all?'bulk':'single',expected);renderPanel();
- toast(`已补设 ${result.length} 只的性别；合法的已有记录未改动。`);
+ toast(`Đã bổ sung giới tính cho ${result.length} Pokémon; các bản ghi hợp lệ được giữ nguyên.`);
 }
 function panelDetailMarkup(pkm) {
   const selection=panelSelection;
@@ -9784,15 +9784,15 @@ async function onVoiceOp(b) {
   if (op === 'fallback') { lsSet('pkmKantoCryFallback', FALLBACKS.includes(b.dataset.v) ? b.dataset.v : 'game'); renderPanel(); previewCry(undefined, 'anime'); return; }
   if (op === 'cbase-save') {
     const v = String(b.parentElement?.querySelector('[data-op=cbase]')?.value || '').trim();
-    if (v && !/^(https?:\/\/|\/)/i.test(v)) { toast('录音地址要以 http(s):// 或 / 开头，例如 /pkm-cries/', 'warning'); return; }
-    setCryBase(v); cryUnsure.clear(); toast(v ? '动漫录音地址已保存：' + CRY_BASE : '已恢复默认录音地址'); renderPanel(); return;
+    if (v && !/^(https?:\/\/|\/)/i.test(v)) { toast('Đường dẫn âm thanh phải bắt đầu bằng http(s):// hoặc /, ví dụ /pkm-cries/', 'warning'); return; }
+    setCryBase(v); cryUnsure.clear(); toast(v ? 'Đã lưu đường dẫn âm thanh Anime: ' + CRY_BASE : 'Đã khôi phục đường dẫn âm thanh mặc định'); renderPanel(); return;
   }
   const where = b.dataset.w, i = Number(b.dataset.i);
   const pick = p => (where === 'box' ? p.party.box : p.party.slots)[i];
   let s = pick(readPkm()); if (!hasMon(s)) return;
   if (op === 'voice') {
     if (!s.uid) { await writePkm(() => {}); s = pick(readPkm()); } // 写一次变量会给每只都补上 uid
-    const key = monCryKey(s); if (!key) { toast('这只宝可梦还没有身份标识，稍后再试', 'warning'); return; }
+    const key = monCryKey(s); if (!key) { toast('Pokémon này chưa có mã định danh, vui lòng thử lại sau', 'warning'); return; }
     lsSet(key, VOICES.includes(b.dataset.v) ? b.dataset.v : null);
     renderPanel();
   }
@@ -9800,10 +9800,10 @@ async function onVoiceOp(b) {
 }
 async function setBattleGear(index,value){
  const before=readPkm(),mon=before.party?.slots?.[index];
- if(!hasMon(mon)){toast('队伍位置已变化，请重新选择。','warning');return;}
+ if(!hasMon(mon)){toast('Vị trí đội hình đã thay đổi, vui lòng chọn lại.','warning');return;}
  const api=globalThis.PKMBattleGear;if(!api){toast('战斗装备数据未加载，请部署新版战斗系统文件。','warning');return;}
- if(value&&!api.choiceForValue({...mon,species:speciesId(mon.species||mon.name)},before.player?.bag||{},moveIdOf,value)){toast('该装备已不在背包，或与这只宝可梦／招式不兼容。','warning');renderPanel();return;}
- if(!value&&!mon.battleGear){toast('这只宝可梦没有装备战斗系统道具。');return;}
+ if(value&&!api.choiceForValue({...mon,species:speciesId(mon.species||mon.name)},before.player?.bag||{},moveIdOf,value)){toast('Trang bị này không còn trong túi hoặc không tương thích với Pokémon/chiêu thức này.','warning');renderPanel();return;}
+ if(!value&&!mon.battleGear){toast('Pokémon này chưa gắn trang bị hệ thống chiến đấu.');return;}
  let changed=false,kind='';
  try{
   await writePkm(pkm=>{
@@ -9812,12 +9812,12 @@ async function setBattleGear(index,value){
    const result=api.applyEquipment(m,pkm.player.bag,value,moveIdOf,speciesId(m.species||m.name));
    changed=!!result.changed;kind=result.choice?.kind||'';
   });
-  if(changed){renderPanel();toast(value?(kind==='mega'?'超级进化石已带上；进入对战后可发动超级进化。':'Ｚ纯晶已带上；进入对战后可发动同属性Ｚ招式。'):'已取下并放回背包。');}
+  if(changed){renderPanel();toast(value?(kind==='mega'?'Đã gắn Đá Tiến Hóa Mega; vào trận có thể kích hoạt Tiến Hóa Mega.':'Đã gắn Z-Crystal; vào trận có thể dùng Z-Move cùng hệ.'):'Đã tháo và cất lại vào túi.');}
  }catch(err){toast(err?.message||String(err),'warning');renderPanel();}
 }
 async function setHeldUnified(index,value){
- if(PD.getElementById('pkm-kanto-modal')){toast('对战中不能更换携带道具。','warning');return;}
- if(!value){toast('请先在下拉框里选择要携带的道具。');return;}
+ if(PD.getElementById('pkm-kanto-modal')){toast('Không thể đổi vật phẩm mang theo khi đang chiến đấu.','warning');return;}
+ if(!value){toast('Vui lòng chọn vật phẩm muốn mang theo trong danh sách trước.');return;}
  if(value.startsWith('g:')){await setBattleGear(index,value.slice(2));return;}
  let name='';try{name=decodeURIComponent(value.slice(2));}catch(_){}
  let done=null;
@@ -9837,11 +9837,11 @@ async function setHeldUnified(index,value){
    m.item=HELD_ITEM_ZH_BY_ID[id]||name;
    done={to:m.item,from:old||gearItem,who:monName(m)};
   });
-  if(done){renderPanel();toast(`${done.who}带上了${done.to}${done.from?`（原来的${done.from}已放回背包）`:''}。`);}
+  if(done){renderPanel();toast(`${done.who} đã mang ${done.to}${done.from?` (${done.from} cũ đã cất lại vào túi)`:''}.`);}
  }catch(err){toast(err?.message||String(err),'warning');renderPanel();}
 }
 async function clearHeldUnified(index){
- if(PD.getElementById('pkm-kanto-modal')){toast('对战中不能更换携带道具。','warning');return;}
+ if(PD.getElementById('pkm-kanto-modal')){toast('Không thể đổi vật phẩm mang theo khi đang chiến đấu.','warning');return;}
  let done=null;
  try{
   await writePkm(pkm=>{
@@ -9856,12 +9856,12 @@ async function clearHeldUnified(index){
    for(const n of back)giveBagItem(pkm,n,1);
    done={items:back,who:monName(m)};
   });
-  if(done){renderPanel();toast(`${done.who}取下了${done.items.join('、')}，已放回背包。`);}
+  if(done){renderPanel();toast(`${done.who} đã tháo ${done.items.join(', ')} và cất lại vào túi.`);}
  }catch(err){toast(err?.message||String(err),'warning');renderPanel();}
 }
 // value：''（不用）｜'dynamax'｜'gmax'｜'tera:Fire'
 async function setMechanicDevice(index,value){
- if(PD.getElementById('pkm-kanto-modal')){toast('对战中不能更换战斗系统。','warning');return;}
+ if(PD.getElementById('pkm-kanto-modal')){toast('Không thể đổi hệ thống chiến đấu khi đang trong trận.','warning');return;}
  let done=null;
  try{
   await writePkm(pkm=>{
@@ -9894,7 +9894,7 @@ async function onPanelClick(e) {
       const pkm = readPkm(), pages = Math.max(1, Math.ceil((pkm.party.box.length + 1) / 30));
       panelBoxPage = (panelBoxPage + Number(b.dataset.page) + pages) % pages;
       panelSelection = null; renderPanel();
-      if (pages === 1) toast(`当前仓库共 ${pkm.party.box.length} 只，只有第 1 页。`);
+      if (pages === 1) toast(`Hộp PC hiện có ${pkm.party.box.length} Pokémon, chỉ có trang 1.`);
       return;
     }
     const op = b.dataset.op, i = Number(b.dataset.i);
@@ -9908,21 +9908,21 @@ async function onPanelClick(e) {
     if(op==='learn-pending'){const sel=panelSelection,pk=readPkm(),list=sel?.scope==='party'?pk.party.slots:pk.party.box,mon=list?.[sel?.index];if(mon?.uid)showPendingMovePrompt(mon.uid);return;}
     if(op==='move-adjust'){const sel=panelSelection,pk=readPkm(),list=sel?.scope==='party'?pk.party.slots:pk.party.box,mon=list?.[sel?.index];if(mon?.uid)showMoveAdjust(mon.uid);return;}
     if(op==='effort-recommend'){
-      const sel=panelSelection;if(!sel)return;const pkm=readPkm(),source=sel.scope==='party'?pkm.party.slots:pkm.party.box,mon=source?.[sel.index];if(!hasMon(mon)){toast('宝可梦已变化，请重新选择。','warning');return;}
+      const sel=panelSelection;if(!sel)return;const pkm=readPkm(),source=sel.scope==='party'?pkm.party.slots:pkm.party.box,mon=source?.[sel.index];if(!hasMon(mon)){toast('Dữ liệu Pokémon đã thay đổi, vui lòng chọn lại.','warning');return;}
       const budget=effortEarned(mon);
-      if(budget<=0){toast('这只宝可梦还没获得过努力值：先战斗或使用六项增强剂，再来分配。','warning');return;}
+      if(budget<=0){toast('Pokémon này chưa có điểm EV: hãy chiến đấu hoặc dùng vật phẩm tăng chỉ số trước rồi phân bổ.','warning');return;}
       const plan=recommendEfforts(mon,budget),inputs=[...PD.querySelectorAll('[data-ev-stat]')];for(const input of inputs){const value=plan[input.dataset.evStat];if(Number.isInteger(value))input.value=String(value);}updateEffortPreview();toast(`推荐方案已在 ${budget} 点已获额度内填入；确认后点击“保存分配”。`);return;
     }
     if(op==='effort-clear'){
       for(const input of PD.querySelectorAll('[data-ev-stat]'))input.value='0';
-      updateEffortPreview();toast('输入框已清空为 0；点击“保存分配”才会写入。');return;
+      updateEffortPreview();toast('Đã đặt các ô về 0; bấm “Lưu phân bổ” để ghi lại.');return;
     }
     if(op==='effort-save'){
       const sel=panelSelection;if(!sel)return;const source=sel.scope==='party'?'party':'box',values=effortInputValues();
       let saved='',error='';
       try{await writePkm(pkm=>{const list=source==='party'?pkm.party.slots:pkm.party.box,mon=list?.[sel.index];if(!hasMon(mon)){error='missing';return;}if(!isObj(mon.stats_meta))mon.stats_meta={ivs:{},ev_level:0,ev_earned:0};const budget=effortEarned(mon),checked=validateEffortSpread(values,budget);if(!checked.ok){error=checked.reason;return;}mon.stats_meta.evs={...values};mon.stats_meta.ev_earned=budget;saved='ok';});}catch(err){toast('努力值写回失败：'+(err?.message||err),'warning');return;}
       if(error){toast(error,'warning');return;}
-      if(!saved){toast('宝可梦已变化，努力值未保存。','warning');return;}renderPanel();toast('努力值分配已保存（未使用已获得额度以外的点数）。');return;
+      if(!saved){toast('Dữ liệu Pokémon đã thay đổi, chưa lưu điểm EV.','warning');return;}renderPanel();toast('Đã lưu phân bổ điểm EV.');return;
     }
     if(op==='tm-shop'){showMoveMachineShop();return;}
 
@@ -10467,7 +10467,7 @@ const teamText = team => (team || []).map(p => (typeof p === 'string' ? p : `${p
 function openBattle(spec) {
   if (isTauriTavernHost()) LOG('检测到 TauriTavern 宿主：对战覆盖层将保持在 top layer 最上层');
   const blocked=writeBlockReason();if(blocked){toast(blocked,'warning');return;}
-  if (modal) { toast('已经有一场对战在进行中'); return; }
+  if (modal) { toast('Đang có một trận đấu diễn ra rồi'); return; }
   const pkm = readPkm();
   const sess = spec.sess || null;
   if (!spec.cfg || !Array.isArray(spec.cfg.team) || !spec.cfg.team.length) { toast('对战块里没有对手宝可梦（team）', 'warning'); if (sess) { sess.error = '对战块缺少 team'; entryStatus(sess); } return; }
@@ -10529,7 +10529,7 @@ function openBattle(spec) {
     if (modal !== currentModal || currentModal.launchStarted) return;
     currentModal.launchStarted = true;
     clearTimeout(currentModal.fullscreenTimer); currentModal.fullscreenTimer = null;
-    if (comp.added.length) toast(`${comp.who}现在带着 ${cfg.team.length} 只：对战块漏写的${comp.added.join('、')}已按原作进度补上`, 'info');
+    if (comp.added.length) toast(`${comp.who} hiện mang theo ${cfg.team.length} Pokémon: đã tự động bổ sung ${comp.added.join(', ')} theo tiến độ nguyên tác`, 'info');
     launchBattle(currentModal).catch(err=>{LOG('启动对战失败',err);setBar('对战启动失败：'+(err?.message||err));});
   };
   currentModal.fullscreenTimer = P.setTimeout(() => {
@@ -10703,9 +10703,9 @@ async function launchBattle(m) {
   const tag = uid();
   const { engine, balls, type, fmt, genderCorrections, rental } = engineConfig({ ...m.spec, cfg: m.cfg, npcTier }, pkm, tag);
   if(rosterNote&&engine.host)engine.host.intro=(rosterNote+' '+String(engine.host.intro||'')).trim();
-  if(genderCorrections?.length)toast('对战配置中的性别不符合物种或无法识别，已在新遭遇中校正：'+genderCorrections.join('；'),'warning');
+  if(genderCorrections?.length)toast('Giới tính trong cấu hình trận đấu không hợp lệ với loài, đã tự động chỉnh: '+genderCorrections.join('; '),'warning');
   if(rental)LOG('考场借用队伍：'+rental.team.map(e=>`${e.species} Lv${e.level}（${e.moves.join('/')}）`).join('；'));
-  if (!engine.p1.entrants[0].party.length) { toast('队伍里的宝可梦都失去了战斗能力，先去宝可梦中心治疗吧。', 'warning'); closeBattle(true); return; }
+  if (!engine.p1.entrants[0].party.length) { toast('Tất cả Pokémon trong đội đều đã gục, hãy tới Trung tâm Pokémon hồi phục trước.', 'warning'); closeBattle(true); return; }
   // 借用队伍不对应任何真实格位：不取持有物/招式快照，结算时也不写回。
   const heldSnapshots=rental?{}:Object.fromEntries(engine.p1.entrants[0].party.map(e=>[e.hostSlot,PKMHeldSync.snapshot(pkm.party.slots[e.hostSlot],e,heldItemId)]));
   const partyUids=pkm.party.slots.map(s=>hasMon(s)?String(s.uid||''):null);
@@ -11110,13 +11110,13 @@ function scheduleWildAutoSettleCleanup(mesid){
 }
 async function finishWildBatch(){
   const before=readPkm(),items=unsettledWild(before,findStat()?.id??-1).slice();
-  if(!items.length){toast('目前没有待提交的连续战斗记录。');return;}
-  const ta=PD.getElementById('send_textarea');if(!ta){toast('找不到酒馆输入框；战斗变量已保存，暂时无法提交摘要。','warning');return;}
+  if(!items.length){toast('Hiện không có nhật ký huấn luyện liên tiếp nào chờ gửi.');return;}
+  const ta=PD.getElementById('send_textarea');if(!ta){toast('Không tìm thấy ô nhập chat; biến trận đấu đã lưu nhưng tạm chưa điền được tóm tắt.','warning');return;}
   const data={type:'wild-training-batch',count:items.length,battles:items};
   const lines=wildBatchLines(items,true);
   const text=`<pkm_result>${JSON.stringify(data)}</pkm_result>\n【战斗结果】连续野外训练汇总｜共 ${items.length} 场\n${lines}\n（各场战斗的 HP、状态、剩余 PP、经验、等级、亲密值和战绩均已即时写入变量；刷级结束不自动治疗，去宝可梦中心完成治疗后才会恢复 PP。请依据这份汇总简要描写训练过程并回到当前剧情，不要重新结算或改写胜负，也不要重复写入这些变量。）`;
   await writePkm(pkm=>{pkm.wild.pendingResults=[];});
-  fillInput(text);toast(`已将 ${items.length} 场连续训练汇总到输入框；发送这一条即可回剧情。`);
+  fillInput(text);toast(`Đã điền tóm tắt ${items.length} trận huấn luyện liên tiếp vào ô nhập; bấm gửi để quay lại cốt truyện.`);
 }
 const GYM_BADGE_HINTS=[
   ['Jade Star Badge',['jade star badge','kumquat','luana','huy hiệu sao ngọc','琉璃徽章','榴柑','琉丽']],
@@ -11442,7 +11442,7 @@ async function takeStarter(button){
   if(takingStarter)return;
   takingStarter=true;button.disabled=true;
   try{await claimReservedStarter();}
-  catch(e){toast(e?.message||'领取失败','warning');}
+  catch(e){toast(e?.message||'Nhận thất bại','warning');}
   finally{takingStarter=false;button.disabled=false;if(!destroyed){renderStarterClaim();if(PD.getElementById('pkm-kanto-panel'))renderPanel();refreshAll();}}
 }
 async function claimReservedStarter(){
@@ -11459,7 +11459,7 @@ async function claimReservedStarter(){
     pkm.integration.starterReceipt={uid:mon.uid,messageId:latestState()?.id??null,time:latestState()?.state?.时间||pkm.world.time};
     delete pkm.integration.pendingStarter;
   });
-  toast('已由你确认领取皮卡丘：'+where+'。');
+  toast('Bạn đã xác nhận nhận Pikachu: '+where+'.');
 }
 function renderStarterClaim(){
   let el=PD.getElementById('pkm-claim-starter');const pkm=readPkm();
@@ -12045,7 +12045,7 @@ function careBatchInfo(name,mon,pkm,requested=1){
 }
 function showCare(name,id,options={}){
  if(isPPItem(name)){showPPItemTargetMenu(name,options.dragged? id:null);return;}
- if(PD.getElementById('pkm-kanto-modal')){toast('对战中请在对战窗口使用道具，避免与战斗结算冲突。');return;}
+ if(PD.getElementById('pkm-kanto-modal')){toast('Khi đang chiến đấu vui lòng dùng vật phẩm ngay trong cửa sổ trận đấu để tránh xung đột kết toán.');return;}
  const pkm=readPkm(),mon=pkm.party.slots.find(m=>m.uid===id),evolutionItem=hasItemEvolution(name),evolutionUse=evolutionItem&&(!heldItemId(name)||options.dragged===true),directCareUse=options.dragged===true&&isCareItem(name),equipId=(evolutionUse||directCareUse)?'':heldItemId(name);if(!mon||!isFollowing(pkm,id)||(!isDirectUseItem(name)&&!equipId)||!(Number(pkm.player.bag[name])>0))return;
  const quantityEnabled=isCareItem(name)&&!equipId&&!evolutionUse,maxQuantity=Math.max(1,Math.floor(Number(pkm.player.bag[name])||1));let selectedQuantity=1;
  pendingCare={name,id,equipId,evolutionUse,directUse:directCareUse,quantity:1};PD.getElementById('pkm-care-confirm')?.remove();const d=PD.createElement('div');d.id='pkm-care-confirm';d.className='pkb';
@@ -12055,7 +12055,7 @@ function showCare(name,id,options={}){
   const evolutionText=effect.evolution?.valid?`<p>进化：${esc(monName(mon))} → <b>${esc(effect.evolution.target)}</b></p>`:'';
   const effectText=effect.equipment?`<p>本次对战携带<b>${esc(HELD_ITEM_ZH_BY_ID[equipId]||name)}</b>；${mon.item?`替换当前携带的${esc(mon.item)}（旧道具放回背包）。`:'该物品将从背包转为携带道具。'}</p>`:effect.levelUp?`<p>等级：Lv.${Number(mon.lv)||5} → Lv.${(Number(mon.lv)||5)+1}；将检查该等级招式与等级进化。</p>`:effect.evStat?`<p>${esc(K.STAT_ZH[effect.evStat]||effect.evStat)}努力值 +${effect.evGain}（该项 ${effect.evNow}/${252}，总计 ${effect.evTotal}/510）。</p>`:effect.evolution?.valid?evolutionText:`<p>HP ${effect.hp}/${effect.max}${hpText}</p>${statusText}${effect.friendshipLoss?`<p>亲密度：${Number.isFinite(Number(mon.friendship?.official))?Number(mon.friendship.official):FRIENDSHIP_DEFAULT} → ${Math.max(0,(Number.isFinite(Number(mon.friendship?.official))?Number(mon.friendship.official):FRIENDSHIP_DEFAULT)-effect.friendshipLoss)}（−${effect.friendshipLoss}）</p>`:''}`;
   const consumed=effect.equipment?1:(Number(effect.used)||(effect.valid?1:0)),qtyControl=quantityEnabled?`<div data-care-qty-wrap style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0;font-weight:700">使用数量 <button type="button" class="ghost" data-care-step="-1" style="padding:4px 12px">−</button><input type="number" inputmode="numeric" data-care-quantity min="1" max="${maxQuantity}" step="1" value="${selectedQuantity}" style="width:72px;padding:6px;border:1px solid #b7c3d5;border-radius:8px;text-align:center"><button type="button" class="ghost" data-care-step="1" style="padding:4px 12px">＋</button><button type="button" class="ghost" data-care-step="max" style="padding:4px 10px">Tối đa hiệu lực</button></div><small>库存 ${maxQuantity} 个。若目标提前达到效果上限，只扣实际生效数量。</small>`:'',usageText=effect.valid?`确认后实际扣除 ${consumed} 个；取消不消耗。${quantityEnabled&&consumed<selectedQuantity?`所选 ${selectedQuantity} 个中仅 ${consumed} 个生效，其余保留在背包。`:''}`:`当前使用无效：${esc(effect.reason)} 不会扣除物品。`;
-  const careHead=`<h3>${effect.equipment?'确认携带':effect.levelUp?'确认升级':effect.evStat?'确认增强':effect.evolution?.valid?'确认进化':`确认${canonicalCareItem(name)==='橙橙果'?'喂食':'使用物品'}`}</h3><div class="care-line">${itemIcon(name)}<b>${esc(name)}</b> → ${spriteImg(mon.species)}<b>${esc(monName(mon))}</b></div>`,careBody=`${effectText}<p>${usageText}</p><div class="acts"><button class="ghost" data-care="cancel">Hủy</button><button class="blue" data-care="confirm" ${effect.valid?'':'disabled'}>${effect.equipment?'确认携带':effect.levelUp?'确认升级':effect.evolution?.valid?'确认进化':quantityEnabled?`确认使用 ${consumed} 个`:'确认使用'}</button></div><small>确认后会同步修改宝可梦与背包存档；无效使用不扣道具。</small>`;
+  const careHead=`<h3>${effect.equipment?'Xác nhận mang theo':effect.levelUp?'Xác nhận lên cấp':effect.evStat?'Xác nhận tăng chỉ số':effect.evolution?.valid?'Xác nhận tiến hóa':`Xác nhận ${canonicalCareItem(name)==='橙橙果'?'cho ăn':'dùng vật phẩm'}`}</h3><div class="care-line">${itemIcon(name)}<b>${esc(name)}</b> → ${spriteImg(mon.species)}<b>${esc(monName(mon))}</b></div>`,careBody=`${effectText}<p>${usageText}</p><div class="acts"><button class="ghost" data-care="cancel">Hủy</button><button class="blue" data-care="confirm" ${effect.valid?'':'disabled'}>${effect.equipment?'Xác nhận mang theo':effect.levelUp?'Xác nhận lên cấp':effect.evolution?.valid?'Xác nhận tiến hóa':quantityEnabled?`确认使用 ${consumed} 个`:'确认使用'}</button></div><small>确认后会同步修改宝可梦与背包存档；无效使用不扣道具。</small>`;
   const liveCard=d.querySelector('.care-card');
   if(liveCard&&liveCard.querySelector('[data-care-head]')){liveCard.querySelector('[data-care-head]').innerHTML=careHead;liveCard.querySelector('[data-care-body]').innerHTML=careBody;}
   else d.innerHTML=`<div class="care-card"><div data-care-head style="display:contents">${careHead}</div>${qtyControl}<div data-care-body style="display:contents">${careBody}</div></div>`;
@@ -12098,11 +12098,11 @@ async function applyCare(){
   if(ef.curedConfusion){m.confused=false;m.confusion=false;}
   if(ef.friendshipLoss){if(!isObj(m.friendship))m.friendship={official:FRIENDSHIP_DEFAULT};const raw=Number(m.friendship.official),current=Number.isFinite(raw)?Math.max(0,Math.min(255,raw)):FRIENDSHIP_DEFAULT;const next=Math.max(0,current-ef.friendshipLoss);m.friendship.official=next;friendshipChange=current-next;}
   const count=Number(pkm.player.bag[op.name])||0;if(count<=usedCount)delete pkm.player.bag[op.name];else pkm.player.bag[op.name]=count-usedCount;if(!ef.equipment)setHpRegenBaseline(pkm,m);revived=ef.revive;cured=ef.cured;healed=ef.heal;applied=true;});
- PD.getElementById('pkm-care-confirm')?.remove();if(!applied){toast('目标、状态或物品数量已变化；未使用，也未扣除物品。');return;}
+ PD.getElementById('pkm-care-confirm')?.remove();if(!applied){toast('Mục tiêu, trạng thái hoặc số lượng vật phẩm đã thay đổi; chưa sử dụng và không trừ đồ.');return;}
  const el=PD.querySelector('.pkm-follow-unit[data-uid="'+op.id+'"]');el?.__originalMood?.happy(canonicalCareItem(op.name)==='橙橙果'?'feed':'medicine');
  const outcomes=[];if(revived)outcomes.push('濒死复苏');if(healed>0)outcomes.push(`HP +${healed}`);if(cured)outcomes.push('异常状态已治愈');if(evChange)outcomes.push(`${K.STAT_ZH[evChange.stat]||evChange.stat}努力值 +${evChange.gain}`);if(friendshipChange>0)outcomes.push(`游戏亲密度 -${friendshipChange}`);
- if(evolved)toast(`${evolved.from}使用${op.name}后进化为${evolved.to}；背包已扣除 1 个，图鉴与队伍存档已同步。`);
- else if(equipped)toast(`${equipped.to}已交给${monName(readPkm().party.slots.find(m=>m.uid===op.id))}携带${equipped.from?`（旧道具${equipped.from}已放回背包）`:''}；存档已同步。`);
+ if(evolved)toast(`${dispSpecies(evolved.from)} dùng ${op.name} và tiến hóa thành ${dispSpecies(evolved.to)}; đã trừ 1 cái và đồng bộ Pokédex/đội hình.`);
+ else if(equipped)toast(`Đã giao ${equipped.to} cho ${monName(readPkm().party.slots.find(m=>m.uid===op.id))} mang theo${equipped.from?` (${equipped.from} cũ đã cất lại vào túi)`:''}; đã đồng bộ dữ liệu.`);
  else if(leveled){const mon=readPkm().party.slots.find(m=>m.uid===op.id),balls=levelEvolutions.filter(e=>e.ballUsed==='精灵球').length;const changes=[`Lv.${leveled.from}→Lv.${leveled.to}`,levelEvolutions.length?'进化为'+levelEvolutions.map(e=>e.to).join('、'):'',levelLearned.length?'学会'+levelLearned.join('、'):'',levelPending.length?'待替换'+levelPending.join('、'):'',balls?'进化额外消耗精灵球×'+balls:''].filter(Boolean).join('；');toast(`${monName(mon)}使用神奇糖果：${changes}。${levelLearnsetUnavailable?'招式表不可用，未猜测招式。':''}`);renderPanel();if(levelPending.length)schedulePendingMovePrompt();}
  else toast(`${op.name}${usedCount>1?`×${usedCount}`:''}已使用：${outcomes.join('，')}；${usedCount<requestedCount?`所选 ${requestedCount} 个中实际仅消耗 ${usedCount} 个，其余保留；`:''}背包与队伍状态已同步。`);
 }
@@ -12134,7 +12134,7 @@ function purchaseMoveMachine(pkm,moveName){
  pkm.player.bag=bag;pkm.player.bag[sku]=1;pkm.player.reputation=rep-1000;return{ok:true,sku,balance:pkm.player.reputation};
 }
 async function showMoveMachineShop(){
- try{await TM_COMPATIBILITY_READY;}catch(_){}if(!TM_COMPATIBILITY){toast('招式学习器兼容表未加载；为避免出现非列表招式或不兼容招式，商店暂不可用。','warning');return;}
+ try{await TM_COMPATIBILITY_READY;}catch(_){}if(!TM_COMPATIBILITY){toast('Chưa tải được bảng tương thích TM; cửa hàng tạm khóa để tránh chiêu không hợp lệ.','warning');return;}
  const rows=machineMoveRows(),d=PD.createElement('div');d.id='pkm-machine-shop';d.className='pkb';
  d.innerHTML=`<div class="care-card" style="max-width:720px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column"><h3>Cửa hàng TM</h3><p>招式表按 <b>Bulbapedia《List of TMs》</b> 逐代核对：第一世代 50、第二 50、第三 50、第四 92、第五 95、第六 100、第七 100、LGPE 60、剑盾 100、BDSP 100（秘传机改号 TM93–100）、朱紫 229、Z-A 107 + Mega Dimension 53，取并集共 ${rows.length} 招。每种各售一台、1000 声望；购买后可重复使用。学习招式时仍按宝可梦与 TM 兼容表过滤。</p><input type="search" data-tm-search placeholder="Tìm tên chiêu / mã TM (vd: Thunderbolt, TM24)" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #ccd3df;border-radius:9px;margin:6px 0"><div data-tm-list style="overflow:auto;min-height:120px;max-height:55vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px"></div><div class="acts"><span data-tm-balance>Danh vọng: ${Number(readPkm().player?.reputation)||0}</span><button type="button" class="ghost" data-tm-close>Đóng</button></div></div>`;PD.body.append(d);
  const draw=()=>{const q=String(d.querySelector('[data-tm-search]')?.value||'').trim().toLowerCase(),pkm=readPkm(),bag=pkm.player?.bag||{},list=d.querySelector('[data-tm-list]');if(!list)return;const raw=q.replace(/^#/,'').replace(/^tm/,'');
@@ -12198,22 +12198,22 @@ function showPendingMovePrompt(id){
  const mon=findMonByUid(readPkm(),id),entry=mon?.pendingMoves?.[0];if(!mon||!entry)return;
  const moveName=typeof entry==='string'?entry:(entry.name||MOVE_ZH_BY_ID[entry.move]||entry.move),learnedMoveName=canonicalMoveName(moveName)||moveName,moves=(mon.moves||[]).slice(0,4);
  const d=PD.createElement('div');d.id='pkm-move-learn-confirm';d.className='pkb';
- d.innerHTML=`<div class="care-card"><h3>Lên cấp học chiêu mới</h3><p><b>${esc(monName(mon))}</b>想学会 <b>${esc(moveName)}</b>，但招式栏已有 4 招。请选择要忘记的招式：</p><div style="display:grid;gap:7px;margin:12px 0">${moves.map((m,i)=>`<button type="button" class="ghost" data-learn="replace" data-slot="${i}">Thay chiêu #${i+1}: ${esc(canonicalMoveName(m)||m)}</button>`).join('')}</div><div class="acts"><button type="button" class="ghost" data-learn="later">Quyết định sau</button><button type="button" class="ghost" data-learn="skip">Không học chiêu này</button></div><small>选择后会写回队伍招式；稍后决定会保留在宝可梦详情的“待学习招式”中。</small></div>`;
+ d.innerHTML=`<div class="care-card"><h3>Lên cấp học chiêu mới</h3><p><b>${esc(monName(mon))}</b> muốn học <b>${esc(moveName)}</b>, nhưng đã đủ 4 chiêu. Hãy chọn 1 chiêu để quên:</p><div style="display:grid;gap:7px;margin:12px 0">${moves.map((m,i)=>`<button type="button" class="ghost" data-learn="replace" data-slot="${i}">Thay chiêu #${i+1}: ${esc(canonicalMoveName(m)||m)}</button>`).join('')}</div><div class="acts"><button type="button" class="ghost" data-learn="later">Quyết định sau</button><button type="button" class="ghost" data-learn="skip">Không học chiêu này</button></div><small>选择后会写回队伍招式；稍后决定会保留在宝可梦详情的“待学习招式”中。</small></div>`;
  PD.body.append(d);d.addEventListener('click',async e=>{if(e.target===d){d.remove();return;}const b=e.target.closest('[data-learn]');if(!b||!d.contains(b))return;const action=b.dataset.learn;if(action==='later'){d.remove();return;}const slot=Number(b.dataset.slot);if(!['replace','skip'].includes(action))return;let applied=false;
   try{await writePkm(pkm=>{const m=findMonByUid(pkm,id),first=m?.pendingMoves?.[0],current=typeof first==='string'?first:(first?.name||MOVE_ZH_BY_ID[first?.move]||first?.move),sameMove=(moveIdOf(current)||String(current||'').trim())===(moveIdOf(moveName)||String(moveName||'').trim());if(!m||!sameMove)return;if(action==='replace'){const moves=Array.isArray(m.moves)?m.moves.slice(0,4):[];if(!Number.isInteger(slot)||slot<0||slot>=moves.length||!moves[slot])return;const old=moves[slot];m.moveHistory=Array.isArray(m.moveHistory)?m.moveHistory:[];if(!m.moveHistory.some(x=>moveIdOf(typeof x==='string'?x:x?.name)===moveIdOf(old)))m.moveHistory.push(old);const oldId=moveIdOf(old)||String(old).toLowerCase(),oldPpKey=Object.keys(m.pp||{}).find(k=>(moveIdOf(k)||String(k).toLowerCase())===oldId),oldMax=maxPP(old),oldLeft=oldPpKey==null?oldMax:Number(m.pp[oldPpKey]);m.movePPArchive=isObj(m.movePPArchive)?m.movePPArchive:{};if(Number.isFinite(oldLeft)&&Number.isFinite(Number(oldMax))&&oldLeft<Number(oldMax))m.movePPArchive[oldId]=Math.max(0,Math.floor(oldLeft));moves[slot]=learnedMoveName;m.moves=moves;m.pp=isObj(m.pp)?{...m.pp}:{};for(const k of Object.keys(m.pp))if(moveIdOf(k)===moveIdOf(old))delete m.pp[k];const newId=moveIdOf(learnedMoveName)||String(learnedMoveName).toLowerCase();if(Object.hasOwn(m.movePPArchive,newId)){m.pp[learnedMoveName]=m.movePPArchive[newId];delete m.movePPArchive[newId];}else m.pp[learnedMoveName]=maxPP(learnedMoveName)||1;if(!Object.keys(m.pp).length)m.pp=null;if(!Object.keys(m.movePPArchive).length)delete m.movePPArchive;}if(!Array.isArray(m.pendingMoves))return;m.pendingMoves.shift();applied=true;});}catch(err){toast('招式学习写回失败：'+(err?.message||err),'warning');}
-  d.remove();if(!applied){toast('存档中的待学招式或队伍已变化，请重新打开队伍栏。','warning');return;}renderPanel();schedulePendingMovePrompt();
+  d.remove();if(!applied){toast('Chiêu chờ học hoặc đội hình đã thay đổi, vui lòng mở lại bảng đội hình.','warning');return;}renderPanel();schedulePendingMovePrompt();
  });
 }
 function showPPItemTargetMenu(item='PP回复药',targetUid=null){
  item=String(item||'').trim();const info=ppItemInfo(item);if(!info)return;
  if(PD.getElementById('pkm-kanto-modal')){toast('对战中请在对战窗口使用道具，避免与战斗结算冲突。','warning');return;}
  const pkm=readPkm(),bag=pkm.player?.bag||{},bagKey=ppItemBagKey(bag,item),count=bagKey?Math.max(0,Math.floor(Number(bag[bagKey])||0)):0;
- if(count<1){toast(`背包里没有 ${item}。`,'warning');return;}
+ if(count<1){toast(`Trong túi không có ${item}.`,'warning');return;}
  const allMons=pkm.party.slots.map((m,i)=>({m,i})).filter(({m})=>hasMon(m));
  const mons=targetUid?allMons.filter(({m})=>m.uid===targetUid):allMons;
- if(targetUid&&!mons.length){toast('拖放目标已不在队伍中；道具未消耗。','warning');return;}
- if(!mons.length){toast('队伍里没有可恢复招式 PP 的宝可梦。','warning');return;}
- if(targetUid&&!isFollowing(pkm,targetUid)){toast('目标宝可梦当前没有放出随行；道具未消耗。','warning');return;}
+ if(targetUid&&!mons.length){toast('Mục tiêu kéo thả không còn trong đội; không tiêu hao vật phẩm.','warning');return;}
+ if(!mons.length){toast('Đội hình không có Pokémon nào cần hồi PP chiêu thức.','warning');return;}
+ if(targetUid&&!isFollowing(pkm,targetUid)){toast('Pokémon mục tiêu hiện không đi theo bên ngoài; không tiêu hao vật phẩm.','warning');return;}
  const d=PD.createElement('div');d.id='pkm-pp-item-target';d.className='pkb';
  const single=info.scope==='single',deps={maxPP,moveIdOf};
  const rows=mons.map(({m})=>{
@@ -12226,53 +12226,53 @@ function showPPItemTargetMenu(item='PP回复药',targetUid=null){
   return `<section style="border:1px solid #d8deea;border-radius:12px;padding:9px;margin:8px 0">${head}<button type="button" class="ghost" data-pp-target-uid="${uid}" data-pp-slot="" ${preview.valid&&m.uid?'':'disabled'} style="display:block;width:100%;margin-top:7px">${esc(summary)}</button></section>`;
  }).join('');
  const scopeText=single?'选择一项招式，':'选择一只宝可梦，';
- d.innerHTML=`<div class="care-card"><h3>Sử dụng ${esc(item)}</h3><p>${itemIcon(item)} <b>${esc(item)}</b>：${scopeText}${esc(info.description)}仅在 PP 实际恢复时消耗 1 个。${targetUid?'（已按拖放目标筛选）':''}</p><div style="max-height:min(60vh,520px);overflow:auto">${rows}</div><div class="acts"><button type="button" class="ghost" data-item-cancel>Hủy</button></div></div>`;PD.body.append(d);
+ d.innerHTML=`<div class="care-card"><h3>Sử dụng ${esc(item)}</h3><p>${itemIcon(item)} <b>${esc(item)}</b>：${scopeText}${esc(info.description)}Chỉ tiêu hao 1 cái khi PP thực sự được hồi.${targetUid?'（已按拖放目标筛选）':''}</p><div style="max-height:min(60vh,520px);overflow:auto">${rows}</div><div class="acts"><button type="button" class="ghost" data-item-cancel>Hủy</button></div></div>`;PD.body.append(d);
  d.addEventListener('click',async e=>{
   if(e.target.closest('[data-item-cancel]')||e.target===d){d.remove();return;}
   const b=e.target.closest('[data-pp-target-uid]');if(!b||b.disabled)return;
   const monUid=b.dataset.ppTargetUid,slotText=b.dataset.ppSlot,moveSlot=slotText===''?null:Number(slotText);let result=null;
   try{await writePkm(pk=>{result=applyPPItem(pk,{itemName:item,monUid,moveSlot},deps);});}
-  catch(err){toast('PP回复失败：'+(err?.message||err),'warning');return;}
+  catch(err){toast('Hồi PP thất bại: '+(err?.message||err),'warning');return;}
   d.remove();
   if(result?.ok){
    const mon=readPkm().party.slots.find(x=>x.uid===monUid),effect=result.moves.map(x=>`${canonicalMoveName(x.name)||x.name} +${x.restored}`).join('、');
-   toast(`${monName(mon||{})}恢复 PP：${effect}（合计 +${result.totalRestored}）；已消耗 1 个 ${item}，队伍与背包已同步。`);
-  }else toast(result?.reason==='no-pp'?'目标招式 PP 已满或发生变化；未消耗道具。':result?.reason==='stock'?`背包里的 ${item} 数量已变化；未消耗道具。`:'目标或招式已变化；未恢复 PP，也未消耗道具。','warning');
+   toast(`${monName(mon||{})} đã hồi PP: ${effect} (tổng +${result.totalRestored}); đã dùng 1 ${item}, đồng bộ đội hình & túi đồ.`);
+  }else toast(result?.reason==='no-pp'?'PP chiêu mục tiêu đã đầy hoặc đã thay đổi; không trừ vật phẩm.':result?.reason==='stock'?`Số lượng ${item} trong túi đã thay đổi; không trừ vật phẩm.`:'Mục tiêu hoặc chiêu thức đã thay đổi; chưa hồi PP và không trừ vật phẩm.','warning');
  });
 }
 function showItemUseMenu(name,mount){
  if(P.PKMRegionalDex?.isDex(name)){P.PKMRegionalDex.open(name);return;}
  const item=String(name||'').trim(),pkm=readPkm(),evolutionUse=hasItemEvolution(item)&&!heldItemId(item),dualPurpose=hasItemEvolution(item)&&!!heldItemId(item);
  if(isPPItem(item)){showPPItemTargetMenu(item);return;}
- if(item.startsWith('学习机·')){toast('学习机可重复使用；在队伍栏打开宝可梦资料并调整招式即可选择已购买的招式。','info');return;}
+ if(item.startsWith('学习机·')){toast('Máy học chiêu (TM) dùng được nhiều lần; mở hồ sơ Pokémon trong Đội hình rồi vào Chỉnh chiêu để lắp.','info');return;}
  if(isRepelItem(item)){showGoldenRepelTargetMenu(mount,item);return;}
  if(isDirectUseItem(item)||heldItemId(item)){
   let mons=pkm.party.slots.map((m,i)=>({m,i})).filter(x=>hasMon(x.m));
   if(evolutionUse)mons=mons.filter(({m})=>isFollowing(pkm,m.uid)&&directItemEvolutionInfo(item,m,pkm)?.valid);
-  if(!mons.length){toast(evolutionUse?`队伍中没有满足“${item}”进化条件且已放出的宝可梦；物品不会消耗。`:'队伍里没有可以使用道具的宝可梦。','warning');return;}
+  if(!mons.length){toast(evolutionUse?`Không có Pokémon đang đi theo nào đủ điều kiện tiến hóa bằng “${item}”; không trừ vật phẩm.`:'Không có Pokémon nào trong đội dùng được vật phẩm này.','warning');return;}
   const d=PD.createElement('div');d.className='pkb';d.id='pkm-item-target';d.innerHTML=`<div class="care-card"><h3>Chọn mục tiêu dùng vật phẩm</h3><p>${itemIcon(item)} <b>${esc(item)}</b>：选择队伍宝可梦。${dualPurpose?'保持原有点击装备方式；长按拖拽到兼容目标可触发进化。':evolutionUse?'仅显示当前满足该道具进化条件、且已放出的目标。':'装备类道具按原有规则换装。'}</p><div style="display:grid;gap:7px;margin:12px 0">${mons.map(({m,i})=>`<button type="button" class="ghost" data-target-uid="${esc(m.uid||'')}" data-target-index="${i}">${esc(monName(m))} · Lv${esc(m.lv??'?')} · HP ${esc(panelHpInfo(m).label)}</button>`).join('')}</div><div class="acts"><button type="button" class="ghost" data-item-cancel>Hủy</button></div></div>`;PD.body.append(d);
   d.addEventListener('click',e=>{if(e.target.closest('[data-item-cancel]')){d.remove();return;}const b=e.target.closest('[data-target-index]');if(!b)return;const i=Number(b.dataset.targetIndex),m=readPkm().party.slots[i];d.remove();if(m?.uid)showCare(item,m.uid);else toast('队伍已变化，请重新打开背包。','warning');});return;
  }
  if(worldItemUsable(item)){showWorldItem(item,mount);return;}
- if(Object.hasOwn(TRAINER_ITEM_ZH_TO_ID,item)){toast(`${item}请在对战窗口的“道具”面板中使用。`,'info');return;}
- if(Object.values(K.BALL_ZH).includes(item)){toast(`${item}请在野生对战的“精灵球”面板中使用。`,'info');return;}
- toast(item==='香水（30mL）'?'香水（30mL）目前没有可核实的主系列效果，未消耗。':`${item}目前没有已接入的直接使用效果，未消耗。`,'warning');
+ if(Object.hasOwn(TRAINER_ITEM_ZH_TO_ID,item)){toast(`Vui lòng dùng ${item} trong mục “Vật phẩm” của cửa sổ trận đấu.`,'info');return;}
+ if(Object.values(K.BALL_ZH).includes(item)){toast(`Vui lòng dùng ${item} trong mục “Poké Ball” khi đấu hoang dã.`,'info');return;}
+ toast(`${item} hiện chưa có hiệu ứng dùng trực tiếp, không tiêu hao.`,'warning');
 }
 function showGoldenRepelTargetMenu(mount,item){
  const name=String(item||''),kind=repelKindOf(name);if(!kind)return;
- const pkm=readPkm(),mons=pkm.party.slots.map((m,i)=>({m,i})).filter(x=>hasMon(x.m));if(!mons.length){toast('队伍里没有可作为基准的宝可梦；喷雾未消耗。','warning');return;}
+ const pkm=readPkm(),mons=pkm.party.slots.map((m,i)=>({m,i})).filter(x=>hasMon(x.m));if(!mons.length){toast('Đội hình không có Pokémon làm chuẩn; không tiêu hao thuốc xịt.','warning');return;}
  const blast=(pkm.player.bag&&Number(pkm.player.bag[name]))||0;
- if(blast<1){toast(`背包里没有${name}了。`,'warning');return;}
+ if(blast<1){toast(`Trong túi đã hết ${name}.`,'warning');return;}
  PD.getElementById('pkm-item-target')?.remove();PD.getElementById('pkm-world-item-confirm')?.remove();const d=PD.createElement('div');d.id='pkm-item-target';d.className='pkb';d.innerHTML=`<div class="care-card"><h3>Chọn Pokémon chuẩn cấp cho ${esc(name)}</h3><p>${itemIcon(name)} <b>${esc(name)}</b>（背包 ${blast} 个）选择一只宝可梦作为等级基准；${kind===GOLDEN_REPEL?`效果期间，附近列表与水域遭遇中的宝可梦等级不会低于该目标；持续游戏内 24 小时，正文时间推进时倒计时同步变化，到时自动失效。`:`效果期间，等级低于该基准的野生遭遇与水域遭遇都不会靠近；持续 ${repelStepsOf(name)} 行走单位。`}</p><div style="display:grid;gap:7px;margin:12px 0">${mons.map(({m,i})=>{const lv=Math.max(1,Math.floor(Number(m.lv)||1));return `<button type="button" class="ghost" data-target-index="${i}">${esc(monName(m))} · Lv${lv}</button>`;}).join('')}</div><div class="acts"><button type="button" class="ghost" data-item-cancel>Hủy</button></div></div>`;PD.body.append(d);
  d.addEventListener('click',e=>{if(e.target.closest('[data-item-cancel]')){d.remove();return;}const b=e.target.closest('[data-target-index]');if(!b||b.disabled)return;const m=readPkm().party.slots[Number(b.dataset.targetIndex)];d.remove();if(m)showWorldItem(name,mount,m);});
 }
 function showGoldenRepelRetarget(mount){
  const pkm=readPkm(),mons=pkm.party.slots.map((m,i)=>({m,i})).filter(x=>hasMon(x.m));
- if(!mons.length){toast('队伍里没有可作为基准的宝可梦。','warning');return;}
- if(!isObj(pkm.world?.repel)||repelKind(pkm.world.repel)!==GOLDEN_REPEL){toast('当前没有生效中的黄金喷雾。','warning');return;}
+ if(!mons.length){toast('Đội hình không có Pokémon nào làm chuẩn.','warning');return;}
+ if(!isObj(pkm.world?.repel)||repelKind(pkm.world.repel)!==GOLDEN_REPEL){toast('Hiện không có Max Repel nào đang hiệu lực.','warning');return;}
  PD.getElementById('pkm-item-target')?.remove();
  const d=PD.createElement('div');d.id='pkm-item-target';d.className='pkb';
- d.innerHTML=`<div class="care-card"><h3>Đổi Pokémon chuẩn cho Max Repel</h3><p>只改变“附近宝可梦的最低等级”，<b>不会消耗背包里的黄金喷雾</b>，剩余时效保持不变（${esc(repelCountdown(pkm.world.repel,pkm))}）。</p><div style="display:grid;gap:7px;margin:12px 0">${mons.map(({m,i})=>`<button type="button" class="ghost" data-retarget-index="${i}">${esc(monName(m))} · Lv${Math.max(1,Math.floor(Number(m.lv)||1))}</button>`).join('')}</div><div class="acts"><button type="button" class="ghost" data-item-cancel>Hủy</button></div></div>`;
+ d.innerHTML=`<div class="care-card"><h3>Đổi Pokémon chuẩn cho Max Repel</h3><p>Chỉ đổi “cấp tối thiểu của Pokémon gần đây”, <b>không tốn Max Repel trong túi</b>, thời gian còn lại giữ nguyên（${esc(repelCountdown(pkm.world.repel,pkm))}）。</p><div style="display:grid;gap:7px;margin:12px 0">${mons.map(({m,i})=>`<button type="button" class="ghost" data-retarget-index="${i}">${esc(monName(m))} · Lv${Math.max(1,Math.floor(Number(m.lv)||1))}</button>`).join('')}</div><div class="acts"><button type="button" class="ghost" data-item-cancel>Hủy</button></div></div>`;
  PD.body.append(d);
  d.addEventListener('click',async e=>{
   if(e.target.closest('[data-item-cancel]')||e.target===d){d.remove();return;}
@@ -12285,26 +12285,26 @@ function showGoldenRepelRetarget(mount){
     rep.targetLevel=lv;rep.minLevel=lv;rep.targetUid=String(mon.uid||'');
     rep.targetName=String(mon.nickname||mon.species||mon.name||'目标宝可梦');
     ok=rep.targetName+' Lv'+lv;
-  });}catch(err){toast('更换基准失败：'+(err?.message||err),'warning');return;}
+  });}catch(err){toast('Đổi Pokémon chuẩn thất bại: '+(err?.message||err),'warning');return;}
   d.remove();
-  if(ok){toast(`黄金喷雾基准已改为 ${ok}；时效不变。`);renderDex(mount);}
-  else toast('队伍或喷雾状态已变化，请重新打开。','warning');
+  if(ok){toast(`Đã đổi chuẩn Max Repel sang ${ok}; thời gian hiệu lực giữ nguyên.`);renderDex(mount);}
+  else toast('Trạng thái đội hình hoặc thuốc xịt đã thay đổi, vui lòng mở lại.','warning');
  });
 }
 function showWorldItem(name,mount,targetMon=null){
  const item=String(name||''),pkm=readPkm(),count=Number(pkm.player.bag[item])||0,loc=placeText(pkm),lead=targetMon||pkm.party.slots.find(x=>hasMon(x)&&x.isLead)||pkm.party.slots.find(hasMon),targetUid=targetMon?.uid||'',targetLevel=Math.max(1,Math.floor(Number(lead?.lv)||1));
- if(item==='香水（30mL）'){toast('香水（30mL）缺少可核实的主系列效果；没有消耗物品。','warning');return;}
+ if(item==='香水（30mL）'){toast('Nước hoa (30mL) chưa có hiệu ứng chiến đấu cụ thể; không tiêu hao vật phẩm.','warning');return;}
  let title='',desc='',valid=count>0;
  const kind=repelKindOf(item);
  if(kind){title=item;if(kind===GOLDEN_REPEL){valid=valid&&!!lead;desc=`以${monName(lead||{})} Lv${targetLevel}为目标等级基准；效果期间，附近列表中的宝可梦等级至少为 Lv${targetLevel}，不会低于所选目标。持续游戏内 24 小时；正文时间推进时倒计时同步变化，到时自动失效。`;}else{valid=valid&&!!lead;desc=`持续 ${repelStepsOf(item)} 行走单位，阻止等级低于基准宝可梦当前等级（Lv${targetLevel}）的野生战斗与水域遭遇。项目没有逐格移动计数：优先读取状态栏步数；没有步数时按跨地点移动估算。`;}
- }else if(item==='自行车'){title=pkm.world.bicycleActive?'收起自行车':'骑上自行车';desc='自行车可反复使用，不会从背包消失；骑行状态写入世界变量并提示剧情移动加快。地图本身没有格数速度系统。';
+ }else if(item==='自行车'){title=pkm.world.bicycleActive?'Cất xe đạp':'Đạp xe';desc='Xe đạp dùng được nhiều lần, không mất khỏi túi; trạng thái đạp xe sẽ ghi vào biến thế giới để tăng tốc độ di chuyển trong cốt truyện.';
  }else if(['穿洞绳','离洞绳'].includes(item)){title='穿洞绳';const can=CAVE_LOC_RE.test(loc)&&!!pkm.world.lastSafeLocation;valid=valid&&can;desc=can?`从${loc}返回最近记录的洞窟外地点：${pkm.world.lastSafeLocation}。`:`仅在洞窟/地道内，且曾记录入口地点时可用；当前地点：${loc}。`;
- }else{toast(`${item}目前没有可用效果。`,'warning');return;}
+ }else{toast(`${item} hiện chưa có hiệu ứng sử dụng.`,'warning');return;}
  PD.getElementById('pkm-world-item-confirm')?.remove();
  const d=PD.createElement('div');d.id='pkm-world-item-confirm';d.className='pkb';d.innerHTML=`<div class="care-card"><h3>${esc(title)}</h3><div class="care-line">${itemIcon(item)}<b>${esc(item)}</b>${kind?` → ${spriteImg(lead?.species)}<b>${esc(monName(lead||{}))} · Lv${targetLevel}</b>`:''}</div><p>${esc(desc)}</p><p>${valid?(kind&&isObj(pkm.world?.repel)?`确认后立即生效，并<b>替换</b>当前生效中的${esc(pkm.world.repel.item)}（原有${kind===GOLDEN_REPEL?'24 小时时效':'剩余步数'}作废）。`:'确认后立即生效。'):`当前无法使用；背包不扣除。`}</p><div class="acts"><button type="button" class="ghost" data-world-cancel>Hủy</button><button type="button" class="blue" data-world-confirm ${valid?'':'disabled'}>Xác nhận dùng</button></div></div>`;PD.body.append(d);
  d.addEventListener('click',async e=>{if(e.target.closest('[data-world-cancel]')){d.remove();return;}if(!e.target.closest('[data-world-confirm]')||!valid)return;let outcome='';try{await writePkm(p=>{const n=Number(p.player.bag[item])||0;if(item!=='自行车'&&n<1)return;if(isRepelItem(item)){let anchor=targetUid?p.party.slots.find(x=>x.uid===targetUid):null;if(kind&&!anchor)anchor=lead?.uid?p.party.slots.find(x=>x.uid===lead.uid):p.party.slots.find(x=>hasMon(x)&&x.isLead)||p.party.slots.find(hasMon);if(!anchor)return;const st=latestState()?.state||{},step=travelStepValue(st.步数??st.行走步数??st.steps);if(!activateRepel(p,item,anchor,step))return;outcome=kind===GOLDEN_REPEL?`${item}生效：以${monName(anchor)} Lv${Math.floor(Number(anchor.lv)||1)}为基准，附近宝可梦等级至少 Lv${Math.floor(Number(anchor.lv)||1)}，不会低于目标；持续游戏内 24 小时；正文时间推进时倒计时同步变化，到时自动失效。`:`${item}生效（${repelStepsOf(item)}行走单位，低于基准 Lv${Math.floor(Number(anchor.lv)||1)} 的野生遭遇与水域遭遇会被挡下）`;}
  else if(item==='自行车'){if(n<1)return;p.world.bicycleActive=!p.world.bicycleActive;outcome=p.world.bicycleActive?'已骑上自行车':'已收起自行车';}
- else{const from=placeText(p),to=String(p.world.lastSafeLocation||'');if(!CAVE_LOC_RE.test(from)||!to)return;p.world.escapePending={from,to,at:Date.now()};p.world.location=to;p.player.bag[item]=n-1;if(!p.player.bag[item])delete p.player.bag[item];outcome=`穿洞绳生效：返回${to}`;}});}catch(err){toast('道具使用失败：'+(err?.message||err),'warning');return;}d.remove();if(outcome){toast(outcome);if(mount?.root?.isConnected){if(isRepelItem(item)){mount.tab='near';mount.nearMode='list';}renderDex(mount);}else if(isRepelItem(item)){for(const nearMount of dexMounts)if(nearMount.tab==='near'&&nearMount.nearMode==='list')renderDex(nearMount);}for(const nearMount of dexMounts)if(nearMount!==mount&&nearMount.tab==='near'&&nearMount.nearMode==='list')renderDex(nearMount);}else toast('世界状态已变化，道具未消耗，请重试。','warning');});
+ else{const from=placeText(p),to=String(p.world.lastSafeLocation||'');if(!CAVE_LOC_RE.test(from)||!to)return;p.world.escapePending={from,to,at:Date.now()};p.world.location=to;p.player.bag[item]=n-1;if(!p.player.bag[item])delete p.player.bag[item];outcome=`穿洞绳生效：返回${to}`;}});}catch(err){toast('Dùng vật phẩm thất bại: '+(err?.message||err),'warning');return;}d.remove();if(outcome){toast(outcome);if(mount?.root?.isConnected){if(isRepelItem(item)){mount.tab='near';mount.nearMode='list';}renderDex(mount);}else if(isRepelItem(item)){for(const nearMount of dexMounts)if(nearMount.tab==='near'&&nearMount.nearMode==='list')renderDex(nearMount);}for(const nearMount of dexMounts)if(nearMount!==mount&&nearMount.tab==='near'&&nearMount.nearMode==='list')renderDex(nearMount);}else toast('世界状态已变化，道具未消耗，请重试。','warning');});
 }
 function installBagDrag(win,root){
  if(root.__pkmCareBinding?.owner===instance)return;root.__pkmCareBinding?.controller.abort();
@@ -12353,7 +12353,7 @@ function installBagDrag(win,root){
   if(isRepelItem(a.name)&&(followTarget||partyTarget)){const pkm=readPkm(),mon=followTarget?pkm.party.slots.find(m=>m.uid===followTarget.dataset.uid):pkm.party.slots[Number(partyTarget.dataset.i)];if(mon)showWorldItem(a.name,null,mon);else toast(`队伍已变化；${a.name}未消耗。`,'warning');return;}
   if(worldItemUsable(a.name)){showWorldItem(a.name);return;}
   if(target){if(isPPItem(a.name))showPPItemTargetMenu(a.name,target.dataset.uid);else showCare(a.name,target.dataset.uid,{dragged:true});}
-  else toast('请把可使用的背包道具拖到已放出的宝可梦身上；未消耗。');
+  else toast('Hãy kéo vật phẩm dùng được thả vào Pokémon đang đi theo; không tiêu hao.');
  };
  bind('pointermove',e=>move(e,'child'),{passive:false});bind('pointerup',e=>end(e,'child'));bind('pointercancel',e=>end(e,'child'));
  const parentMove=e=>move(e,'parent'),parentUp=e=>end(e,'parent');

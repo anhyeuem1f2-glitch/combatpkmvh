@@ -144,14 +144,14 @@
   const upper=el.querySelector('#upperContent');if(!upper)return;
   const detail=upper.querySelector(':scope>.dex-info');if(detail)detail.hidden=true;
   let summary=upper.querySelector('.native-upper-summary');if(!summary){summary=win.document.createElement('div');summary.className='native-upper-summary';upper.append(summary);}summary.hidden=false;
-  const region='城都',p=S.player,w=S.world;
-  const title=el.querySelector('#upperModeTitle'),hint=el.querySelector('#upperHint');title.textContent=({bag:'ITEMS',map:'REGIONAL MAP',near:'NEARBY',aff:'Thân thiết',tr:'TRAINER CARD'})[UI.tab]||'JOHTO';hint.textContent='城都地区 · 共享旅程存档';
+  const region='Johto',p=S.player,w=S.world;
+  const title=el.querySelector('#upperModeTitle'),hint=el.querySelector('#upperHint');title.textContent=({bag:'ITEMS',map:'REGIONAL MAP',near:'NEARBY',aff:'Thân thiết',tr:'TRAINER CARD'})[UI.tab]||'JOHTO';hint.textContent='Vùng Johto · Dùng chung dữ liệu hành trình';
   let body='';
-  if(UI.tab==='bag')body='<p>4 ngăn túi, tồn kho, xác nhận vật phẩm và nhấn giữ kéo dùng đều do túi đồ gốc xử lý.</p><div class="native-upper-facts"><span>Tiền hiện có</span><b>₽ '+p.money.toLocaleString()+'</b><span>Loại vật phẩm</span><b>'+p.bag.reduce((n,a)=>n+a.length,0)+' 种</b></div>';
+  if(UI.tab==='bag')body='<p>4 ngăn túi, tồn kho, xác nhận vật phẩm và nhấn giữ kéo dùng đều do túi đồ gốc xử lý.</p><div class="native-upper-facts"><span>Tiền hiện có</span><b>₽ '+p.money.toLocaleString()+'</b><span>Loại vật phẩm</span><b>'+p.bag.reduce((n,a)=>n+a.length,0)+' loại</b></div>';
   else if(UI.tab==='map')body='<p>'+esc(w.location||'—')+'</p><p>Màn hình dưới là bản đồ 3 cấp gốc. Duyệt thành phố, công trình & nội thất; thao tác cửa hàng và Trung tâm Pokémon do bản đồ gốc xử lý.</p>';
   else if(UI.tab==='near')body='<p>'+esc(w.location||'—')+'</p><p>Giữ nguyên điều kiện chạm trán, đấu hoang dã, thu phục và câu cá gốc.</p>'+(w.repel&&!w.repel.expired?'<div class="repel-line '+esc(w.repel.tone)+'">'+esc(w.repel.item)+' · '+esc(w.repel.text)+(w.repel.lv?' · Lv'+w.repel.lv:'')+'</div>':'');
   else if(UI.tab==='aff')body='<p>Đã quen biết <b>'+S.npcs.length+'</b> người. Dùng chung mốc thân thiết, lý do thay đổi và bộ lọc từ Kanto.</p><p>Đọc cùng một dữ liệu quan hệ NPC, không tạo bản lưu riêng.</p>';
-  else body='<div class="native-upper-trainer"><div class="tc-ava">'+esc(p.name[0])+'</div><div><div class="tc-id">TRAINER CARD · ID No.'+esc(p.id)+'</div><div class="tc-name">'+esc(p.name)+'</div><span class="tc-title">'+esc(p.title)+'</span></div></div><p>'+esc(region)+'地区记录 · 同一支同行队伍与同一份旅程</p>';
+  else body='<div class="native-upper-trainer"><div class="tc-ava">'+esc(p.name[0])+'</div><div><div class="tc-id">TRAINER CARD · ID No.'+esc(p.id)+'</div><div class="tc-name">'+esc(p.name)+'</div><span class="tc-title">'+esc(p.title)+'</span></div></div><p>Hồ sơ vùng '+esc(region)+' · Dùng chung đội hình và hành trình</p>';
   const html='<small class="native-upper-kicker">JOHTO / NATIVE KANTO RUNTIME</small><h2>'+esc(labels[UI.tab])+'</h2>'+body;
   if(summary.__html!==html){summary.__html=html;summary.innerHTML=html;}
  }
