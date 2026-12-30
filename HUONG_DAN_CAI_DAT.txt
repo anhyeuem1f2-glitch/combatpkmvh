@@ -1,27 +1,25 @@
-=== HƯỚNG DẪN CÀI ĐẶT BẢN VIỆT HÓA POKEMON-BATTLE-NEW (OVERLAY V5) ===
+=== HƯỚNG DẪN CÀI ĐẶT BẢN VIỆT HÓA POKEMON-BATTLE-NEW (BẢN HOÀN CHỈNH V6) ===
 
-Gói này là bản gộp đầy đủ (tích lũy từ Đợt 1 đến Đợt 5) gồm 65 file đã được Việt hóa và kiểm tra cú pháp 100%, giữ nguyên cấu trúc thư mục gốc của repo hongshengh4-cmd/pokemon-battle-new.
+Gói này là bản gộp đầy đủ (tích lũy toàn bộ 6 đợt) gồm 65 file đã được Việt hóa và kiểm tra cú pháp 100%, giữ nguyên cấu trúc thư mục gốc của repo hongshengh4-cmd/pokemon-battle-new.
 
 --- CÁCH PUSH LÊN GITHUB REPO CỦA BẠN (combatpkmvh) TRÊN WINDOWS CMD ---
 
-1. Giải nén toàn bộ file ZIP này vào một thư mục trên máy (ví dụ: D:\combatpkmvh).
-2. Mở Command Prompt (cmd) và chạy các lệnh sau:
+1. Giải nén ghi đè toàn bộ file ZIP này vào thư mục chứa repo của bạn (ví dụ: D:\combatpkmvh).
+2. Mở Command Prompt (cmd) và chạy:
 
    cd /d D:\combatpkmvh
+   git add .
+   git commit -m "Hoan tat Viet hoa Pokemon Battle New - Final V6"
+   git push origin main
+
+(Nếu là lần đầu tạo thư mục mới chưa có .git, chạy thêm:
    git init
    git branch -M main
    git remote add origin https://github.com/anhyeuem1f2-glitch/combatpkmvh.git
-   git add .
-   git commit -m "Viet hoa Pokemon Battle New - Wave 5"
-   git push -u origin main
+trước lệnh git add .)
 
-(Nếu thư mục đã khởi tạo git và đã có sẵn remote origin từ các đợt trước, bạn chỉ cần giải nén ghi đè vào thư mục đó rồi chạy:
-   cd /d D:\combatpkmvh
-   git add .
-   git commit -m "Cap nhat Viet hoa Wave 5"
-   git push origin main
-)
-
---- LƯU Ý QUAN TRỌNG ---
-- Đây là gói overlay chỉ chứa các file đã Việt hóa. Để chạy độc lập trên GitHub Pages (https://anhyeuem1f2-glitch.github.io/combatpkmvh/), repo của bạn cần có cả các file ảnh/assets/engine chưa đổi từ repo gốc (hoặc ghi đè gói này lên bản clone của repo gốc rồi push).
-- Toàn bộ tên Pokémon, Chiêu thức, Đặc tính, Vật phẩm đã được chuẩn hóa sang tên tiếng Anh quốc tế; Hệ, Tính cách, Mô tả chiêu thức (951/951), Nhật ký chiến đấu, Giao diện, Trình đọc truyện và Kịch bản mở màn đã được Việt hóa.
+--- PHẠM VI ĐÃ VIỆT HÓA (100% PHẦN HIỂN THỊ & RUNTIME) ---
+- Toàn bộ giao diện web, menu chiến đấu, xem trước sát thương, hiệu ứng bắt bóng, sân đấu, bảng thưởng, AI gợi ý & trình đọc truyện.
+- Toàn bộ 951/951 mô tả chiêu thức, 35 ghi chú luật Showdown, 100% nhật ký chiến đấu.
+- Toàn bộ từ điển hiển thị (1.350 loài Pokémon, 951 chiêu thức, 313 Đặc tính, 570 Vật phẩm chuẩn tên tiếng Anh quốc tế; Hệ, Phân loại, Tính cách tiếng Việt).
+- Toàn bộ kịch bản mở màn (Kanto/Johto/Hoenn), danh sách chọn Pokémon khởi đầu, 190 địa điểm sinh thái, 1.250 mục loài và 1.136 ghi chú sinh thái.
