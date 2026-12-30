@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hành Trình Kanto · Chỉ Huy Liên Minh v7.2</title>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');</script>
+<link rel="stylesheet" href="./src/ui/styles.css?v=20261117-premier-ball&doubles=layout-v3">
+<link rel="stylesheet" href="./src/ui/damage-preview.css?v=20261118-damage-preview-v1">
+<link rel="stylesheet" href="./src/ui/battle-result.css?v=settle-v3">
+<link rel="stylesheet" href="./src/ui/capture-fx.css?v=capture-fx-v2.1">
+<style>/* Reserve space for the AI diagnostic line without shrinking phone move targets. */
+@media(max-width:700px) and (min-height:561px){html.embed .battle-screen{--deck-h:clamp(259px,calc(31dvh + 24px),309px)}}
+</style>
+<style id="battle-mobile-scroll-fix">
+/* 20261118-mobile-scroll-v1: each command panel owns ONE vertical scrollport.
+   Do not constrain touch-action to screen pan-y: the host may rotate this iframe. */
+html { --pkm-mobile-scroll-version: 20261118-mobile-scroll-v1; }
+html.embed .command-panel,
+html.embed .command-panel:not(.fight-panel),
+html.embed .action-card.double-actions .fight-panel {
+  min-height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important;
+  touch-action: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+.command-panel #ball-list,
+.command-panel #battle-item-list,
+html.embed .command-panel #ball-list,
+html.embed .command-panel #battle-item-list {
+  max-height: none !important; overflow: visible !important; touch-action: auto !important;
+}
+.log { min-height: 0; touch-action: auto !important; }
+.move-sheet-card { min-height: 0; max-height: min(560px, calc(100dvh - 24px)); }
+.mi-body {
+  flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto;
+  touch-action: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+.mi-actions { flex: 0 0 auto; }
+@media (max-height: 460px) { .move-sheet-card { max-height: calc(100dvh - 16px); } }
+</style>
+<style id="battle-roster-scroll-fix">
+/* One roster scrollport; the start/cancel actions never scroll out of view. */
+html { --pkm-roster-scroll-version: roster-scroll-v1; }
+.roster-overlay { box-sizing: border-box; min-height: 0; padding: 8px; touch-action: auto; }
+.roster-card {
+  display: flex; flex-direction: column; min-height: 0;
+  max-height: calc(100dvh - 16px); overflow: hidden;
+}
+.roster-card > h2, .roster-card > p { flex: 0 0 auto; }
+.roster-list {
+  flex: 1 1 auto; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(min-content, max-content); align-content: start;
+  overflow-x: hidden; overflow-y: auto; padding: 2px 2px 4px;
+  touch-action: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+.roster-pick > span:last-child { min-width: 0; }
+.roster-footer {
+  flex: 0 0 auto; margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid #d9d8ca; background: #fbfaf1;
+}
+.roster-footer button { min-height: 44px; }
+@media (max-width: 520px) { .roster-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-height: 460px) {
+  .roster-overlay { padding: 6px; }
+  .roster-card { padding: 10px 12px; max-height: calc(100dvh - 12px); border-radius: 14px; }
+  .roster-card > h2 { font-size: 18px; line-height: 1.3; margin-bottom: 4px; }
+  .roster-card > p { font-size: 12px; line-height: 1.4; margin-bottom: 8px; }
+  .roster-footer {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px;
+  }
+  .roster-footer p { min-width: 0; margin: 0; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+  .roster-footer button { padding: 8px 12px; font-size: 13px; }
+}
+@media (max-width: 420px) and (max-height: 460px) {
+  .roster-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roster-footer p { grid-column: 1 / -1; }
+  .roster-footer button { padding-inline: 6px; }
+}
+</style>
+<style id="ai-tier-select-size">
+.anime-strip[hidden],.anime-bar[hidden],.anime-foe[hidden]{display:none!important}
+.fight-panel:has(> .anime-strip:not([hidden])){grid-template-rows:auto minmax(0,1fr)!important}
+.anime-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px;padding:4px 8px;min-height:30px;box-sizing:border-box;border-radius:12px;background:#f6f0fb;border:1px solid #e4d7ef;font:700 12px/1.2 system-ui,sans-serif;color:#4a3560}
+.anime-strip.on{background:linear-gradient(90deg,#2b1d3a,#4a2a63);border-color:#5b3a78;color:#fbe9ff}
+.anime-switch{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;white-space:nowrap;padding-right:4px}
+.anime-switch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.anime-switch .as-track{position:relative;width:32px;height:18px;border-radius:99px;background:#cdbfdb;transition:background .18s;flex:0 0 auto}
+.anime-switch .as-track::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .18s}
+.anime-switch input:checked+.as-track{background:#ffb938}
+.anime-switch input:checked+.as-track::after{transform:translateX(14px)}
+.anime-switch input:focus-visible+.as-track{outline:2px solid #8f5bd6;outline-offset:2px}
+.anime-strip.blocked .anime-switch{opacity:.5;cursor:not-allowed}
+.anime-bar{display:flex;flex:1 1 auto;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.ab-pips{display:inline-flex;gap:3px;align-items:center;cursor:help}.ab-pips i{width:9px;height:9px;border-radius:50%;background:#ffffff26;border:1px solid #ffd27a88}.ab-pips i.on{background:#ffcc4d;box-shadow:0 0 5px #ffb000}
+.ab-pips.foe i{width:7px;height:7px;border-color:#ff9aa888}.ab-pips.foe i.on{background:#ff7a8a;box-shadow:0 0 4px #ff3355}
+.ab-side{display:inline-flex;align-items:center;margin-right:2px}
+.anime-bar .ab-cmd{display:inline-flex;align-items:center;gap:4px;border:1px solid #ffd27a88;background:#ffffff14;color:#fff;border-radius:99px;padding:3px 8px 3px 6px;font:800 11.5px/1.2 system-ui,sans-serif;cursor:pointer;min-width:0;box-shadow:none;transition:background .15s,transform .1s}
+.anime-bar .ab-cmd:hover:not(:disabled){background:#ffffff2e}
+.anime-bar .ab-cmd:active:not(:disabled){transform:scale(.96)}
+.anime-bar .ab-cost{display:inline-grid;place-items:center;min-width:15px;height:15px;border-radius:50%;background:#ffcc4d;color:#3a2200;font-size:10px}
+.anime-bar .ab-cmd[aria-pressed=true]{background:#ffcc4d;color:#3a2200;border-color:#ffcc4d;box-shadow:0 0 10px #ffcc4d99}
+.anime-bar .ab-cmd[aria-pressed=true] .ab-cost{background:#3a2200;color:#ffcc4d}
+.anime-bar .ab-cmd:disabled{opacity:.38;cursor:not-allowed}
+.anime-foe{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:2px 8px;border-radius:99px;background:#ff5d7322;border:1px solid #ff8a9a66;cursor:help;white-space:nowrap;font-size:11px}
+.anime-foe.none{background:#ffffff14;border-color:#ffffff33;opacity:.75}
+html.embed .anime-strip{min-height:24px;padding:2px 6px;margin-bottom:4px;gap:5px;font-size:11px}html.embed .anime-bar .ab-cmd{padding:1px 6px 1px 4px;font-size:10.5px}html.embed .anime-switch .as-track{width:28px;height:16px}html.embed .anime-switch .as-track::after{width:12px;height:12px}html.embed .anime-switch input:checked+.as-track::after{transform:translateX(12px)}
+@media(max-width:700px){.anime-strip{gap:6px;padding:5px 6px}.anime-bar .ab-nm{display:none}.anime-bar .ab-cmd{padding:3px 6px}.anime-foe{margin-left:0}}
+.header-controls #sel-diff{min-width:142px}
+@media(max-width:480px){.header-controls #sel-diff{min-width:128px}}
+</style>
+<link rel="stylesheet" href="./src/ui/official-catalog.css?v=seven-tier-v71">
+<style>#training-audit[hidden],html.embed #training-audit{display:none!important}#training-audit summary small{font-size:11px;color:#61756d;margin-left:auto;font-weight:600}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" aria-label="Hệ thống chiến đấu Pokémon">
+    <span class="ball" aria-hidden="true"></span>
+    <div>
+      <h1>Pokémon <span>Hệ Thống Chiến Đấu</span></h1>
+      <p>Chỉ Huy Liên Minh v7.2 · 8 Bậc Huấn Luyện Đối Thủ</p>
+    </div>
+  </div>
+  <div class="controls header-controls">
+    <label class="control-field">Đội hình đối thủ
+      <select id="sel-enemy">
+        <option value="rookie">Cậu Bé Quần Đùi</option>
+        <option value="wild">Gặp gỡ hoang dã (Có thể bắt)</option>
+        <option value="gym" selected>Thủ Lĩnh Gym · Lam</option>
+        <option value="champion">Quán Quân · Cynthia</option>
+      </select>
+    </label>
+    <label class="control-field">Bậc đối thủ
+      <select id="sel-diff" title="Ảnh hưởng đến EV mặc định và AI chỉ huy của đối thủ; bấm Bắt đầu đấu sau khi đổi để áp dụng. Cấu hình cốt truyện nhập vào sẽ không bị ghi đè.">
+        <option value="novice">Tân Thủ</option>
+        <option value="regular" selected>Thường</option>
+        <option value="veteran">Lão Luyện</option>
+        <option value="leader">Thủ Lĩnh Gym</option>
+        <option value="ace">Tinh Anh</option>
+        <option value="elite">Tứ Thiên Vương</option>
+        <option value="champion">Quán Quân</option>
+        <option value="master">Bậc Thầy Pokémon</option>
+      </select>
+    </label>
+    <button id="btn-wild" type="button" class="world-shortcut">Gặp Hoang Dã</button>
+    <button id="btn-box" type="button" class="world-shortcut">Kho PC <span id="box-count">0</span></button>
+    <button id="btn-start" class="red start-button" type="button">Bắt Đầu Đấu</button>
+  </div>
+</header>
+
+
+<main class="panel">
+  <section class="league-lab" aria-label="Đấu tập Liên Minh" style="padding:12px 16px;margin:4px 0 12px;background:#192e3d;color:#f8f4e8;border-radius:12px;border-left:5px solid #dfb351"><style>html.embed .league-lab{display:none!important}.league-lab label,.league-lab button{display:inline-block;margin:3px 6px 3px 0}.league-lab select,.league-lab button{font:inherit;border-radius:5px;padding:4px;color:#172734;background:#fff}.league-lab button{background:#f9d586;font-weight:bold}</style><strong>Đấu Tập Liên Minh · Tranh Giành Thời Tiết</strong><p style="font-size:13px;margin:5px 0">Đấu đơn 3v3 · Cả hai Lv.50. Phe ta 0 EV; đối thủ có thể huấn luyện theo bậc hoặc chọn cả hai 0 EV. Tranh thời tiết, rải Bẫy Đá, bảo vệ chủ lực. Có thể đổi bên Mưa/Nắng, không đọc file lưu cốt truyện.</p>
+ <label>Phe ta <select id="league-seat"><option value="rain">Đội Mưa Politoed</option><option value="sun">Đội Nắng Torkoal</option></select></label><label>Đối thủ <select id="league-rank"><option value="leader">Thủ Lĩnh Gym</option><option value="ace" selected>Tinh Anh</option><option value="elite">Tứ Thiên Vương</option><option value="champion">Quán Quân</option><option value="master">Bậc Thầy Pokémon</option></select></label><label>Huấn luyện <select id="league-training"><option value="rank">Đối thủ theo bậc</option><option value="equal">Cả hai 0 EV</option></select></label><label>Tính toán <select id="league-cores"><option value="auto">Tự động theo máy</option><option value="1">1 luồng tiết kiệm pin</option><option value="2">Ưu tiên 2 luồng</option></select></label><button id="league-start" type="button">Khiêu Chiến Đội Liên Minh</button></section>
+  <section class="battle-screen" aria-label="Màn hình chiến đấu ngang">
+  <section class="arena" aria-label="Sân đấu">
+    <div class="arena-topline" aria-hidden="true"><span>CHIẾN TRƯỜNG TRỰC TIẾP</span><i></i><i></i><i></i></div>
+    <div class="vs-badge" aria-hidden="true">VS</div>
+
+    <section class="fighter enemy">
+      <div class="fighter-info">
+        <span class="side-label" id="e-side-label">Địch</span>
+        <div class="fighter-name-row"><div class="name" id="e-name">—</div><span class="battle-gender" aria-label="Chưa rõ giới tính">Chưa rõ giới tính</span></div>
+        <div class="sub" id="e-sub">—</div>
+        <div class="hpbar" aria-hidden="true"><div class="hpfill" id="e-hp" style="width:100%"></div></div>
+        <div class="hptext" id="e-hptext">—</div>
+        <div class="teamrow" id="e-team"></div>
+      </div>
+      <div class="sprite" id="e-sprite"><span class="fallback">？</span></div>
+    </section>
+
+    <section class="fighter player">
+      <div class="sprite" id="p-sprite"><span class="fallback">？</span></div>
+      <!-- v0.9.2 Vật phẩm cơ chế chiến đấu (Đá Mega / Tinh Thạch Z / Vòng Dynamax / Ngọc Tera) -->
+      <div class="mechanic-slot" id="mechanics" aria-label="Vật phẩm cơ chế chiến đấu"></div>
+      <div class="fighter-info">
+        <span class="side-label player-label">Phe ta</span>
+        <div class="fighter-name-row"><div class="name" id="p-name">—</div><span class="battle-gender" aria-label="Chưa rõ giới tính">Chưa rõ giới tính</span></div>
+        <div class="sub" id="p-sub">—</div>
+        <div class="hpbar" aria-hidden="true"><div class="hpfill" id="p-hp" style="width:100%"></div></div>
+        <div class="hptext" id="p-hptext">—</div>
+        <div class="teamrow" id="p-team"></div>
+      </div>
+    </section>
+
+    <div id="field-state" class="field-state">Sân đấu: Không có hiệu ứng đặc biệt</div>
+  </section>
+
+  <div class="result hidden" id="result" role="status"></div>
+
+  <section class="battle-deck" aria-label="Bảng lệnh chiến đấu">
+    <div class="card log-card">
+      <div class="card-heading">
+        <span class="heading-icon">Nh</span>
+        <div>
+          <h3>Nhật Ký Chiến Đấu</h3>
+          <p>Diễn biến mới nhất</p>
+        </div>
+        <span class="sys-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="card action-card" id="action-card" aria-label="Menu hành động chiến đấu">
+      <div class="command-heading">
+        <div class="command-heading-text"><span class="encounter-tag" id="encounter-tag">Đấu Huấn Luyện Viên</span><h3 id="command-title">Hãy chọn hành động</h3></div>
+        <button id="battle-music-toggle" class="music-toggle" type="button" title="Chưa có liên kết nhạc" aria-label="Phát nhạc chiến đấu" disabled>♫</button>
+        <button id="command-back" class="command-back" type="button" hidden>‹ Quay lại</button>
+      </div>
+      <div id="command-home" class="command-home">
+        <button type="button" id="command-fight" class="command-choice choice-fight"><span class="command-symbol">⚔</span><strong>Chiến Đấu</strong><small>Chọn chiêu thức / Cơ chế</small><b aria-hidden="true">↗</b></button>
+        <button type="button" id="command-switch" class="command-choice choice-switch"><span class="command-symbol">⇄</span><strong>Đổi Pokémon</strong><small>Xem đội hình / Thay ra sân</small><b aria-hidden="true">↗</b></button>
+        <button type="button" id="command-balls" class="command-choice choice-balls"><span class="mini-ball" aria-hidden="true"></span><strong>Poké Ball</strong><small id="capture-availability">Chỉ dùng cho Pokémon hoang dã</small><b aria-hidden="true">↗</b></button>
+        <button type="button" id="command-items" class="command-choice choice-items"><span class="command-symbol">✦</span><strong>Vật Phẩm</strong><small>Cường hóa / Chạy trốn</small><b aria-hidden="true">↗</b></button>
+      </div>
+      <div id="command-fight-panel" class="command-panel fight-panel" hidden>
+        <div class="anime-strip" id="anime-strip" hidden><label class="anime-switch"><input type="checkbox" id="chk-anime"><span class="as-track" aria-hidden="true"></span><span class="as-text">Chỉ Huy Anime</span></label><div class="anime-bar" id="anime-bar" hidden></div><span class="anime-foe" id="anime-foe" hidden></span></div>
+        <div class="double-actors" id="double-actors" hidden></div><div class="double-targets" id="double-targets" hidden></div><div class="moves" id="moves"></div>
+      </div>
+      <div id="command-switch-panel" class="command-panel" hidden><div class="switches" id="switches"></div></div>
+      <div id="command-balls-panel" class="command-panel" hidden>
+        <p id="capture-hint" class="capture-hint"></p><div id="ball-list" class="ball-list"></div>
+      </div>
+      <div id="command-items-panel" class="command-panel" hidden><p class="capture-hint">Dùng vật phẩm sẽ tốn lượt; Búp Bê Pokémon sẽ kết thúc ngay trận gặp gỡ hoang dã.</p><div id="battle-item-list" class="ball-list"></div></div>
+      <div id="command-end" class="command-end" hidden>
+        <p id="command-end-text"></p><div><button type="button" id="btn-next-wild">Gặp Hoang Dã Tiếp</button><button type="button" id="btn-end-box">Xem Kho PC</button></div>
+      </div>
+      <p id="command-status" class="command-status" role="status" aria-live="polite"></p>
+      <p id="ai-status" style="font:600 11px/1.5 system-ui,sans-serif;color:#746481;margin:6px 0 0;padding:5px 2px 0;border-top:1px dashed #d8cce0;overflow-wrap:anywhere" role="status" aria-live="polite">AI Thử Nghiệm · Đang chờ khai chiến</p>
+    </div>
+  </section>
+  </section>
+
+  <details class="section-card" id="training-audit" hidden>
+    <summary><span>EV</span>Điểm Nỗ Lực (EV) của đối thủ <small>Thử nghiệm độc lập</small></summary>
+    <div class="section-body"><p class="note">Dưới đây là chỉ số EV thực tế đưa vào bộ máy luật khi vào trận. "Giữ nguyên nhập tay" không tham gia tự động huấn luyện; EV không phải chỉ số cuối cùng.</p><pre id="training-lines" style="white-space:pre-wrap;overflow-wrap:anywhere;font:600 13px/1.75 system-ui,sans-serif;color:#283c46"></pre></div>
+  </details>
+  <details class="section-card collection-section" id="collection-section">
+    <summary><span>PC</span>Kho Pokémon <b id="collection-count">0</b></summary>
+    <div class="section-body">
+      <div class="collection-toolbar"><div><h3>Những Người Bạn Mới Đồng Hành</h3><p>Dữ liệu thu phục được lưu trên trình duyệt máy này. Chọn vị trí để thêm vào đội hình (áp dụng từ trận sau, không đổi đội hình trận hiện tại).</p></div><div id="bag-summary" class="bag-summary"></div></div>
+      <p id="save-warning" class="save-warning" role="status" hidden></p>
+      <div id="collection-list" class="collection-list"></div>
+      <p id="collection-message" role="status" class="collection-message"></p>
+      <div class="save-tools"><button type="button" id="btn-export-save">Xuất File Lưu</button><button type="button" id="btn-import-save">Nhập File Lưu</button><input id="file-import-save" type="file" accept=".json,application/json" hidden><button type="button" id="btn-supply">Nhận Tiếp Tế Thử</button></div>
+      <p class="note">Đây là bản thử nghiệm chiến đấu độc lập: Tiếp tế thử sẽ bổ sung tới 20 Poké Ball / 10 Great Ball / 5 Ultra Ball mà không xóa kho PC. Xóa dữ liệu trình duyệt sẽ mất file lưu cục bộ, hãy xuất sao lưu định kỳ.</p>
+    </div>
+  </details>
+
+  <details class="section-card editor-section">
+    <summary><span>Đội</span>Trình Chỉnh Sửa Đội Hình</summary>
+    <div class="section-body">
+      <p class="note">Danh sách chiêu thức chỉ hiển thị các chiêu hợp lệ ở Thế hệ 9; có thể tùy chỉnh Đặc tính (Ability), Vật phẩm và Cơ chế chiến đấu. Thay đổi được tự động lưu trên trình duyệt; đánh dấu tùy chọn bên dưới rồi bấm "Bắt Đầu Đấu" để dùng đội hình đã chỉnh.</p>
+      <div class="controls editor-toolbar">
+        <button id="btn-validate" class="blue" type="button">Kiểm Tra Hai Đội</button>
+        <button id="btn-save-teams" type="button">Lưu Chỉnh Sửa</button>
+        <button id="btn-random-player" type="button">Tạo Ngẫu Nhiên Đội Ta</button>
+        <button id="btn-reset-teams" type="button">Khôi Phục Đội Mặc Định</button>
+        <label class="check-pill"><input type="checkbox" id="chk-custom-player" checked>Dùng đội ta đã chỉnh</label>
+        <label class="check-pill"><input type="checkbox" id="chk-custom-enemy">Dùng đội địch đã chỉnh</label>
+      </div>
+      <div id="validate-msg" class="validate-msg"></div>
+      <div class="editor-grid">
+        <div class="editor-column player-column">
+          <h3><span class="team-dot player-dot"></span>Đội Phe Ta</h3>
+          <div id="editor-player"></div>
+        </div>
+        <div class="editor-column enemy-column">
+          <h3><span class="team-dot enemy-dot"></span>Đội Đối Thủ</h3>
+          <div id="editor-enemy"></div>
+        </div>
+      </div>
+      <details id="official-name-catalog"></details>
+      <datalist id="species-list"></datalist>
+    </div>
+  </details>
+
+  <details class="section-card advanced-section">
+    <summary><span>Cấu</span>Cài Đặt Nâng Cao: Nhập Cấu Hình Trận Đấu</summary>
+    <div class="section-body">
+      <p class="note">Dán cấu hình trận đấu do thẻ nhân vật xuất ra vào ô bên dưới để bắt đầu đấu; hoặc để trang thẻ nhân vật tự gửi sang. Khi hết trận, trang này sẽ tự động gửi kết quả ngược về thẻ nhân vật.</p>
+      <textarea id="txt-config" placeholder="Dán cấu hình trận đấu từ thẻ nhân vật vào đây"></textarea>
+      <div class="config-actions"><button id="btn-config" class="blue" type="button">Bắt Đầu Theo Cấu Hình</button></div>
+    </div>
+  </details>
+
+  <footer class="footer-note">Dự án fan-made phi thương mại · Dữ liệu từ nguồn công khai · Tự động dùng ảnh thay thế nếu sprite lỗi · Giữ nguyên thanh trạng thái, bản đồ và cốt truyện gốc</footer>
+</main>
+
+<script src="./src/data/official-names.js?v=seven-tier-v71"></script>
+<script src="./src/data/move-aliases.js?v=move-alias-v1"></script>
+<script src="./src/data/name-aliases.js?v=name-alias-v1"></script>
+<script src="./src/engine/name-policy.js?v=seven-tier-v71&moves=move-alias-v1&names=name-alias-v1"></script>
+<script src="./src/engine/opponent-training.js?v=seven-tier-v71"></script>
+<script src="./st-bridge/gender.js?v=20261113-comprehensive-fix-v6"></script>
+<script src="./st-bridge/battle-mechanics.js?v=20261113-comprehensive-fix-v6"></script>
+<script src="./src/engine/gear-resolve.js?v=20261118-ai-elite-v3"></script>
+<script src="./st-bridge/ability-random.js?v=20261115-normal-ability-random-v2&names=name-alias-v1"></script>
+<script src="./src/engine/ability-choice.js?v=1.3.31"></script>
+<script src="./src/engine/typechart.js?v=1.3.31"></script>
+<script src="./src/engine/mechanics.js?v=20261116-ps-move-scripts-v1"></script>
+<script src="./src/ui/mechanic-items.js?v=1.3.44-battle-gear"></script>
+<script src="./src/engine/move-lifecycle.js?v=20261116-bond-npc-moves-team-v1"></script>
+<script src="./src/engine/ps-move-data.js?v=20261116-ps-move-scripts-v1"></script>
+<script src="./src/engine/move-scripts.js?v=20261118-hit-lifecycle-v1"></script>
+<script src="./src/engine/team-selection.js?v=20261116-bond-npc-moves-team-v1"></script>
+<script src="./src/engine/battle.js?v=20261118-flinch-expiry-v1&ai=20261118-ai-elite-v3"></script>
+<script src="./src/engine/showdown/ps-engine.js?v=5b88c476113d51a939bddbcd00b5cd182a5d8058"></script>
+<script src="./src/engine/showdown/rule-text.js?v=20261119-showdown-rules-v1"></script>
+<script src="./src/engine/field-environment.js?v=20261118-field-interactions-v1"></script>
+<script src="./src/engine/anime-mode.js?v=anime-command-v2"></script>
+<script src="./src/engine/battle-showdown-adapter.js?v=anime-command-v2&log=battle-log-text-v1&drag=wild-drag-v2&field=20261118-field-interactions-v1&replacement=public-reserves-v71&cmd=kanto-crown-v72&features=seven-tier-v71"></script>
+<script src="./src/engine/capture.js?v=20261119-showdown-rules-v1"></script>
+<script src="./src/world/save.js?v=20261117-premier-ball"></script>
+<script src="./src/ui/capture-fx.js?v=capture-fx-v2.1"></script>
+<script src="./src/engine/team.js?v=1.3.44-battle-gear&features=seven-tier-v71"></script>
+<script src="./src/data/presets.js?v=1.3.31"></script>
+<script src="./src/ui/sprite-anchor.js?v=1.3.31"></script>
+<script src="./src/ui/sprite-sizing.js?v=1.3.31"></script>
+<script src="./src/ui/damage-preview.js?v=20261118-damage-preview-v1&field=20261118-field-interactions-v1"></script>
+<script src="./src/ui/move-info.js?v=move-info-zh-preview-v3"></script>
+<script src="./src/ui/field-fx.js?v=20261118-field-interactions-v1"></script>
+<script src="./src/ui/ps/ps-theater.js?v=20261119-showdown-rules-v1"></script>
+<script type="module" src="./src/ui/app.js?v=anime-command-v2b&drag=wild-drag-v2&settle=settle-v3&expert=human-prior-v2&prev=roster-scroll-v1&scroll=20261118-mobile-scroll-v1&damage=20261118-damage-preview-v1&field=20261118-field-interactions-v1&ai=20261118-ai-elite-v3&tierwiring=npc-tier-wiring-v1&testui=ai-test-ui-v2-compact&replacement=public-reserves-v71&cmd=kanto-crown-v72&features=seven-tier-v71&names=name-alias-v1"></script>
+</body>
+</html>
