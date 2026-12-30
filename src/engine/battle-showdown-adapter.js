@@ -23,8 +23,8 @@
   const STATUS = {brn:'Bỏng',par:'Tê Liệt',psn:'Trúng Độc',tox:'Kịch Độc',slp:'Ngủ',frz:'Đóng Băng'};
   const WEATHER = {sunnyday:'sun',desolateland:'sun',raindance:'rain',primordialsea:'rain',sandstorm:'sand',snowscape:'snow',hail:'snow',deltastream:'strongwinds'};
   const WEATHER_ZH = {sunnyday:'Ánh nắng trở nên gay gắt!',desolateland:'Ánh nắng chói chang thiêu đốt!',raindance:'Trời bắt đầu đổ mưa!',primordialsea:'Cơn mưa xối xả trút xuống!',sandstorm:'Bão cát nổi lên!',snowscape:'Tuyết bắt đầu rơi!',hail:'Mưa đá bắt đầu trút xuống!',deltastream:'Luồng khí xoáy bí ẩn bao trùm bầu trời!',none:'Thời tiết đã trở lại bình thường.'};
-  const EFFECT_ZH = {mustrecharge:'硬直休息',confusion:'混乱',attract:'着迷',substitute:'替身',taunt:'挑衅',encore:'再来一次',disable:'定身法',torment:'无理取闹',healblock:'回复封锁',yawn:'瞌睡',leechseed:'寄生种子',nightmare:'恶梦',perishsong:'灭亡之歌',octolock:'蛸固',ingrain:'扎根',aquaring:'水流环',magnetrise:'电磁飘浮',telekinesis:'意念移物',focusenergy:'聚气',protect:'守住',lightscreen:'光墙',reflect:'反射壁',auroraveil:'极光幕',tailwind:'顺风',safeguard:'神秘守护',mist:'白雾',stealthrock:'隐形岩',spikes:'撒菱',toxicspikes:'毒菱',stickyweb:'黏黏网',trickroom:'戏法空间',magicroom:'魔法空间',wonderroom:'奇妙空间',gravity:'重力',electricterrain:'电气场地',grassyterrain:'青草场地',mistyterrain:'薄雾场地',psychicterrain:'精神场地'};
-  const label = x => {const raw=String(x||''),id=norm(raw.replace(/^(move|ability|item): /,'')),kind=raw.startsWith('ability: ')?'abilities':raw.startsWith('item: ')?'items':'moves';return EFFECT_ZH[id]||STATUS[id]||root.PKMShowdownText?.[kind]?.[id]?.name||x||'效果';};
+  const EFFECT_ZH = {mustrecharge:'Hồi sức',confusion:'Hỗn Loạn',attract:'Mê Hoặc',substitute:'Thế Thân',taunt:'Khiêu Khích',encore:'Diễn Lại',disable:'Phong Ấn',torment:'Quấy Nhiễu',healblock:'Khóa Hồi Máu',yawn:'Ngáp Ngủ',leechseed:'Hạt Ký Sinh',nightmare:'Ác Mộng',perishsong:'Khúc Ca Diệt Vong',octolock:'Khóa Xúc Tu',ingrain:'Bén Rễ',aquaring:'Vòng Nước',magnetrise:'Từ Trường Bay',telekinesis:'Niệm Lực',focusenergy:'Tụ Khí',protect:'Phòng Thủ',lightscreen:'Màn Ánh Sáng',reflect:'Tường Phản Xạ',auroraveil:'Màn Cực Quang',tailwind:'Thuận Gió',safeguard:'Hộ Mệnh Thần Bí',mist:'Sương Trắng',stealthrock:'Đá Ẩn',spikes:'Chông',toxicspikes:'Chông Độc',stickyweb:'Tơ Dính',trickroom:'Không Gian Đảo Ngược',magicroom:'Không Gian Ma Thuật',wonderroom:'Không Gian Kỳ Diệu',gravity:'Trọng Lực',electricterrain:'Sân Điện',grassyterrain:'Sân Cỏ',mistyterrain:'Sân Sương Mù',psychicterrain:'Sân Tâm Linh'};
+  const label = x => {const raw=String(x||''),id=norm(raw.replace(/^(move|ability|item): /,'')),kind=raw.startsWith('ability: ')?'abilities':raw.startsWith('item: ')?'items':'moves';return EFFECT_ZH[id]||STATUS[id]||root.PKMShowdownText?.[kind]?.[id]?.name||x||'Hiệu ứng';};
   const plain = x => JSON.parse(JSON.stringify(x));
   const sourceName = x => String(x || '').replace(/^p[12][a-z]?: /,'');
   const seedOf = n => {
@@ -549,7 +549,7 @@
       if(!down[0]&&!down[1])return;
       this.winner=down[0]&&down[1]?2:down[1]?0:1;this.outcome=this.winner===2?'draw':this.winner===0?'victory':'defeat';
       if(!this._ps.ended)this._ps.win(this.winner===2?null:this._ps.sides[this.winner]);
-      this.say(this.winner===2?'双方同一步骤均失去战斗能力；榴柑道馆同时倒下请人工裁定。':this.winner===0?'对方有一只失去战斗能力，按榴柑道馆规则全组落败；我方获胜！':'我方有一只失去战斗能力，按榴柑道馆规则全组落败。');
+      this.say(this.winner===2?'Cả hai bên cùng ngất trong một bước; vui lòng tự phân định theo luật Gym Kumquat.':this.winner===0?'Đối thủ có 1 Pokémon ngất, theo luật Gym Kumquat toàn đội đối thủ thua; phe mình thắng!':'Phe mình có 1 Pokémon ngất, theo luật Gym Kumquat toàn đội thua.');
     }
     _escape(reason,message){this.outcome='escaped';this.escapeReason=reason;this.winner=0;this.pendingSwitch=null;this.pendingSwitches=[];this.say(message);if(!this._ps.ended)this._ps.tie();}
     lockInfo(p){
@@ -677,7 +677,7 @@
       if(!this._submit(1,enemy)){
         // Only the AI may fall back, never a player's chosen move.
         const side=this._ps.sides[1];side.clearChoice();side.autoChoose();
-        if(!side.isChoiceDone())throw Error('AI无法给出合法行动；本回合未提交。');
+        if(!side.isChoiceDone())throw Error('AI không thể đưa ra hành động hợp lệ; lượt này chưa được gửi.');
       }
       for(let slot=0;slot<actions.length;slot++)if(actions[slot]?.kind==='item'){
         if(!this.useTrainerItem(actions[slot].id,slot)){this._ps.sides.forEach(s=>s.clearChoice());this.say('Vật phẩm không có hiệu lực, lượt đấu chưa tiến hành.');return this.log.slice(start);}
@@ -726,7 +726,7 @@
         if(ec==='power'&&(!foeMove||this._ps.dex.moves.get(foeMove).category==='Status'))ec=null;
       }
       for(const [side,cmd] of [[0,pc],[1,ec]]){
-        if(!cmd)continue;const c=AM.CMDS[cmd],n=this.cur(side),nm=root.PKMOfficialNames?.displayName?.(n)||n?.name||'宝可梦';
+        if(!cmd)continue;const c=AM.CMDS[cmd],n=this.cur(side),nm=root.PKMOfficialNames?.displayName?.(n)||n?.name||'Pokémon';
         if(!AM.apply(this._ps,side,cmd))continue;
         A.spirit[side]-=c.cost;A.used[side]++;A.last[side]=cmd;if(c.once)A.endure[side].add(n);
         const shout=cmd==='terrain'?AM.ENV[A.env].shout(nm):cmd==='dodge'?`${nm}, né đi!`:cmd==='power'?`${nm}, toàn lực nhất kích!`:`${nm}, cố trụ lên!`;
@@ -776,7 +776,7 @@
     _pumpReplacements(){
       const b=this._ps;let safety=0;
       while(!b.ended&&b.requestState==='switch'&&this.winner===null){
-        if(++safety>32)throw Error('连续替换超过安全上限；请保留战斗日志。');
+        if(++safety>32)throw Error('Số lần đổi Pokémon liên tiếp vượt giới hạn an toàn; vui lòng lưu lại nhật ký trận đấu.');
         this._syncFromPS();const p1=b.sides[0],p2=b.sides[1];
         if(p2.activeRequest?.forceSwitch)this._planEnemyReplacement();
         if(p1.activeRequest?.forceSwitch&&this.pendingSwitch!==null)return;
@@ -808,8 +808,8 @@
       const p=this.cur(0,slot),q=this._pokemon(p);if(!q||q.fainted||!(this.itemStock[id]>0)||this.lockInfo(p))return false;
       const boosts={xattack:{atk:2},xdefense:{def:2},xspatk:{spa:2},xspdef:{spd:2},xspeed:{spe:2},xaccuracy:{accuracy:2}};
       let ok=false;
-      if(id==='guardspec')ok=!!q.side.addSideCondition('mist',q,{id:'guardspec',name:'能力防守',effectType:'Item'});
-      else if(id==='direhit')ok=!!q.addVolatile('focusenergy',q,{id:'direhit',name:'要害攻击',effectType:'Item'});
+      if(id==='guardspec')ok=!!q.side.addSideCondition('mist',q,{id:'guardspec',name:'Guard Spec.',effectType:'Item'});
+      else if(id==='direhit')ok=!!q.addVolatile('focusenergy',q,{id:'direhit',name:'Dire Hit',effectType:'Item'});
       else if(boosts[id])ok=!!this._ps.boost(boosts[id],q,q,{id,name:id,effectType:'Item'});
       if(ok){this.itemStock[id]--;this.say(`Đã dùng ${id} lên ${p.name}!`);}this._readProtocol();this._syncFromPS();return ok;
     }
