@@ -12,7 +12,7 @@
    const setClosed=closed=>{
     closed=!!closed;const restoreFocus=toggles.includes(win.document.activeElement)||win.document.activeElement===unlock;
     win.__johtoCaseClosed=closed;card.classList.toggle('closed',closed);
-    for(const button of toggles){const active=button.dataset.caseToggle===(closed?'closed':'open');button.disabled=!active;button.inert=!active;button.tabIndex=active?0:-1;button.setAttribute('aria-hidden',String(!active));button.setAttribute('aria-expanded',String(!closed));button.setAttribute('aria-label',closed?'展开图鉴':'收起图鉴');button.title=closed?'点击顶部凸起展开图鉴':'点击顶部凸起收起图鉴';}
+    for(const button of toggles){const active=button.dataset.caseToggle===(closed?'closed':'open');button.disabled=!active;button.inert=!active;button.tabIndex=active?0:-1;button.setAttribute('aria-hidden',String(!active));button.setAttribute('aria-expanded',String(!closed));button.setAttribute('aria-label',closed?'Mở Pokédex':'Gập Pokédex');button.title=closed?'Bấm gờ trên để mở Pokédex':'Bấm gờ trên để gập Pokédex';}
     card.querySelector('#upperInside').inert=closed;card.querySelector('#lowerLcd').inert=closed;unlock.inert=!closed;unlock.tabIndex=closed?0:-1;
     if(restoreFocus)win.requestAnimationFrame(()=>toggles.find(button=>!button.disabled)?.focus({preventScroll:true}));report(win,el);
    };

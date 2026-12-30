@@ -41,7 +41,7 @@ import {activeRegionalDex,regionalDexUseState,INVENTORY_PATCH_VERSION} from './i
    if(regions.has(region))return regions.get(region).node;
    const node=win.document.createElement('div');node.className='regional-native-status';node.dataset.nativeRegion=region;node.hidden=region!==active;node.inert=node.hidden;root.append(node);
    const entry={node,timer:0,tries:0};regions.set(region,entry);
-   const connect=()=>{entry.timer=0;if(dead||!node.isConnected)return;const api=H.PKMKantoLegacyStatus;if(api?.regionalBuild===BUILD){try{if(api.mountDex(win,node)!==false){fit();return;}}catch(e){console.error('[双地区图鉴] 原版状态栏连接失败',e);}}if(++entry.tries<120)entry.timer=win.setTimeout(connect,250);else{node.textContent='图鉴尚未连接，请完整部署仓库状态栏文件后刷新。';fit();}};
+   const connect=()=>{entry.timer=0;if(dead||!node.isConnected)return;const api=H.PKMKantoLegacyStatus;if(api?.regionalBuild===BUILD){try{if(api.mountDex(win,node)!==false){fit();return;}}catch(e){console.error('[Pokédex vùng] Kết nối thanh trạng thái thất bại',e);}}if(++entry.tries<120)entry.timer=win.setTimeout(connect,250);else{node.textContent='Pokédex chưa kết nối, vui lòng kiểm tra lại file repo rồi tải lại trang.';fit();}};
    connect();return node;
   }
   function sync(){

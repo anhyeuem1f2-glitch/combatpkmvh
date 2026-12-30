@@ -9,7 +9,7 @@ export function spriteFallbacks(url){const p=pathOf(url);if(!p)return[];const up
 export function recoverSprite(img){if(!img)return false;let state=img.__pkmSpriteState;const current=img.currentSrc||img.src||'';if(!state||!state.urls.includes(current)){const urls=spriteFallbacks(current);if(!urls.length)return false;state=img.__pkmSpriteState={urls,index:Math.max(0,urls.indexOf(current))};}
 img.onerror=null;img.style.visibility='visible';img.style.opacity='1';state.index++;
 if(state.index<state.urls.length){img.src=state.urls[state.index];return true}
-img.dataset.pkmSpriteRetry=state.urls[0];img.alt='图片暂不可用，点击重试';img.src=PLACEHOLDER;return true;}
+img.dataset.pkmSpriteRetry=state.urls[0];img.alt='Ảnh tạm thời lỗi, bấm để thử lại';img.src=PLACEHOLDER;return true;}
 export function installSpriteRecovery(doc){if(!doc||doc.__pkmSpriteRecoveryV1330)return;doc.__pkmSpriteRecoveryV1330=true;
 doc.addEventListener('error',e=>{const t=e.target;if(t?.tagName!=='IMG')return;if(recoverSprite(t)){e.preventDefault();e.stopImmediatePropagation()}},true);
 doc.addEventListener('load',e=>{const t=e.target;if(t?.tagName==='IMG'&&pathOf(t.currentSrc||t.src)){t.style.visibility='visible';delete t.dataset.pkmSpriteRetry;}},true);
