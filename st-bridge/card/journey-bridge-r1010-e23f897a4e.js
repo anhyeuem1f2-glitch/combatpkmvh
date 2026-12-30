@@ -1135,7 +1135,7 @@ const zhReady = (BUNDLED_REWARD_DATA?.zh ? Promise.resolve(BUNDLED_REWARD_DATA.z
   refreshAll();
 }).catch(e => LOG('中文名表加载失败（不影响主要功能）', e));
 const speciesId = value => OFFICIAL_NAMES.resolve('species',value);
-const zhSpecies = value => OFFICIAL_NAMES.name('species',speciesId(value)||value) || '物种名称未收录';
+const zhSpecies = value => OFFICIAL_NAMES.name('species',speciesId(value)||value) || 'Chưa rõ loài';
 const HELD_ITEM_ID_BY_ZH=Object.fromEntries(OFFICIAL_NAMES.entries('items').map(x=>[x.name,x.id]));
 const SUPPORTED_HELD_ITEM_IDS=new Set(OFFICIAL_NAMES.entries('items').map(x=>x.id));
 const HELD_ITEM_ZH_BY_ID={...OFFICIAL_NAMES.data.names.items};
@@ -1143,7 +1143,7 @@ const heldItemId=value=>OFFICIAL_NAMES.resolve('items',value);
 function giveBagItem(pkm,name,count=1){if(!name||!pkm)return;pkm.player=pkm.player||{};pkm.player.bag=isObj(pkm.player.bag)?pkm.player.bag:{};pkm.player.bag[name]=(Number(pkm.player.bag[name])||0)+Math.max(0,Number(count)||0);}
 
 function syncHeldItemConsumption(mon,battleEntry,start){return PKMHeldSync.sync(mon,battleEntry,start,heldItemId);}
-const zhMove = id => OFFICIAL_NAMES.name('moves',OFFICIAL_NAMES.resolve('moves',id)||id) || '招式名称未收录';
+const zhMove = id => OFFICIAL_NAMES.name('moves',OFFICIAL_NAMES.resolve('moves',id)||id) || 'Chiêu chưa có tên';
 const zhAbility = id => OFFICIAL_NAMES.name('abilities',OFFICIAL_NAMES.resolve('abilities',id)||id) || null;
 const zhNature = id => ZH?.natures?.[id] || (id ? id : null);
 function spriteUrl(name,{anim=false,shiny=false}={}) {
@@ -1769,20 +1769,50 @@ function emptySlot(n) {
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 /* badge-hints-v1：橘子群岛四枚、丰缘八枚。名字与 badge-records.mjs 的名录一致。 */
 const BADGE_HINTS_BUILD='badge-hints-v1';
-function orangeBadgeNames(){return ['樱花徽章','白浪徽章','轮宝徽章','琉璃徽章'];}
-function hoennBadgeNames(){return ['丰缘岩石徽章','拳击徽章','电力徽章','烈焰徽章','天秤徽章','白羽徽章','心灵徽章','雨滴徽章'];}
+function orangeBadgeNames(){return ['Coral-Eye Badge','Sea Ruby Badge','Spike Shell Badge','Jade Star Badge'];}
+function hoennBadgeNames(){return ['Stone Badge','Knuckle Badge','Dynamo Badge','Heat Badge','Balance Badge','Feather Badge','Mind Badge','Rain Badge'];}
+const BADGE_CANONICAL_MAP={
+  'boulderbadge':'Boulder Badge','boulder':'Boulder Badge','灰色徽章':'Boulder Badge','灰色':'Boulder Badge','深灰徽章':'Boulder Badge','huyhiệuđá':'Boulder Badge','huyhieuda':'Boulder Badge',
+  'cascadebadge':'Cascade Badge','cascade':'Cascade Badge','蓝色徽章':'Cascade Badge','蓝色':'Cascade Badge','华蓝徽章':'Cascade Badge','huyhiệuthácnước':'Cascade Badge','huyhieuthacnuoc':'Cascade Badge',
+  'thunderbadge':'Thunder Badge','thunder':'Thunder Badge','橙色徽章':'Thunder Badge','橙色':'Thunder Badge','橘色徽章':'Thunder Badge','雷电徽章':'Thunder Badge','huyhiệusấmsét':'Thunder Badge','huyhieusamset':'Thunder Badge',
+  'rainbowbadge':'Rainbow Badge','rainbow':'Rainbow Badge','彩虹徽章':'Rainbow Badge','彩虹':'Rainbow Badge','玉虹徽章':'Rainbow Badge','huyhiệucầuvồng':'Rainbow Badge','huyhieucauvong':'Rainbow Badge',
+  'soulbadge':'Soul Badge','soul':'Soul Badge','粉红徽章':'Soul Badge','粉色徽章':'Soul Badge','浅红徽章':'Soul Badge','灵魂徽章':'Soul Badge','huyhiệulinhhồn':'Soul Badge','huyhieulinhhon':'Soul Badge',
+  'marshbadge':'Marsh Badge','marsh':'Marsh Badge','金色徽章':'Marsh Badge','金黄徽章':'Marsh Badge','金黄市徽章':'Marsh Badge','huyhiệuđầmlầy':'Marsh Badge','huyhieudamlay':'Marsh Badge',
+  'volcanobadge':'Volcano Badge','volcano':'Volcano Badge','深红徽章':'Volcano Badge','火山徽章':'Volcano Badge','红莲徽章':'Volcano Badge','huyhiệunúilửa':'Volcano Badge','huyhieunuilua':'Volcano Badge',
+  'earthbadge':'Earth Badge','earth':'Earth Badge','绿色徽章':'Earth Badge','大地徽章':'Earth Badge','常磐徽章':'Earth Badge','huyhiệuđất':'Earth Badge','huyhieudat':'Earth Badge',
+  'zephyrbadge':'Zephyr Badge','zephyr':'Zephyr Badge','飞翼徽章':'Zephyr Badge','飞翼':'Zephyr Badge','飞行徽章':'Zephyr Badge','huyhiệugiónhẹ':'Zephyr Badge','huyhiệucánhgió':'Zephyr Badge',
+  'hivebadge':'Hive Badge','hive':'Hive Badge','昆虫徽章':'Hive Badge','昆虫':'Hive Badge','虫系徽章':'Hive Badge','huyhiệutổong':'Hive Badge','huyhiệucôntrùng':'Hive Badge',
+  'plainbadge':'Plain Badge','plain':'Plain Badge','常规徽章':'Plain Badge','常规':'Plain Badge','标准徽章':'Plain Badge','平原徽章':'Plain Badge','huyhiệuđồngbằng':'Plain Badge',
+  'fogbadge':'Fog Badge','fog':'Fog Badge','幻影徽章':'Fog Badge','幻影':'Fog Badge','幽灵徽章':'Fog Badge','huyhiệusươngmù':'Fog Badge','huyhiệuảoảnh':'Fog Badge',
+  'stormbadge':'Storm Badge','storm':'Storm Badge','打击徽章':'Storm Badge','打击':'Storm Badge','格斗徽章':'Storm Badge','huyhiệubãotố':'Storm Badge',
+  'mineralbadge':'Mineral Badge','mineral':'Mineral Badge','钢铁徽章':'Mineral Badge','钢铁':'Mineral Badge','钢系徽章':'Mineral Badge','huyhiệukhoángthạch':'Mineral Badge',
+  'glacierbadge':'Glacier Badge','glacier':'Glacier Badge','冰雪徽章':'Glacier Badge','冰雪':'Glacier Badge','冰冻徽章':'Glacier Badge','冰之徽章':'Glacier Badge','huyhiệubănghà':'Glacier Badge',
+  'risingbadge':'Rising Badge','rising':'Rising Badge','升龙徽章':'Rising Badge','升龙':'Rising Badge','龙之徽章':'Rising Badge','huyhiệuthănglong':'Rising Badge',
+  'coraleyebadge':'Coral-Eye Badge','coraleye':'Coral-Eye Badge','樱花徽章':'Coral-Eye Badge','櫻花徽章':'Coral-Eye Badge','珊瑚眼徽章':'Coral-Eye Badge','珊瑚之眼徽章':'Coral-Eye Badge','huyhiệumắtsanhô':'Coral-Eye Badge',
+  'searubybadge':'Sea Ruby Badge','searuby':'Sea Ruby Badge','白浪徽章':'Sea Ruby Badge','海红宝石徽章':'Sea Ruby Badge','海洋红宝石徽章':'Sea Ruby Badge','huyhiệuhồngngọcbiển':'Sea Ruby Badge',
+  'spikeshellbadge':'Spike Shell Badge','spikeshell':'Spike Shell Badge','轮宝徽章':'Spike Shell Badge','輪寶徽章':'Spike Shell Badge','钉贝徽章':'Spike Shell Badge','尖贝徽章':'Spike Shell Badge','huyhiệuvỏgai':'Spike Shell Badge',
+  'jadestarbadge':'Jade Star Badge','jadestar':'Jade Star Badge','琉璃徽章':'Jade Star Badge','翡翠星徽章':'Jade Star Badge','翡翠之星徽章':'Jade Star Badge','huyhiệusaongọc':'Jade Star Badge',
+  'stonebadge':'Stone Badge','stone':'Stone Badge','丰缘岩石徽章':'Stone Badge','石之徽章':'Stone Badge','石头徽章':'Stone Badge','卡那兹徽章':'Stone Badge','丰缘岩石':'Stone Badge',
+  'knucklebadge':'Knuckle Badge','knuckle':'Knuckle Badge','拳击徽章':'Knuckle Badge','拳斗徽章':'Knuckle Badge','武斗徽章':'Knuckle Badge','huyhiệunắmđấm':'Knuckle Badge',
+  'dynamobadge':'Dynamo Badge','dynamo':'Dynamo Badge','电力徽章':'Dynamo Badge','发电徽章':'Dynamo Badge','紫堇徽章':'Dynamo Badge','huyhiệuđiệnnăng':'Dynamo Badge',
+  'heatbadge':'Heat Badge','heat':'Heat Badge','烈焰徽章':'Heat Badge','火热徽章':'Heat Badge','釜炎徽章':'Heat Badge','huyhiệungọnlửa':'Heat Badge',
+  'balancebadge':'Balance Badge','balance':'Balance Badge','天秤徽章':'Balance Badge','平衡徽章':'Balance Badge','橙华徽章':'Balance Badge','huyhiệucânbằng':'Balance Badge',
+  'featherbadge':'Feather Badge','feather':'Feather Badge','白羽徽章':'Feather Badge','羽毛徽章':'Feather Badge','茵郁徽章':'Feather Badge','huyhiệulôngvũ':'Feather Badge',
+  'mindbadge':'Mind Badge','mind':'Mind Badge','心灵徽章':'Mind Badge','精神徽章':'Mind Badge','绿岭徽章':'Mind Badge','huyhiệutâmlinh':'Mind Badge',
+  'rainbadge':'Rain Badge','rain':'Rain Badge','雨滴徽章':'Rain Badge','雨之徽章':'Rain Badge','琉璃市徽章':'Rain Badge','huyhiệugiọtmưa':'Rain Badge'
+};
 function canonicalOrangeBadge(b){
   if(typeof b!=='string')return b;
-  const s=b.trim().replace(/\s+/g,''),map={珊瑚眼徽章:'樱花徽章',珊瑚之眼徽章:'樱花徽章',海红宝石徽章:'白浪徽章',海洋红宝石徽章:'白浪徽章',钉贝徽章:'轮宝徽章',尖贝徽章:'轮宝徽章',翡翠星徽章:'琉璃徽章',翡翠之星徽章:'琉璃徽章'};
-  return map[s]||b;
+  const k=b.trim().toLowerCase().replace(/[\s_\-·・]+/g,'');
+  return BADGE_CANONICAL_MAP[k]||b;
 }
 function extraBadgeCountText(badges,sep){
   const list=Array.isArray(badges)?badges:[],o=orangeBadgeNames().filter(n=>list.includes(n)).length,h=hoennBadgeNames().filter(n=>list.includes(n)).length;
-  return (o?`${sep}橘子 ${o}/4`:'')+(h?`${sep}丰缘 ${h}/8`:'');
+  return (o?`${sep}Orange ${o}/4`:'')+(h?`${sep}Hoenn ${h}/8`:'');
 }
 function canonicalJohtoBadge(b){
-  if(typeof b==='number'&&Number.isInteger(b)&&b>=9&&b<=16)return K.JOHTO_BADGES[b-9];
-  if(typeof b==='string'){const s=b.trim();if(/^(?:9|1[0-6])$/.test(s))return K.JOHTO_BADGES[Number(s)-9];if(K.JOHTO_BADGES.includes(s))return s;return K.JOHTO_BADGE_ALIASES[s]||b;}
+  if(typeof b==='number'&&Number.isInteger(b)&&b>=1&&b<=16)return K.BADGES[b-1]||b;
+  if(typeof b==='string'){const s=b.trim();if(/^(?:[1-9]|1[0-6])$/.test(s))return K.BADGES[Number(s)-1]||s;if(K.BADGES.includes(s))return s;const k=s.toLowerCase().replace(/[\s_\-·・]+/g,'');return BADGE_CANONICAL_MAP[k]||K.JOHTO_BADGE_ALIASES[s]||b;}
   return b;
 }
 // evo-52poke-repair-v1: Pokémon whose level-up evolution was missing from the table (稚山雀→蓝鸦 Lv18,
@@ -2168,7 +2198,14 @@ function writePkm(mutator, beforeSave) {
 }
 
 /* ---------- 宝可梦对象 ---------- */
-const monName = s => s?.nickname || s?.name || s?.species || '？';
+const dispSpecies = n => { if (!n) return ''; try { const id = OFFICIAL_NAMES?.resolve('species', n); return (id && OFFICIAL_NAMES?.name('species', id)) || n; } catch (_) { return n; } };
+const TYPE_VI = {一般:'Thường',火:'Lửa',水:'Nước',电:'Điện',草:'Cỏ',冰:'Băng',格斗:'Giác đấu',毒:'Độc',地面:'Đất',飞行:'Bay',超能力:'Tâm linh',虫:'Côn trùng',岩石:'Đá',幽灵:'Ma',龙:'Rồng',恶:'Bóng tối',钢:'Thép',妖精:'Tiên'};
+const dispType = t => TYPE_VI[t] || t;
+const REGION_VI = {关都:'Kanto',城都:'Johto',丰缘:'Hoenn'};
+const MODE_VI = {同行模式:'Chế độ Đồng hành',小智模式:'Chế độ Ash',沙盒模式:'Chế độ Tự do'};
+const dispRegion = r => REGION_VI[r] || r;
+const dispMode = m => MODE_VI[m] || m;
+const monName = s => s?.nickname || dispSpecies(s?.name || s?.species) || '？';
 const genderMark = g => PKMGender.symbol(g);
 function dateText(pkm) { const st = latestState()?.state; return parseDate(st?.时间 || pkm.world.time)?.text || String(pkm.world.time || '').split(' ').slice(0, 2).join(' '); }
 function placeText(pkm) { return pkm.world?.escapePending?.to || latestState()?.state?.地点 || pkm.world.location || '关都'; }
@@ -4118,7 +4155,7 @@ function loadOpenPick() {
 const openMon = n => { const x = OPEN_PICK?.byName?.[n], s = OPENING.STARTER_INFO[n]; return x || (s ? {n, id: '', no: s.no, t: s.t, g: 0, i: -1, b: 1} : {n, id: '', no: 0, t: [], g: 0, i: -1, b: 0}); };
 const openNo = x => x.no ? String(x.no).padStart(x.no > 999 ? 4 : 3, '0') : '???';
 const openSoft = x => OPENING.TYPE_SOFT[x.t?.[0]] || '#dc0a2d';
-const typeChips = n => (openMon(n).t || []).map(t => `<span class="pko-type" style="background:${TYPE_COLOR[t] || '#888'}">${t}</span>`).join('');
+const typeChips = n => (openMon(n).t || []).map(t => `<span class="pko-type" style="background:${TYPE_COLOR[t] || '#888'}">${dispType(t)}</span>`).join('');
 // 小图合在一张大图里：图片地址只写一次（外层的 --pk-sheet），每一格只给位置
 const openIcoStyle = x => x.i >= 0 ? `background-position:-${(x.i % 12) * 40}px -${Math.floor(x.i / 12) * 30}px` : 'visibility:hidden';
 // 立绘：22 只有专门的图；其余先垫像素小图，站点的宝可梦图片加载出来后换上
@@ -4202,9 +4239,9 @@ function renderSetup(el) {
         <div><small>Tên</small><b data-live="name">${esc(name)}</b></div>
         <div><small>Giới tính / Tuổi</small><b>${gender === "男" ? "Nam" : gender === "女" ? "Nữ" : gender} · 10 tuổi</b></div>
         <div><small>Quê hương</small><b>${esc(home)}</b></div>
-        <div><small>Chế độ chơi</small><b>${esc(S.region)} · ${esc(S.mode)}</b></div>
+        <div><small>Chế độ chơi</small><b>${esc(dispRegion(S.region))} · ${esc(dispMode(S.mode))}</b></div>
         <div class="w"><small>Giới thiệu ngắn</small><b data-live="intro">${esc(S.intro || '—')}</b></div>
-      </div></div><div class="pko-lic-foot">${esc(S.region)} · Chứng nhận Liên minh Pokémon · Cấp bởi ${esc(r.lab)}</div></div>`;
+      </div></div><div class="pko-lic-foot">${esc(dispRegion(S.region))} · Chứng nhận Liên minh Pokémon · Cấp bởi ${esc(r.lab)}</div></div>`;
   let body = '', foot = '';
   if (S.step === 1) {
     body = head('01', 'CHOOSE YOUR REGION', '你的旅程从哪片土地开始？', '地区决定故事的起点、给你发执照的博士和能领到的御三家。<b>选定后不能更改。</b>') +
@@ -4227,7 +4264,7 @@ function renderSetup(el) {
         <span class="pko-mode-pk">${pk.map(n => `<img src="${OIMG(OPENING.ART[n])}" alt="${esc(n)}" title="${esc(n)}" loading="lazy" onerror="this.remove()">`).join('')}${OPENING.hasWay(m) ? '<span title="Tự chọn khởi đầu" style="font-size:20px;margin-left:4px">🥚</span>' : ''}<small>${OPENING.hasWay(m) ? '御三家 或 任选' : '可选伙伴'}</small></span>
         <span class="pko-check">✓</span></button>`; }).join('')}</div>`;
     if (S.preview && S.preset===S.mode && S.region==='关都'){
-      body='<div class="pko-note"><b>关都 · '+esc(S.mode)+'</b>　đã chọn sẵn, hãy tiếp tục đăng ký Huấn luyện viên và đồng hành.<details><summary style="cursor:pointer">Xem trước đoạn mở đầu</summary><div style="white-space:pre-wrap">'+esc(S.preview)+'</div></details></div>'+body;
+      body='<div class="pko-note"><b>Kanto · '+esc(dispMode(S.mode))+'</b>　đã chọn sẵn, hãy tiếp tục đăng ký Huấn luyện viên và đồng hành.<details><summary style="cursor:pointer">Xem trước đoạn mở đầu</summary><div style="white-space:pre-wrap">'+esc(S.preview)+'</div></details></div>'+body;
     }
     foot = `<button class="pko-outline" data-act="back">← Quay lại</button><button class="pko-go" data-act="next">Tiếp theo · Hồ sơ HLV →</button>`;
   } else if (S.step === 3) {
@@ -4255,7 +4292,7 @@ function renderSetup(el) {
       body = head('04', 'CHOOSE YOUR PARTNER', '蛋里孵出来的，是哪一位伙伴？', '任选一只宝可梦作为第一位伙伴。<b>传说与幻之宝可梦不能选。</b>') + waysBar +
         `<div class="pko-egg"><div>
           <div class="pko-egg-tools"><input class="pko-in" type="text" data-q placeholder="Tìm theo tên hoặc số Pokédex, vd: Eevee / 133" value="${esc(S.q)}">
-            <select class="pko-in" data-type><option value="">Tất cả hệ</option>${Object.keys(TYPE_COLOR).map(t => `<option ${S.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+            <select class="pko-in" data-type><option value="">Tất cả hệ</option>${Object.keys(TYPE_COLOR).map(t => `<option value="${t}" ${S.type === t ? 'selected' : ''}>${dispType(t)}</option>`).join('')}</select>
             <button class="pko-dice" data-act="dice" title="Chọn ngẫu nhiên 1 Pokémon trong danh sách đang lọc">🎲 Ngẫu nhiên</button></div>
           <div class="pko-chips"><button class="pko-chip ${S.gen === 0 ? 'on' : ''}" data-act="gen" data-v="0">Tất cả</button>${OPENING.GEN_ZH.slice(1).map((g, i) => `<button class="pko-chip ${S.gen === i + 1 ? 'on' : ''}" data-act="gen" data-v="${i + 1}">${g}</button>`).join('')}<button class="pko-chip sw ${S.baseOnly ? 'on' : ''}" data-act="base">${S.baseOnly ? '✓ ' : ''}Chỉ xem chưa tiến hóa</button></div>
           <div data-grid-wrap></div>
@@ -4267,7 +4304,7 @@ function renderSetup(el) {
       body = head('04', 'CHOOSE YOUR PARTNER', '选择你的第一位伙伴', esc(note)) + waysBar +
         `<div class="pko-starters c${list.length}">${list.map(n => { const x = openMon(n); return `<button class="pko-starter ${S.starter === n ? 'on' : ''}" data-act="starter" data-v="${n}" style="--c:${openSoft(x)}">
           <span class="pko-st-no">No.${openNo(x)}</span><span class="pko-st-art">${openArt(n)}</span>
-          <b>${n} <small>Lv${ash && S.region !== '关都' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</small></b><span class="pko-st-types">${typeChips(n)}</span><span class="pko-st-desc">${esc(K.STARTERS[n]?.desc || '')}</span><span class="pko-check">✓</span></button>`; }).join('')}</div>
+          <b>${esc(dispSpecies(n))} <small>Lv${ash && S.region !== '关都' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</small></b><span class="pko-st-types">${typeChips(n)}</span><span class="pko-st-desc">${esc(K.STARTERS[n]?.desc || '')}</span><span class="pko-check">✓</span></button>`; }).join('')}</div>
         <div class="pko-nick"><label class="pko-f">Biệt danh <small>Tùy chọn</small></label><input class="pko-in" type="text" data-f="nickname" maxlength="12" placeholder="Để trống sẽ gọi là ${esc(S.starter)}" value="${esc(S.nickname)}"></div>
         <div class="pko-nick"><label class="pko-f">Giới tính đồng hành <small>Mặc định giữ thiết lập gốc</small></label>${genderSelect}<div class="pko-note">预设：${esc(PKMGender.label(K.STARTERS[S.starter]?.gender))}。也可选择合法性别，或在确认出发时按物种比例抽一次；不会改动旧伙伴。</div></div>
         ${ash && S.region !== '关都' ? `<div class="pko-note"><b>原作此时的队伍（登记时一并写入）</b><br>随身：${OPENING.ASH_ROSTER[S.region].party.map(([n, lv]) => esc(n) + ' Lv' + lv).join('、')}<br>大木研究所（电脑）：${OPENING.ASH_ROSTER[S.region].box.map(([n, lv]) => esc(n) + ' Lv' + lv).join('、')}</div>` : ''}`;
@@ -4280,8 +4317,8 @@ function renderSetup(el) {
     const sub = egg ? (kantoAsh ? 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pokémon nở từ trứng vào đội hình, Pikachu vẫn được đăng ký trước, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.' : 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pokémon nở từ trứng vào đội hình, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.')
       : chosen ? 'Sau khi xác nhận, danh sách tùy chỉnh bên dưới sẽ được ghi vào Đội hình và Hộp PC, rồi gửi tin nhắn mở đầu.' : kantoAsh ? 'Sau khi xác nhận sẽ đăng ký trước Pikachu; sau đó bạn xác nhận có cho vào đội hình hay không.' : ash ? 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pikachu và các đồng hành nguyên tác thời điểm này được ghi vào Đội hình & Hộp PC, rồi tự động gửi tin nhắn đầu tiên.' : 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, đồng hành khởi đầu vào đội hình, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.';
     body = head('05', 'READY TO GO', '一切就绪，出发吧！', sub) +
-      `<div class="pko-confirm"><div class="pko-cf-partner" style="--c:${openSoft(px)}">${openArt(p)}<b>${esc(reviewNick ? reviewNick + '（' + p + '）' : p)}</b><span>${typeChips(p)} Lv${chosen ? Number(chosen.level) : !egg && ash && S.region !== '关都' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</span><span>${egg ? '🥚 今早刚孵化 · ' : ''}性别：${esc(chosen ? (chosen.gender==='默认'?'按物种比例抽取':chosen.gender) : S.starterGender === '预设' ? '预设（' + PKMGender.label(K.STARTERS[S.starter]?.gender) + '）' : S.starterGender)}</span></div>${license}</div>
-      <div class="pko-cf-list"><span>🗺️ Vùng ${esc(S.region)}</span><span>${OPEN_MODES[S.mode].icon} ${esc(S.mode)}</span>${ways ? `<span>${egg ? '🥚 Tự chọn từ trứng' : ash ? '🧪 Khởi đầu nguyên tác' : '🧪 Khởi đầu Starter'}</span>` : ''}<span>🎒 Poké Ball ×10 · Potion ×20 · Revive ×5 · Ether ×5</span><span>💴 10,000 ₽</span>${r.dex ? `<span>📕 ${esc(r.dex)}</span>` : ''}<span>🕖 ${esc(o.time)}</span><span>📍 ${esc(o.loc)}</span>${S.mode === '同行模式' ? `<span>${S.ashNpc === '智子' ? 'Đồng hành: ♀ Satoshi (bản nữ)' : 'Đồng hành: ♂ Ash (nguyên tác)'}</span>` : ''}</div>
+      `<div class="pko-confirm"><div class="pko-cf-partner" style="--c:${openSoft(px)}">${openArt(p)}<b>${esc(reviewNick ? reviewNick + ' (' + dispSpecies(p) + ')' : dispSpecies(p))}</b><span>${typeChips(p)} Lv${chosen ? Number(chosen.level) : !egg && ash && S.region !== '关都' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</span><span>${egg ? '🥚 今早刚孵化 · ' : ''}性别：${esc(chosen ? (chosen.gender==='默认'?'按物种比例抽取':chosen.gender) : S.starterGender === '预设' ? '预设（' + PKMGender.label(K.STARTERS[S.starter]?.gender) + '）' : S.starterGender)}</span></div>${license}</div>
+      <div class="pko-cf-list"><span>🗺️ Vùng ${esc(dispRegion(S.region))}</span><span>${OPEN_MODES[S.mode].icon} ${esc(dispMode(S.mode))}</span>${ways ? `<span>${egg ? '🥚 Tự chọn từ trứng' : ash ? '🧪 Khởi đầu nguyên tác' : '🧪 Khởi đầu Starter'}</span>` : ''}<span>🎒 Poké Ball ×10 · Potion ×20 · Revive ×5 · Ether ×5</span><span>💴 10,000 ₽</span>${r.dex ? `<span>📕 ${esc(r.dex)}</span>` : ''}<span>🕖 ${esc(o.time)}</span><span>📍 ${esc(o.loc)}</span>${S.mode === '同行模式' ? `<span>${S.ashNpc === '智子' ? 'Đồng hành: ♀ Satoshi (bản nữ)' : 'Đồng hành: ♂ Ash (nguyên tác)'}</span>` : ''}</div>
       <div class="pko-scene"><div class="pko-scene-art" style="background-image:url('${OIMG(o.art)}')"></div><div class="pko-scene-txt"><h4>Mở đầu · ${esc(o.title)}</h4><div class="m">${esc(o.time)} · ${esc(o.loc)}</div>${o.text.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>
       ${S.error ? `<div class="pko-err">${esc(S.error)}</div>` : ''}`;
     if (S.mode !== '小智模式' && S.background.trim()) body += `<div class="pko-note"><b>Tiểu sử nhân vật</b><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.background)}</div></div>`;
@@ -4666,10 +4703,10 @@ function dexTrainer(pkm, st) {
   const pl = pkm.player;
   const title = pl.title || K.TITLES.find(([n]) => (pl.reputation || 0) >= n)[1];
   const party = pkm.party.slots.filter(hasMon);
-  return `<div class="st-grid"><div><b>训练家</b>${esc(pl.name || userName())}${pl.gender ? '（' + esc(pl.gender) + '）' : ''}</div><div><b>模式</b>${esc(st.模式 || pkm.world.mode || '—')}</div>
-    <div><b>称号</b>${esc(title)}</div><div><b>声望</b>${esc(pl.reputation)}</div><div><b>金钱</b>${esc(pl.money)} 元</div><div><b>阶段</b>${esc(st.阶段 || '—')}</div>
-    <div style="grid-column:1/-1"><b>剧情</b>${esc(st.剧情 || '—')}</div>${st.在场 ? `<div style="grid-column:1/-1"><b>在场</b>${esc(st.在场)}</div>` : ''}</div>
-    <div class="badges">${K.BADGES.map(b => `<span class="badge ${pl.badges.includes(b) ? 'on' : ''}" title="${esc(b)} · ${esc(K.BADGE_GYM[b])}" style="background:${K.BADGE_COLORS[b]}">${esc(b[0])}</span>`).join('')}<span class="muted" style="align-self:center;font-size:12px">关都 ${pl.badges.filter(b=>K.BADGES.slice(0,8).includes(b)).length}/8 · 城都 ${pl.badges.filter(b=>K.JOHTO_BADGES.includes(b)).length}/8${extraBadgeCountText(pl.badges,' · ')}</span></div>
+  return `<div class="st-grid"><div><b>HLV</b>${esc(pl.name || userName())}${pl.gender ? '（' + esc(pl.gender) + '）' : ''}</div><div><b>Chế độ</b>${esc(st.模式 || pkm.world.mode || '—')}</div>
+    <div><b>Danh hiệu</b>${esc(title)}</div><div><b>声望</b>${esc(pl.reputation)}</div><div><b>Tiền</b>₽ ${esc(pl.money)}</div><div><b>Giai đoạn</b>${esc(st.阶段 || '—')}</div>
+    <div style="grid-column:1/-1"><b>Cốt truyện</b>${esc(st.剧情 || '—')}</div>${st.在场 ? `<div style="grid-column:1/-1"><b>Có mặt</b>${esc(st.在场)}</div>` : ''}</div>
+    <div class="badges">${K.BADGES.map(b => `<span class="badge ${pl.badges.includes(b) ? 'on' : ''}" title="${esc(b)} · ${esc(K.BADGE_GYM[b])}" style="background:${K.BADGE_COLORS[b]}">${esc(b[0])}</span>`).join('')}<span class="muted" style="align-self:center;font-size:12px">Kanto ${pl.badges.filter(b=>K.BADGES.slice(0,8).includes(b)).length}/8 · Johto ${pl.badges.filter(b=>K.JOHTO_BADGES.includes(b)).length}/8${extraBadgeCountText(pl.badges,' · ')}</span></div>
     ${party.length ? party.map(s => `<div class="mon-row">${spriteImg(s.species || s.name, { shiny: s.shiny })}<div class="grow">${monLine(s, pkm)}<small>${esc((s.moves || []).filter(Boolean).join(' / ') || '—')}${s.hp != null && s.maxHp ? ` · HP ${s.hp}/${s.maxHp}` : ''}</small>${hpBar(s)}</div></div>`).join('') : '<div class="empty">还没有宝可梦。</div>'}
     ${canHealAtCenter(pkm)?'<div class="pk-note"><button type="button" class="blue" data-center-heal="1">Trung tâm Pokémon · Hồi đầy toàn đội</button> 恢复 HP、状态与 PP，不消耗物品。</div>':''}<div class="pk-note">队伍管理、换首发、跟随：点右下角的精灵球。</div>`;
 }
@@ -4681,7 +4718,7 @@ function dexDex(pkm) {
 }
 function dexBag(pkm) {
   const items = Object.entries(pkm.player.bag).filter(([, n]) => Number(n) > 0);
-  return `<div class="st-grid"><div><b>金钱</b>${esc(pkm.player.money)} 元</div><div><b>道具</b>${items.length} 种</div></div>
+  return `<div class="st-grid"><div><b>Tiền</b>₽ ${esc(pkm.player.money)}</div><div><b>Vật phẩm</b>${items.length} loại</div></div>
     ${items.length ? `<div class="bag-list">${items.map(([k, n]) => `<button type="button" class="bag-item" data-use-item="${esc(k)}" title="点击确认使用；喷雾可拖到地图空处，宝可梦道具可长按后拖到伙伴身上">${itemIcon(k)}<span>${esc(k)}</span><b>×${esc(n)}</b></button>`).join('')}</div>` : '<div class="empty">背包空空的。</div>'}`;
 }
 function dexLove(pkm, st, m) {
@@ -4689,7 +4726,7 @@ function dexLove(pkm, st, m) {
   const total = list.length;
   if (!m.loveAll) list = list.filter(([, r]) => r.gender === '女');
   list.sort((a, b) => (b[1].lastInteraction ?? -1) - (a[1].lastInteraction ?? -1) || (b[1].love ?? 0) - (a[1].love ?? 0));
-  return `<div style="display:flex;align-items:center;margin-bottom:4px"><b>已结识的人物</b><span class="muted" style="margin-left:6px;font-size:12px">${list.length}/${total}</span><button class="tog ghost" data-love-all="1">${m.loveAll ? 'Chỉ xem nhân vật nữ' : 'Hiện tất cả'}</button></div>
+  return `<div style="display:flex;align-items:center;margin-bottom:4px"><b>Nhân vật đã quen</b><span class="muted" style="margin-left:6px;font-size:12px">${list.length}/${total}</span><button class="tog ghost" data-love-all="1">${m.loveAll ? 'Chỉ xem nhân vật nữ' : 'Hiện tất cả'}</button></div>
     ${list.length ? list.map(([, r]) => { const v = Math.max(-100, Math.min(100, Number(r.love) || 0)); return `<div class="love-row"><div style="width:84px"><b>${esc(r.name)}</b><br><span class="muted" style="font-size:11px">${esc(r.role || '')}</span></div><div class="love-bar"><i class="${v < 0 ? 'neg' : ''}" style="${v >= 0 ? `left:50%;width:${v / 2}%` : `left:${50 + v / 2}%;width:${-v / 2}%`}"></i></div><div style="width:70px;text-align:right"><b>${v}</b>${r.last ? `<span class="muted" style="font-size:11px"> ${r.last > 0 ? '+' : ''}${esc(r.last)}</span>` : ''}<br><span class="muted" style="font-size:11px">${esc(r.why || '')}</span></div></div>`; }).join('') : `<div class="empty">${total ? '还没有结识女性角色，可点“显示全部”。' : '还没有结识任何人。'}</div>`}`;
 }
 function locationRegionHint(st,pkm) { const text=[st?.阶段,st?.剧情,pkm?.world?.stage,pkm?.world?.event].filter(Boolean).join(' ');const m=text.match(/EP(\d{3})/i),n=m?Number(m[1]):0;return /(?:S1[1-8]|城都|白银大会)/i.test(text)||(n>=118&&n<=275)?'johto':''; }
@@ -4715,7 +4752,7 @@ function dexMap(pkm, st) {
     return `<g>${on ? `<circle cx="${sx(n.x)}" cy="${sy(n.y)}" r="14" fill="none" stroke="#dc0a2d" stroke-width="3"><animate attributeName="r" values="9;16;9" dur="1.6s" repeatCount="indefinite"/></circle>` : ''}<rect x="${sx(n.x) - 7}" y="${sy(n.y) - 7}" width="14" height="14" rx="${n.kind === 'wild' ? 7 : 3}" fill="${col}" stroke="#2b2f38" stroke-width="2"/><text x="${sx(n.x)}" y="${sy(n.y) + 20}" font-size="10.5" text-anchor="middle" font-weight="${on ? 800 : 600}" fill="#1d2433" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(n.name)}</text></g>`; }).join('');
   const land = `<path d="M20 30 Q60 10 150 20 Q250 10 300 40 Q318 90 290 140 Q250 190 170 200 Q120 214 80 190 Q30 175 20 120 Q8 70 20 30Z" fill="#cdeaa0" stroke="#8fbf62" stroke-width="2"/><path d="M40 196 l40 6 l30 -2" stroke="#8fbf62" fill="none"/>`;
   return `<div class="map-wrap"><svg viewBox="0 0 320 232" role="img" aria-label="${region==='johto'?'城都':'关都'}地图">${land}${edges}${nodes}</svg></div>
-    <div class="pk-note">📍 当前位置：<b>${esc(loc || '未知')}</b>${here ? (here.approx ? `（动画原创地点，地图上标在${esc(N[here.id].name)}附近）` : '') : '（不在地图收录的主要城镇里）'}</div>`;
+    <div class="pk-note">📍 Vị trí hiện tại: <b>${esc(loc || 'Chưa rõ')}</b>${here ? (here.approx ? `（动画原创地点，地图上标在${esc(N[here.id].name)}附近）` : '') : '（不在地图收录的主要城镇里）'}</div>`;
 }
 // Local encounter ecology is independent from the illustrative map locator.
 // Species identity is chosen ONLY from the local reference, never by applying
@@ -9332,7 +9369,7 @@ function renderBall() {
 function statBlock(s) {
   const st=monStats(s),iv=s.stats_meta?.ivs||{},ev=s.stats_meta?.evs||{},friendship=friendshipValue(s);
   const [up,down]=K.NATURE_EFFECT[natureZh(s.nature)]||[];
-  const cells=K.STAT_KEYS.map(k=>`<span class="${k===up?'up':k===down?'down':''}"><b>${K.STAT_ZH[k]}</b>${st?st[k]:'—'}${k===up?'↑':k===down?'↓':''}<em>个体 ${ivOk(iv[k])?iv[k]:'?'} · 努力 ${Math.max(0,Math.min(252,Math.floor(Number(ev[k])||0)))}/252</em></span>`).join('');
+  const cells=K.STAT_KEYS.map(k=>`<span class="${k===up?'up':k===down?'down':''}"><b>${K.STAT_ZH[k]}</b>${st?st[k]:'—'}${k===up?'↑':k===down?'↓':''}<em>IV ${ivOk(iv[k])?iv[k]:'?'} · EV ${Math.max(0,Math.min(252,Math.floor(Number(ev[k])||0)))}/252</em></span>`).join('');
   const evTotal=K.STAT_KEYS.reduce((n,k)=>n+Math.max(0,Math.min(252,Math.floor(Number(ev[k])||0))),0);
   const bars=`<span><b>Thân mật</b><i><u style="width:${friendship/FRIENDSHIP_MAX*100}%"></u></i>${friendship}/255</span><span><b>Điểm EV</b><i><u style="width:${evTotal/510*100}%"></u></i>${evTotal}/510 · Đã nhận ${effortEarned(s)}</span>`;
   return `<details class="stx" open><summary>Chỉ số · EV · Thân mật <span class="muted">${evTotal}/510 · ${friendship}/255 (mốc tiến hóa 160)${esc(K.QUALITY_ZH[s.quality]||'')}${cryLines(s.species||s.name)[0]?' · 叫声「'+esc(cryLines(s.species||s.name)[0])+'」':''}</span></summary><div class="sg">${cells}</div><div class="bd2">${bars}</div></details>`;
@@ -9658,7 +9695,7 @@ function panelDetailMarkup(pkm) {
   const location=s.met||'未记录',speciesSub=String(monName(s))===String(species)?'':species;
   const subtitle=[speciesSub,`Lv.${s.lv??'?'}`].filter(Boolean).join(' · ');
   return `<div class="detail-hero"><button type="button" class="dt-back" data-op="back">Quay lại</button>${spriteImg(s.species||s.name,{shiny:s.shiny},'pk-spr dt-sprite')}<div class="detail-name"><b>${esc(monName(s))}</b><small>${esc(subtitle)} · ${esc(s.ball||'球种未记录')}</small><div class="detail-flags"><span class="tag">HP ${esc(hpLabel)}</span><span class="tag">${esc(gender)}</span>${s.shiny?'<span class="tag lead">✨ Shiny</span>':''}${s.isLead?'<span class="tag lead">Tiên phong</span>':''}${isFollowing(pkm,s.uid)?'<span class="tag follow">Đang đi theo</span>':''}</div></div><div class="detail-hp">${panelHpMarkup(s)}</div></div>
-    <section class="detail-section"><h5 class="section-title">Thông tin cơ bản</h5><div class="facts"><div class="fact"><span>Pokémon</span>${esc(species)}</div><div class="fact"><span>Cấp độ</span>Lv.${esc(s.lv??'?')}</div><div class="fact"><span>HP / Trạng thái</span>${esc(hpLabel)} · ${esc(status)}</div><div class="fact"><span>Giới tính / Vị trí</span>${esc(gender)} · ${where==='party'?'队伍':'仓库'}第${selection.index+1}格</div><div class="fact"><span>Đặc tính / Tính cách</span>${esc(ability)} · ${esc(nature)}</div><div class="fact"><span>Vật phẩm mang</span>${itemHtml}</div><div class="fact wide"><span>Ghi chép gặp gỡ</span>${esc(location)}</div><div class="fact wide"><span>Bóng Pokémon</span>${esc(s.ball||'未记录')}</div></div></section>
+    <section class="detail-section"><h5 class="section-title">Thông tin cơ bản</h5><div class="facts"><div class="fact"><span>Pokémon</span>${esc(dispSpecies(species))}</div><div class="fact"><span>Cấp độ</span>Lv.${esc(s.lv??'?')}</div><div class="fact"><span>HP / Trạng thái</span>${esc(hpLabel)} · ${esc(status)}</div><div class="fact"><span>Giới tính / Vị trí</span>${esc(gender)} · ${where==='party'?'队伍':'仓库'}第${selection.index+1}格</div><div class="fact"><span>Đặc tính / Tính cách</span>${esc(ability)} · ${esc(nature)}</div><div class="fact"><span>Vật phẩm mang</span>${itemHtml}</div><div class="fact wide"><span>Ghi chép gặp gỡ</span>${esc(location)}</div><div class="fact wide"><span>Bóng Pokémon</span>${esc(s.ball||'未记录')}</div></div></section>
     ${genderRepairDetailMarkup(s)}
     ${where==='party'?battleGearMarkup(s,pkm,selection.index):''}
     <section class="detail-section"><h5 class="section-title">Kinh nghiệm</h5>${expPanelMarkup(s)}</section>
@@ -10068,7 +10105,7 @@ function tableFormat(cfg, type) {
 function isLiuganGym(cfg) {
   const type=String(cfg?.type||'').toLowerCase(), event=String(cfg?.event||'').toUpperCase();
   const who=[cfg?.opponent,cfg?.title,cfg?.id].filter(v=>typeof v==='string').join(' ');
-  return type==='gym' && (/(?:^|[^A-Z0-9])EP109(?:$|[^0-9])/.test(event) || /榴柑|琉丽/.test(who));
+  return type==='gym' && (/(?:^|[^A-Z0-9])EP109(?:$|[^0-9])/.test(event) || /luana|kumquat|jade\s*star|榴柑|琉丽/i.test(who));
 }
 // opts.full：兼容旧存档 / 旧调用的全队赛制覆盖；当前战前不再显示选人界面
 function battleFormat(cfg, healthy, opts = {}) {
@@ -10787,7 +10824,7 @@ function postBattleRewards(m,r){try{const view={version:'settle-v3',saved:true,
  effort:(r.effort||[]).map(x=>({name:x.name,changes:x.changes,total:x.total,...(x.view||{})})),
  prize:r.prize?.amount||0,warnings:[...(r.warnings||[]),...(r.rental?['考场借用的宝可梦：不获得经验值、努力值与奖金，赛后归还考场；你自己的队伍没有任何变化。']:[])]};
  m.frame?.contentWindow?.postMessage({type:'PKM_BATTLE_REWARDS',hostTag:m.tag,payload:view},'*');}catch(e){LOG('结算回传失败',e);}}
-const OUTCOME_ZH = { victory: '胜利', defeat: '败北', captured: '收服成功', escaped:'逃跑成功', draw: '平局/中止' };
+const OUTCOME_ZH = { victory: 'Chiến thắng', defeat: 'Thất bại', captured: 'Thu phục thành công', escaped: 'Chạy thoát thành công', draw: 'Hòa / Hủy trận' };
 const ESCAPE_REASON_ZH = { wildFled: '野生宝可梦逃走', forceSwitch: '野生宝可梦被赶走', blownAway: '被赶出战斗' };
 const WILD_DRAG_RESUME = new Set(['blownAway', 'forceSwitch']);
 function wildDragResumable(outcome, reason) { return outcome === 'escaped' && WILD_DRAG_RESUME.has(String(reason || '')); }
@@ -11106,21 +11143,53 @@ async function finishWildBatch(){
   await writePkm(pkm=>{pkm.wild.pendingResults=[];});
   fillInput(text);toast(`已将 ${items.length} 场连续训练汇总到输入框；发送这一条即可回剧情。`);
 }
-const GYM_BADGE_HINTS=[['琉璃徽章',['琉璃徽章','榴柑','琉丽']],['灰色徽章',['灰色徽章','岩石徽章','深灰','小刚','武志']],['蓝色徽章',['蓝色徽章','华蓝','小霞']],['橙色徽章',['橙色徽章','橘色徽章','枯叶','马志士']],['彩虹徽章',['彩虹徽章','玉虹','莉佳']],['粉红徽章',['粉红徽章','粉色徽章','浅红','阿桔']],['金色徽章',['金色徽章','金黄','娜姿']],['深红徽章',['深红徽章','红莲','夏伯']],['绿色徽章',['绿色徽章','常磐','坂木']]];
-GYM_BADGE_HINTS.push(...[["飞翼徽章",["飞翼徽章","桔梗道馆","桔梗市","阿速","飞行徽章"]],["昆虫徽章",["昆虫徽章","桧皮道馆","桧皮镇","阿笔","虫系徽章"]],["常规徽章",["常规徽章","标准徽章","满金道馆","满金市","小茜","平原徽章"]],["幻影徽章",["幻影徽章","缘朱道馆","缘朱市","松叶","幽灵徽章"]],["打击徽章",["打击徽章","湛蓝道馆","湛蓝市","阿四","格斗徽章"]],["钢铁徽章",["钢铁徽章","浅葱道馆","浅葱市","阿蜜","钢系徽章"]],["冰雪徽章",["冰雪徽章","冰冻徽章","卡吉道馆","卡吉镇","柳伯","冰之徽章"]],["升龙徽章",["升龙徽章","烟墨道馆","烟墨市","小椿","龙之徽章"]]]);
-GYM_BADGE_HINTS.push(['樱花徽章',['樱花徽章','珊瑚眼徽章','夏干道馆','夏干岛','敦美']],['白浪徽章',['白浪徽章','海红宝石徽章','奈普鲁','小丹']],['轮宝徽章',['轮宝徽章','钉贝徽章','柚子道馆','柚子岛','阿义']],
- ['丰缘岩石徽章',['丰缘岩石徽章','卡那兹','杜娟']],['拳击徽章',['拳击徽章','武斗道馆','武斗镇','藤树']],['电力徽章',['电力徽章','紫堇','铁旋']],['烈焰徽章',['烈焰徽章','釜炎','亚莎']],['天秤徽章',['天秤徽章','橙华道馆','橙华市','馆主千里','馆主 千里']],['白羽徽章',['白羽徽章','茵郁','娜琪']],['心灵徽章',['心灵徽章','绿岭','小枫','小南']],['雨滴徽章',['雨滴徽章','琉璃道馆','琉璃市','亚当']]);
-/* badge-hints-v1：“岩石徽章”是关都灰色徽章的别名，也是丰缘第一枚的正式名。对战块里出现卡那兹 / 杜娟 / 丰缘，
- * 或事件号已经到了丰缘篇（EP276 起），就认成丰缘岩石徽章。 */
+const GYM_BADGE_HINTS=[
+  ['Jade Star Badge',['jade star badge','kumquat','luana','huy hiệu sao ngọc','琉璃徽章','榴柑','琉丽']],
+  ['Boulder Badge',['boulder badge','pewter','brock','takeshi','flint','huy hiệu đá','灰色徽章','岩石徽章','深灰','小刚','武志']],
+  ['Cascade Badge',['cascade badge','cerulean','misty','kasumi','huy hiệu thác nước','蓝色徽章','华蓝','小霞']],
+  ['Thunder Badge',['thunder badge','vermilion','lt. surge','lt surge','surge','machisu','huy hiệu sấm sét','橙色徽章','橘色徽章','枯叶','马志士']],
+  ['Rainbow Badge',['rainbow badge','celadon','erika','huy hiệu cầu vồng','彩虹徽章','玉虹','莉佳']],
+  ['Soul Badge',['soul badge','fuchsia','koga','janine','huy hiệu linh hồn','粉红徽章','粉色徽章','浅红','阿桔']],
+  ['Marsh Badge',['marsh badge','saffron','sabrina','natsume','huy hiệu đầm lầy','金色徽章','金黄','娜姿']],
+  ['Volcano Badge',['volcano badge','cinnabar','blaine','katsura','huy hiệu núi lửa','深红徽章','红莲','夏伯']],
+  ['Earth Badge',['earth badge','viridian','giovanni','sakaki','huy hiệu đất','绿色徽章','常磐','常青','坂木']],
+  ['Zephyr Badge',['zephyr badge','violet gym','violet city','falkner','hayato','huy hiệu gió nhẹ','huy hiệu cánh gió','飞翼徽章','桔梗道馆','桔梗市','阿速','飞行徽章']],
+  ['Hive Badge',['hive badge','azalea','bugsy','tsukushi','huy hiệu tổ ong','huy hiệu côn trùng','昆虫徽章','桧皮道馆','桧皮镇','阿笔','虫系徽章']],
+  ['Plain Badge',['plain badge','goldenrod','whitney','akane','huy hiệu đồng bằng','常规徽章','标准徽章','满金道馆','满金市','小茜','平原徽章']],
+  ['Fog Badge',['fog badge','ecruteak','morty','matsuba','huy hiệu sương mù','huy hiệu ảo ảnh','幻影徽章','缘朱道馆','缘朱市','松叶','幽灵徽章']],
+  ['Storm Badge',['storm badge','cianwood','chuck','shijima','huy hiệu bão tố','打击徽章','湛蓝道馆','湛蓝市','阿四','格斗徽章']],
+  ['Mineral Badge',['mineral badge','olivine','jasmine','mikan gym','olivine gym','huy hiệu khoáng thạch','钢铁徽章','浅葱道馆','浅葱市','阿蜜','钢系徽章']],
+  ['Glacier Badge',['glacier badge','mahogany','pryce','yanagi','huy hiệu băng hà','冰雪徽章','冰冻徽章','卡吉道馆','卡吉镇','柳伯','冰之徽章']],
+  ['Rising Badge',['rising badge','blackthorn','clair','ibuki','huy hiệu thăng long','升龙徽章','烟墨道馆','烟墨市','小椿','龙之徽章']],
+  ['Coral-Eye Badge',['coral-eye badge','coral eye badge','mikan island','cissy','atsumi','huy hiệu mắt san hô','樱花徽章','珊瑚眼徽章','夏干道馆','夏干岛','敦美']],
+  ['Sea Ruby Badge',['sea ruby badge','navel island','navel gym','danny','huy hiệu hồng ngọc biển','白浪徽章','海红宝石徽章','奈普鲁','小丹']],
+  ['Spike Shell Badge',['spike shell badge','trovita','rudy','yuuji','huy hiệu vỏ gai','轮宝徽章','钉贝徽章','柚子道馆','柚子岛','阿义']],
+  ['Stone Badge',['stone badge','rustboro','roxanne','tsutsuji','丰缘岩石徽章','卡那兹','杜娟']],
+  ['Knuckle Badge',['knuckle badge','dewford','brawly','touki','huy hiệu nắm đấm','拳击徽章','武斗道馆','武斗镇','藤树']],
+  ['Dynamo Badge',['dynamo badge','mauville','wattson','tessen','huy hiệu điện năng','电力徽章','紫堇','铁旋']],
+  ['Heat Badge',['heat badge','lavaridge','flannery','asuna','huy hiệu ngọn lửa','烈焰徽章','釜炎','亚莎']],
+  ['Balance Badge',['balance badge','petalburg','norman','senri','huy hiệu cân bằng','天秤徽章','橙华道馆','橙华市','馆主千里','馆主 千里']],
+  ['Feather Badge',['feather badge','fortree','winona','nagi','huy hiệu lông vũ','白羽徽章','茵郁','娜琪']],
+  ['Mind Badge',['mind badge','mossdeep','tate & liza','tate and liza','tate','liza','huy hiệu tâm linh','心灵徽章','绿岭','小枫','小南']],
+  ['Rain Badge',['rain badge','sootopolis','wallace','juan','adan','mikuri','huy hiệu giọt mưa','雨滴徽章','琉璃道馆','琉璃市','亚当']],
+];
 function isHoennStoneGym(cfg){
  const text=[cfg?.stakes,cfg?.title,cfg?.opponent,cfg?.id].map(x=>String(x||'')).join(' ');
- if(/丰缘岩石|卡那兹|杜娟/.test(text))return true;
- if(!/岩石徽章/.test(text)||/灰色徽章|深灰|小刚|武志/.test(text))return false;
- if(/丰缘/.test(text))return true;
+ if(/stone\s*badge|rustboro|roxanne|tsutsuji|丰缘岩石|卡那兹|杜娟/i.test(text))return true;
+ if(!/岩石徽章/.test(text)||/boulder\s*badge|pewter|brock|takeshi|灰色徽章|深灰|小刚|武志/i.test(text))return false;
+ if(/hoenn|丰缘/i.test(text))return true;
  const ev=[cfg?.event,cfg?.id].map(x=>String(x||'')).join(' ').match(/EP0*(\d{1,3})(?!\d)/i);
  return !!ev&&Number(ev[1])>=276;
 }
-function badgeForGymConfig(cfg){if(isLiuganGym(cfg))return '琉璃徽章';if(isHoennStoneGym(cfg))return '丰缘岩石徽章';const stake=String(cfg?.stakes||'');for(const [badge,hints] of GYM_BADGE_HINTS)if(stake.includes(badge)||hints.some(h=>stake.includes(h)))return badge;const text=[cfg?.title,cfg?.opponent,cfg?.id].map(x=>String(x||'')).join(' ');for(const [badge,hints] of GYM_BADGE_HINTS)if(text.includes(badge)||hints.some(h=>text.includes(h)))return badge;return null;}
+function badgeForGymConfig(cfg){
+ if(isLiuganGym(cfg))return 'Jade Star Badge';
+ if(isHoennStoneGym(cfg))return 'Stone Badge';
+ const stake=String(cfg?.stakes||'').toLowerCase();
+ for(const [badge,hints] of GYM_BADGE_HINTS)if(stake.includes(badge.toLowerCase())||hints.some(h=>stake.includes(h)))return badge;
+ const text=[cfg?.title,cfg?.opponent,cfg?.id].map(x=>String(x||'')).join(' ').toLowerCase();
+ for(const [badge,hints] of GYM_BADGE_HINTS)if(text.includes(badge.toLowerCase())||hints.some(h=>text.includes(h)))return badge;
+ return null;
+}
 // v1.3.71 对战奖金：只有 {{user}} 赢下对战时对手付钱（{{user}} 的特权），输了不用付；NPC 之间的对战不涉及。
 // 训练家 / 劲敌 / 联盟大会 = 对手队伍最高等级 × 20，每次赢都付；道馆 = 馆主队伍最高等级 × 50，只在首次赢得该馆徽章时付。
 // 野生、火箭队、强敌不付钱。等级取实际开战的对手阵容（含按原作补进的成员），缺失时回退到对战块 team。

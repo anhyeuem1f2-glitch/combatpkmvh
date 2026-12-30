@@ -29,7 +29,7 @@ export function badgeCollectionsHTML(badges,{activeDex='kanto'}={}) {
       const label = esc(shown+' · '+(b.earned ? 'Đã đạt, bấm để phóng to' : 'Chưa đạt'));
       const content = b.earned ? '<img src="'+art.src+'" alt="" width="44" height="44" decoding="async" draggable="false">' : '<span class="badge-empty-shape" aria-hidden="true" style="mask-image:url(&quot;'+art.src+'&quot;);-webkit-mask-image:url(&quot;'+art.src+'&quot;)"></span>';
       const data = ' data-badge-name="'+esc(b.name)+'" data-earned="'+b.earned+'" data-league-group="'+b.leagueGroup+'" title="'+label+'" aria-label="'+label+'"';
-      const name = '<span class="badge-name">'+esc(shown.replace(/徽章$/,''))+'</span>';
+      const name = '<span class="badge-name">'+esc(shown.replace(/\s*Badge$/i,'').replace(/徽章$/,''))+'</span>';
       return b.earned ? '<button type="button" class="bdg on"'+data+' aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">'+content+name+'</button>' : '<div class="bdg off" role="img"'+data+'>'+content+name+'</div>';
     }).join('')+'</div></section>').join('');
   const earned = plan.groups.some(g => g.earnedCount > 0);
@@ -98,7 +98,7 @@ export function installBadgeInteraction({win,root,host=win}) {
     if (dialog) { paint(); return; }
     const node = hostDoc.createElement('dialog'); dialog = node; node.className = 'pkm-badge-viewer';
     node.setAttribute('role','dialog'); node.setAttribute('aria-modal','true'); node.setAttribute('aria-labelledby',id); node.setAttribute('aria-describedby',id+'-desc');
-    node.innerHTML = '<article class="badge-view-card"><header class="badge-view-head"><span>BỘ SƯU TẬP HUY HIỆU · Đã đạt</span><button type="button" class="badge-view-close" data-badge-close aria-label="Đóng chi tiết huy hiệu" title="关闭">×</button></header><div class="badge-view-stage"><img class="badge-view-art" alt="" width="216" height="216" draggable="false"></div><div class="badge-view-body"><p class="badge-view-origin"></p><h2 class="badge-view-name" id="'+id+'"></h2><p class="badge-view-material"></p><p class="badge-view-description" id="'+id+'-desc"></p></div><nav class="badge-view-nav" aria-label="查看已获得的徽章"><button type="button" data-badge-step="-1" aria-label="上一枚已获得的徽章">← 上一枚</button><p class="badge-view-position" aria-live="polite"></p><button type="button" data-badge-step="1" aria-label="下一枚已获得的徽章">下一枚 →</button></nav></article>';
+    node.innerHTML = '<article class="badge-view-card"><header class="badge-view-head"><span>BỘ SƯU TẬP HUY HIỆU · Đã đạt</span><button type="button" class="badge-view-close" data-badge-close aria-label="Đóng chi tiết huy hiệu" title="Đóng">×</button></header><div class="badge-view-stage"><img class="badge-view-art" alt="" width="216" height="216" draggable="false"></div><div class="badge-view-body"><p class="badge-view-origin"></p><h2 class="badge-view-name" id="'+id+'"></h2><p class="badge-view-material"></p><p class="badge-view-description" id="'+id+'-desc"></p></div><nav class="badge-view-nav" aria-label="Xem các huy hiệu đã đạt"><button type="button" data-badge-step="-1" aria-label="Huy hiệu trước">← Trước</button><p class="badge-view-position" aria-live="polite"></p><button type="button" data-badge-step="1" aria-label="Huy hiệu tiếp theo">Tiếp →</button></nav></article>';
     node.addEventListener('keydown',onDialogKey);
     node.addEventListener('cancel',e => { e.preventDefault(); e.stopPropagation(); close(); });
     node.addEventListener('click',e => {
