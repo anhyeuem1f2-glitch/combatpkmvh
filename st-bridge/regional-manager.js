@@ -7,8 +7,8 @@ import {activeRegionalDex,regionalDexUseState,INVENTORY_PATCH_VERSION} from './i
  const W=window,H=W.PKMRegionalHost||W,D=H.document,BUILD='20261118-status-restore-v8.1';
  try{H.PKMRegionalDex?.dispose?.();}catch{}
  const cfg=W.PKMRegionalPresentationAssets,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const items=Object.freeze({'关都图鉴':{key:'kanto',label:'Kanto'},'城都图鉴':{key:'johto',label:'Johto'},'丰缘图鉴':{key:'hoenn',label:'Hoenn'}}),mounts=new Map();
- const dexItem=Object.freeze({kanto:'关都图鉴',johto:'城都图鉴',hoenn:'丰缘图鉴'}); // hoenn-dex-v1
+ const items=Object.freeze({'Pokédex Kanto':{key:'kanto',label:'Kanto'},'Pokédex Johto':{key:'johto',label:'Johto'},'Pokédex Hoenn':{key:'hoenn',label:'Hoenn'}}),mounts=new Map();
+ const dexItem=Object.freeze({kanto:'Pokédex Kanto',johto:'Pokédex Johto',hoenn:'Pokédex Hoenn'}); // hoenn-dex-v1
  let stopped=false,queued=false,dialog=null;
  function mesId(win){try{for(let i=0;win&&i<12;i++){const f=win.frameElement;if(!f)break;const m=f.closest('.mes');if(m){const n=Number(m.getAttribute('mesid'));return Number.isInteger(n)?n:null;}win=f.ownerDocument.defaultView;}}catch{}return null;}
  function isAttached(win){try{for(let i=0;win&&i<12;i++){if(win===H)return true;const f=win.frameElement;if(!f?.isConnected)return false;win=f.ownerDocument.defaultView;}}catch{}return false;}
@@ -48,12 +48,12 @@ import {activeRegionalDex,regionalDexUseState,INVENTORY_PATCH_VERSION} from './i
    if(dead)return;if(!root.isConnected||!isAttached(win)){dispose();return;}
    const{pk}=snapshot(win),active=selectedRegion(pk);
    for(const key of['kanto','johto','hoenn']){if(canView(key,pk)&&(key!=='hoenn'||key===active||regions.has(key)))ensureNative(key,active);const node=regions.get(key)?.node;if(node){const hidden=key!==active;if(node.hidden!==hidden)node.hidden=hidden;if(node.inert!==hidden)node.inert=hidden;}}
-   const recover=regionalDexUseState(pk,'关都图鉴').restore;
+   const recover=regionalDexUseState(pk,'Pokédex Kanto').restore;
    if(recover&&!returnNotice){
     returnNotice=win.document.createElement('div');returnNotice.dataset.regionalDexReturn='kanto';
     returnNotice.style.cssText='margin:8px 0;padding:10px 12px;border:1px solid #d8bd7e;border-radius:12px;background:#fff8e8;color:#59431b;font:13px/1.6 system-ui';
     returnNotice.innerHTML='<span>Pokédex Kanto gốc chưa được cất vào túi. Bạn có thể xác nhận cất lại và chuyển về Kanto mà không mất Pokédex hiện tại.</span> <button type="button" data-dex-restore style="padding:6px 12px;border:0;border-radius:8px;background:#446eaf;color:white;font:inherit;cursor:pointer">Cất lại Pokédex Kanto & chuyển về</button>';
-    returnNotice.querySelector('button').onclick=()=>open('关都图鉴');root.append(returnNotice);
+    returnNotice.querySelector('button').onclick=()=>open('Pokédex Kanto');root.append(returnNotice);
    }else if(!recover&&returnNotice){returnNotice.remove();returnNotice=null;}
    root.dataset.activeDex=active;fit();
   }

@@ -27,7 +27,7 @@ function mix(a,b,portion){
   return '#'+hex((u>>16)*q+(v>>16)*s)+hex(((u>>8)&255)*q+((v>>8)&255)*s)+hex((u&255)*q+(v&255)*s);
 }
 function rng(n){return function(){n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
-const names={rain:'雨',clear:'晴',fireflies:'萤火',cloudy:'多云',storm:'雷雨',fog:'雾',snow:'雪',blizzard:'暴风雪',aurora:'极光',blossoms:'落樱',leaves:'落叶',stars:'流星',ash:'火山灰',room:'室内',cave:'洞内微光'};
+const names={rain:'Mưa',clear:'Nắng',fireflies:'Đom đóm',cloudy:'Nhiều mây',storm:'Mưa giông',fog:'Sương mù',snow:'Tuyết',blizzard:'Bão tuyết',aurora:'Cực quang',blossoms:'Hoa anh đào rơi',leaves:'Lá rụng',stars:'Sao băng',ash:'Tro núi lửa',room:'Trong nhà',cave:'Ánh sáng mờ trong hang'};
 function palette(k,period,day){
  const [base,edge,marker,sky,hz,water,shrub,tip,light,sheet]=(keyMap[k]||keyMap.clear).split(' ').map(x=>'#'+x);
  const isDim=period==='night'&&!['fireflies','aurora','stars','room','cave'].includes(k),isGold=period==='dusk'&&k!=='room'&&k!=='cave';

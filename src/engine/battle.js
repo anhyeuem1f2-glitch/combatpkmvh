@@ -81,9 +81,9 @@
   // requires two explicitly known, opposite sexes. Works without the UI module.
   function battleGender(value) {
     const s=String(value??'').trim().toLowerCase();
-    if(['m','male','♂','公','雄','雄性','男'].includes(s))return 'M';
-    if(['f','female','♀','母','雌','雌性','女'].includes(s))return 'F';
-    if(['n','genderless','neuter','无性别','没有性别','无'].includes(s))return 'N';
+    if(['m','male','♂','đực','nam'].includes(s))return 'M';
+    if(['f','female','♀','cái','nữ'].includes(s))return 'F';
+    if(['n','genderless','neuter','vô tính','không'].includes(s))return 'N';
     return null;
   }
   const oppositeGenders=(a,b)=>{const x=battleGender(a?.gender),y=battleGender(b?.gender);return (x==='M'&&y==='F')||(x==='F'&&y==='M');};
@@ -565,7 +565,7 @@
       if (!teamA?.length || !teamB?.length) throw new Error('Both sides need a team');
       this.teams = [teamA, teamB];
       const battleFormat = String(opts.battleMode || opts.format || opts.mode || '').trim().toLowerCase();
-      this.double = opts.double === true || opts.doubles === true || ['double', 'doubles', '2v2', '双打'].includes(battleFormat);
+      this.double = opts.double === true || opts.doubles === true || ['double', 'doubles', '2v2', 'Đấu Đôi'].includes(battleFormat);
       this.firstFaintLoses = this.double && opts.firstFaintLoses === true; // 榴柑道馆特例，不影响普通双打
       this.activeSlots = this.teams.map(team => {
         const living = team.map((p, i) => ({ p, i })).filter(x => !x.p.fainted).map(x => x.i);
@@ -1442,7 +1442,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if (shared.selfSwitch && user.hp > 0 && !user.fainted && this.winner === null) this.requestSelfSwitch(user, shared.selfSwitch);
       if (shared.forceSwitch && shared.forceSwitch.target.hp > 0 && !shared.forceSwitch.target.fainted && this.winner === null && this.outcome !== 'escaped') this.forceTargetOut(shared.forceSwitch.target, user, shared.forceSwitch.move);
       const lines = this.log.slice(shared.logStart ?? this.log.length);
-      user._lastMoveFailed = !!shared.scriptFailed || (!!shared.reachedTarget && !shared.anyHit) || lines.some(l => typeof l === 'string' && (l.includes('Nhưng thất bại') || l.includes('但是失败了')));
+      user._lastMoveFailed = !!shared.scriptFailed || (!!shared.reachedTarget && !shared.anyHit) || lines.some(l => typeof l === 'string' && (l.includes('Nhưng thất bại') || l.includes('nhưng đã thất bại')));
     }
     /** A wild Pokémon leaves the battle by itself (Teleport). */
     wildFlee(p, msg) {

@@ -1143,7 +1143,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     }
     for (let slot = 0; slot < 2; slot++) {
       const oldIndex = before.activeSlots?.[1]?.[slot], enemy = oldIndex == null ? null : before.teams[1]?.[oldIndex];
-      if (enemy && turnLogs.some(line => line.includes(`${enemy.rawName} 使用了`) || line.includes(`${enemy.rawName} đã dùng`))) setTimeout(() => animateBox(1, slot, 'fx-attack', 650), 150 + slot * 90);
+      if (enemy && turnLogs.some(line => line.includes(`${enemy.rawName} đã dùng`) || line.includes(`${enemy.rawName} đã dùng`))) setTimeout(() => animateBox(1, slot, 'fx-attack', 650), 150 + slot * 90);
     }
     actions.forEach((action, slot) => {
       if (action?.kind !== 'move') return;
@@ -1260,10 +1260,10 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     }
 
     const foeRaw = foeBefore?.rawName || '';
-    const enemyUsedMove = foeRaw && logs.some(line => line.includes(`${foeRaw} 使用了`) || line.includes(`${foeRaw} đã dùng`));
+    const enemyUsedMove = foeRaw && logs.some(line => line.includes(`${foeRaw} đã dùng`) || line.includes(`${foeRaw} đã dùng`));
     if (enemyUsedMove && afterSnap.winner === null) {
-      const enemyLine = logs.find(line => line.includes(`${foeRaw} 使用了`) || line.includes(`${foeRaw} đã dùng`)) || '';
-      const enemyMoveName = /(?:使用了|đã dùng)\s+([^!！。]+)/.exec(enemyLine)?.[1]?.trim();
+      const enemyLine = logs.find(line => line.includes(`${foeRaw} đã dùng`) || line.includes(`${foeRaw} đã dùng`)) || '';
+      const enemyMoveName = /(?:đã dùng|used)\s+([^!！。]+)/i.exec(enemyLine)?.[1]?.trim();
       const enemyMove = enemyMoveName ? Object.values(PKMBattle._moves || {}).find(move => move.name === enemyMoveName) : null;
       const at = delay + 120;
       setTimeout(() => {
@@ -1547,7 +1547,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     const captured = b.outcome === 'captured', draw = b.outcome === 'draw' || b.winner === -1, win = !draw && (captured || b.winner === 0);
     const kind = captured ? 'capture' : draw ? 'draw' : win ? 'victory' : 'defeat';
     const isWild = b.encounterType === 'wild', foe = b.cur(1) || b.teams[1][0];
-    const prof = b.aiProfile || {}, foeName = isWild ? `${displayPokemonName(foe)} hoang dã` : String(prof.opponent && prof.opponent !== '对手' && prof.opponent !== 'Đối thủ' ? prof.opponent : ($('e-side-label')?.textContent || 'Đối thủ'));
+    const prof = b.aiProfile || {}, foeName = isWild ? `${displayPokemonName(foe)} hoang dã` : String(prof.opponent && prof.opponent !== 'Đối thủ' && prof.opponent !== 'Đối thủ' ? prof.opponent : ($('e-side-label')?.textContent || 'Đối thủ'));
     const tierTag = !isWild && prof.label ? prof.label : '';
     const el = document.createElement('div'); el.id = 'battle-settle'; el.className = `settle settle-${kind}`; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tổng kết trận đấu');
     const kicker = {victory: 'VICTORY', defeat: 'DEFEAT', draw: 'DRAW', capture: 'GOTCHA!'}[kind];
@@ -2351,7 +2351,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   }
   // Names are migrated at import only; the editor/search expose canonical labels.
   function resolveMoveId(text) { return OFFICIAL_NAMES.resolve('moves',text); }
-  const STATUS_ALIASES = { par: 'par', brn: 'brn', psn: 'psn', tox: 'tox', slp: 'slp', frz: 'frz', '麻痹': 'par', '灼伤': 'brn', '烧伤': 'brn', '中毒': 'psn', '剧毒': 'tox', '睡眠': 'slp', '睡着': 'slp', '冰冻': 'frz', 'tê liệt': 'par', 'bỏng': 'brn', 'trúng độc': 'psn', 'kịch độc': 'tox', 'ngủ': 'slp', 'đóng băng': 'frz' };
+  const STATUS_ALIASES = { par: 'par', brn: 'brn', psn: 'psn', tox: 'tox', slp: 'slp', frz: 'frz', 'Tê liệt': 'par', 'Bỏng': 'brn', 'Bỏng': 'brn', 'Trúng độc': 'psn', 'Độc nặng': 'tox', 'Ngủ': 'slp', 'Đang ngủ': 'slp', 'Đóng băng': 'frz', 'tê liệt': 'par', 'bỏng': 'brn', 'trúng độc': 'psn', 'kịch độc': 'tox', 'ngủ': 'slp', 'đóng băng': 'frz' };
   // Preserve M/F/N (including legacy Chinese/English aliases); N is genderless, not an omitted field.
   function buildFromConfigParty(party, identity = {}) {
     // Party entries: "Species" | {name|species:Species, lv|level, moves:[...], hp, maxHp, status}
@@ -2493,16 +2493,16 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     const structured = [cfg.battleMode, cfg.battleFormat, cfg.mode, cfg.formatType, cfg.format,
       cfg.rules?.battleMode, cfg.rules?.battleFormat, cfg.rules?.formatMode, cfg.rules?.format, cfg.rules?.mode]
       .filter(v => typeof v === 'string').map(v => v.trim().toLowerCase());
-    if (structured.some(v => /^(double|doubles|doublebattle|double-battle|双打)$/.test(v))) return true;
+    if (structured.some(v => /^(double|doubles|doublebattle|double-battle|đấu đôi)$/i.test(v))) return true;
     if (cfg.single === true || cfg.rules?.single === true || cfg.double === false || cfg.doubles === false || cfg.rules?.double === false || cfg.rules?.doubles === false
-      || structured.some(v => /^(single|singles|singlebattle|single-battle|单打)$/.test(v))) return false;
+      || structured.some(v => /^(single|singles|singlebattle|single-battle|đấu đơn)$/i.test(v))) return false;
     const ruleText = [cfg.rule, cfg.rules?.rule, cfg.rules?.text, cfg.rules?.description, cfg.rules?.battleRule,
       cfg.battleRule, cfg.formatDescription, cfg.description, cfg.intro, cfg.title, cfg.rules?.tag, cfg.rules?.label]
       .filter(v => typeof v === 'string').join(' ');
-    const deniedDouble = /(?:不采用|不是|禁止|并非|不按)\s*(?:双打|double)/i.test(ruleText);
-    const deniedSingle = /(?:不采用|不是|禁止|并非|不按)\s*(?:单打|single)/i.test(ruleText);
+    const deniedDouble = /(?:không dùng|không phải|cấm)\s*(?:đấu đôi|double)/i.test(ruleText);
+    const deniedSingle = /(?:không dùng|không phải|cấm)\s*(?:đấu đơn|single)/i.test(ruleText);
     const strongDouble = /双打|\bdoubles?\b|\bdouble\s*(?:battle|format)\b|(?:双方各|每方|每队).{0,16}(?:两|二|2)只.{0,16}(?:同时|同场|出战|出场)|(?:两|二|2)只.{0,12}(?:同时上场|同时出战|同场出战)/i.test(ruleText);
-    const saysSingle = /单打|\bsingles?\b|\bsingle\s*(?:battle|format)\b|\b1\s*(?:v|vs)\s*1\b|单打轮换/i.test(ruleText);
+    const saysSingle = /đấu đơn|\bsingles?\b|\bsingle\s*(?:battle|format)\b|\b1\s*(?:v|vs)\s*1\b/i.test(ruleText);
     if (strongDouble && !deniedDouble) return true;
     if (saysSingle && !deniedSingle) return false;
     return false; // no stated doubles rule => preserve the existing singles default
@@ -2624,7 +2624,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       onStatus: (info, profile) => {
         if (battle?.aiProfile !== profile) return;
         showAIStatus($('ai-status'), info, profile);
-        if (profile.manualTest && $('ai-status')) $('ai-status').textContent = $('ai-status').textContent.replace(/剧情AI|AI Cốt truyện/g, 'AI Thử nghiệm');
+        if (profile.manualTest && $('ai-status')) $('ai-status').textContent = $('ai-status').textContent.replace(/AI Cốt truyện/g, 'AI Thử nghiệm');
         if ($('ai-status')) { $('ai-status').dataset.tier = profile.tier; $('ai-status').dataset.source = profile.source || ''; }
       }
     });

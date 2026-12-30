@@ -270,13 +270,13 @@
   }
   if(bundled){
     try { install(bundled); return; }
-    catch(e) { console.warn('[关都旅记] 内置阅读器无法启动，使用原站点。',e); }
+    catch(e) { console.warn('[Hành trình Kanto] Không thể khởi chạy trình đọc tích hợp, dùng bản gốc.',e); }
   }
   fetch(url,{credentials:'omit'}).then(function(response){
     if(!response.ok)throw Error('HTTP '+response.status);
     return response.text();
   }).then(prepare).then(install).catch(function(error){
-    console.warn('正文兼容补丁未加载，使用站点版本',error);
+    console.warn('Bản vá tương thích chính văn chưa tải, dùng bản trên máy chủ',error);
     if(!window.__PKX_GATE__)external();
   });
 })();

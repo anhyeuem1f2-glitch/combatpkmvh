@@ -103,7 +103,7 @@
       b.resolveFaints=function(...args){const ret=faints.apply(this,args);facade._gymResult();return ret||this.ended;};
       for(const side of [0,1]) {
         const order=this.teams[side].map((p,i)=>({p,i})).sort((a,c)=>Number(initial[side][a.i].fainted||initial[side][a.i].hp<=0)-Number(initial[side][c.i].fainted||initial[side][c.i].hp<=0));
-        b.setPlayer(side===0?'p1':'p2',{name:side===0?'我方':'敌方',team:order.map(({p,i})=>asSet(p,i))});
+        b.setPlayer(side===0?'p1':'p2',{name:side===0?'Phe ta':'Phe địch',team:order.map(({p,i})=>asSet(p,i))});
       }
       this._initializing=false;this._initial=null;this._readProtocol();this._syncFromPS();this._pumpReplacements();
       this.rng=()=>b.random(0x100000000)/0x100000000; // Capture only; AI never receives this.
@@ -310,7 +310,7 @@
       this._ps=b;
       const weather=this._initialWeather;
       const weatherId=ENV.weatherId(weather?.weather);
-      if(weatherId&&b.field.setWeather(weatherId,b.sides[0].pokemon[0],{id:'nativeweather',name:'环境天气',effectType:'Condition'}))b.field.weatherState.duration=ENV.turns(weather.turns);
+      if(weatherId&&b.field.setWeather(weatherId,b.sides[0].pokemon[0],{id:'nativeweather',name:'Thời tiết môi trường',effectType:'Condition'}))b.field.weatherState.duration=ENV.turns(weather.turns);
       for(const side of [0,1]) {
         const psSide=b.sides[side];
         // This is the existing card's explicit cross-generation house rule.
@@ -332,7 +332,7 @@
             // PS.setStatus intentionally forbids NEW statuses on benched mons.
             // Run its immunity + SetStatus + Start hooks, but do not run an
             // active-only AfterSetStatus item hook on the entire benched team.
-            const condition=b.dex.conditions.get(input.status),effect={id:'nativeinitialstatus',name:'外部初始状态',effectType:'Condition'};
+            const condition=b.dex.conditions.get(input.status),effect={id:'nativeinitialstatus',name:'Trạng thái khởi đầu bên ngoài',effectType:'Condition'};
             const wasActive=q.isActive;q.isActive=true;
             const applied=q.runStatusImmunity(input.status==='tox'?'psn':input.status)&&b.runEvent('SetStatus',q,q,effect,condition);
             if(applied){q.status=input.status;q.statusState=b.initEffectState({id:input.status,target:q,source:q});b.singleEvent('Start',condition,q.statusState,q,q,effect);}
@@ -389,7 +389,7 @@
         this.field=field;
         // PS exposes the next turn number; the card displays completed turns.
         this.turnCount=this._completedTurns;
-        if(b.ended&&this.winner===null){this.winner=b.winner==='我方'?0:b.winner==='敌方'?1:2;this.outcome=this.winner===0?'victory':this.winner===1?'defeat':'draw';}
+        if(b.ended&&this.winner===null){this.winner=b.winner==='Phe ta'?0:b.winner==='Phe địch'?1:2;this.outcome=this.winner===0?'victory':this.winner===1?'defeat':'draw';}
         const request=b.sides[0]?.activeRequest;
         const forced=(request?.forceSwitch||[]).map((yes,i)=>yes?i:-1).filter(i=>i>=0);
         const normal=forced.filter(i=>this.selectionKind(i)!=='revive');
@@ -532,7 +532,7 @@
         case '-message': case 'message':this.say(a[2]);break;
         case 'turn':if(this.anime&&Number(a[2])>1){this._animeGain(0,1);this._animeGain(1,1);}break;
         case '-anime':if(this.anime){const t=root.AnimeMode.describe(a[2],/^p[12][a-z]?: /.test(a[3]||'')?sourceName(a[3]):(this._byIdent(a[3])?.name||''),a.slice(4));if(t)this.say(t);}break;
-        case 'win':this.say(a[2]==='我方'?'Chiến thắng!':'Trước mắt tối sầm lại…');break;
+        case 'win':this.say(a[2]==='Phe ta'?'Chiến thắng!':'Trước mắt tối sầm lại…');break;
         case 'tie':if(!this.outcome)this.say('Cả hai bên cùng ngất, trận đấu hòa.');break;
         case 'error':this.lastRuleError=a[2];break;
         default:break; // Raw canonical replay remains in _ps.log, not discarded.
@@ -748,7 +748,7 @@
       // Compute before accepting any human replacement. Never pass the live PS
       // side, player choice/actions, queue, or RNG to the planner.
       side.clearChoice();let actions=null,error=null;
-      try{if(!this.aiController?.replacements)throw Error('公开信息替补AI尚未附着');actions=this.aiController.replacements(this._enemyReplacementRequest());}
+      try{if(!this.aiController?.replacements)throw Error('AI thay người công khai chưa được gắn');actions=this.aiController.replacements(this._enemyReplacementRequest());}
       catch(e){error=String(e.message||e);this.aiController?.replacementFailure?.(error);}
       return this._enemyReplacementCache={request,actions,error};
     }
@@ -758,16 +758,16 @@
       if(Array.isArray(plan.actions)){
         try{
           const own=this._enemyReplacementRequest(),seen=new Set();
-          if(plan.actions.length!==s.active.length)throw Error('替补组合槽位数不完整');
+          if(plan.actions.length!==s.active.length)throw Error('Số ô đội hình dự bị không đầy đủ');
           const texts=plan.actions.map((a,slot)=>{
-            const rule=own.slots[slot];if(!rule||rule.kind==='pass'){if(a.kind!=='pass')throw Error('无替补请求的槽位收到换人');return'pass';}
+            const rule=own.slots[slot];if(!rule||rule.kind==='pass'){if(a.kind!=='pass')throw Error('Ô không yêu cầu thay người lại nhận lệnh đổi');return'pass';}
             if(a.kind==='pass')return'pass';
-            if(a.kind!=='switch'||!rule.candidates.includes(a.index)||rule.kind!=='revive'&&seen.has(a.index))throw Error('替补目标不在本方规则候选中');
+            if(a.kind!=='switch'||!rule.candidates.includes(a.index)||rule.kind!=='revive'&&seen.has(a.index))throw Error('Mục tiêu thay người không nằm trong danh sách hợp lệ');
             if(rule.kind!=='revive')seen.add(a.index);
             const target=this._pokemon(this.teams[1][a.index]);return'switch '+(target.position+1);
           });
           ok=s.choose(texts.join(', '))&&s.isChoiceDone();
-          if(!ok)throw Error(s.choice.error||'替补组合未完成规则请求');
+          if(!ok)throw Error(s.choice.error||'Tổ hợp thay người chưa hoàn tất yêu cầu luật');
         }catch(e){this.aiController?.replacementFailure?.(String(e.message||e));}
       }
       // Last-resort legal fallback, never advertised as a searched decision.
@@ -827,9 +827,9 @@
       if(out&&key)b.field.weatherState.duration=ENV.turns(turns);
       this._readProtocol();this._syncFromPS();return out;
     }
-    tryStatus(p,status,source=p,opts={}){const q=this._pokemon(p),s=this._pokemon(source);if(!q)return false;const out=q.trySetStatus(status,s,opts.effect||{id:'nativeeffect',name:'状态效果',effectType:'Move'});this._readProtocol();this._syncFromPS();return !!out;}
+    tryStatus(p,status,source=p,opts={}){const q=this._pokemon(p),s=this._pokemon(source);if(!q)return false;const out=q.trySetStatus(status,s,opts.effect||{id:'nativeeffect',name:'Hiệu ứng trạng thái',effectType:'Move'});this._readProtocol();this._syncFromPS();return !!out;}
     tryConfusion(p,source=p){const q=this._pokemon(p),out=q?.addVolatile('confusion',this._pokemon(source));this._readProtocol();this._syncFromPS();return !!out;}
-    heal(p,amount,why=''){const q=this._pokemon(p);if(!q)return 0;const out=this._ps.heal(amount,q,q,{id:'nativeheal',name:why||'回复',effectType:'Condition'});this._readProtocol();this._syncFromPS();return Number(out)||0;}
+    heal(p,amount,why=''){const q=this._pokemon(p);if(!q)return 0;const out=this._ps.heal(amount,q,q,{id:'nativeheal',name:why||'Hồi phục',effectType:'Condition'});this._readProtocol();this._syncFromPS();return Number(out)||0;}
     changeStages(p,boosts,source=p){const q=this._pokemon(p);if(!q)return false;const out=this._ps.boost(boosts,q,this._pokemon(source));this._readProtocol();this._syncFromPS();return out;}
     useMove(side,user,target,move,opts={}){const q=this._pokemon(user),t=this._pokemon(target);if(!q)return false;const out=this._ps.actions.useMove(move.id,q,{target:t});this._readProtocol();this._syncFromPS();return out;}
     completeCapture(){

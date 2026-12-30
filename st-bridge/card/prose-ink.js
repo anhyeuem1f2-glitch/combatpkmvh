@@ -4,10 +4,10 @@
 window.KantoInk.periodCue=function(line,recognize){
  let text=String(line||'').replace(/“[^”]*”|「[^」]*」|『[^』]*』|"[^"]*"|‘[^’]*’/g,' ');
  if(!text.trim())return null;
- const words={morning:'清晨',day:'白天',dusk:'黄昏',night:'夜晚'};
+ const words={morning:'sáng sớm',day:'ban ngày',dusk:'hoàng hôn',night:'ban đêm'};
  text=text.replace(/(^|[^\d:：])((?:[01]?\d|2[0-3])[:：][0-5]\d)(?:[:：][0-5]\d)?(?![\d:：])/g,(all,pre,clock,index)=>{
    const context=text.slice(Math.max(0,index-13),index+pre.length);
-   if(/比分|战绩|分数|比例|配比|计时器|倒计时|倒数|赛果/.test(context))return all;
+   if(/tỷ số|thành tích|điểm số|tỷ lệ|đếm ngược|kết quả/i.test(context))return all;
    const part=window.KantoPixelEnv.timeFromClock(clock);
    return part?pre+words[part]:all;
  });
@@ -19,7 +19,7 @@ window.KantoInk.periodCue=function(line,recognize){
  const mark=recognize(text);
  if(!mark)return null;
  // A return to light does not on its own create a map jump or reset the weather.
- mark.explicit=/清晨|黎明|破晓|拂晓|天亮|天刚亮|天蒙蒙亮|日出|早上|早晨|晨曦|中午|正午|晌午|午后|下午|上午|白天|傍晚|黄昏|日暮/.test(text);
+ mark.explicit=/sáng sớm|bình minh|mặt trời mọc|buổi sáng|buổi trưa|buổi chiều|ban ngày|hoàng hôn|chiều tà|chạng vạng|ban đêm|đêm khuya/i.test(text);
  return mark;
 };
 
@@ -135,7 +135,7 @@ function link(){
      if(key!==lastKey&&key!=='room'){parts.push(weatherNames[key]||art.names[key]||'');item.showGlyph=true}
      if(time!==lastTime)parts.push(timeNames[time]);
      if(note){
-       const extra=note.split(/\s*·\s*(?=📍|🕒|🧭|🌅)/).filter(t=>!t.includes('天气转为')&&!t.includes('时间来到')).map(t=>t.replace(/^(📍|🕒|🧭|🌅)\s*/,'').replace(/[「」]/g,''));
+       const extra=note.split(/\s*·\s*(?=📍|🕒|🧭|🌅)/).filter(t=>!t.includes('Thời tiết chuyển')&&!t.includes('Thời gian chuyển')).map(t=>t.replace(/^(📍|🕒|🧭|🌅)\s*/,'').replace(/[「」]/g,''));
        parts.push(...extra);
      }
      caption(item,parts.filter(Boolean).join('  ·  '));
