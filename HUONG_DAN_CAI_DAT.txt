@@ -1,0 +1,25 @@
+HƯỚNG DẪN CÀI ĐẶT BẢN VIỆT HÓA POKEMON-BATTLE-NEW (ĐỢT 4 - OVERLAY v4)
+======================================================================
+Gói này chứa toàn bộ 55 tệp đã Việt hóa (cộng dồn Đợt 1 + 2 + 3 + 4), giữ nguyên cấu trúc thư mục của repo gốc.
+
+CÁCH PUSH LÊN GITHUB REPO CỦA BẠN (combatpkmvh):
+1. Giải nén toàn bộ file ZIP này vào một thư mục trên máy (ví dụ: D:\combatpkmvh).
+2. Mở Command Prompt (cmd) và chạy từng lệnh:
+
+   cd /d D:\combatpkmvh
+   git init -b main
+   git add .
+   git commit -m "Viet hoa pokemon-battle-new dot 4 (55 files)"
+   git remote add origin https://github.com/anhyeuem1f2-glitch/combatpkmvh.git
+   git push origin main
+
+(Nếu thư mục đã từng git init/remote trước đó rồi, chỉ cần giải nén đè vào thư mục đó rồi chạy:
+   cd /d D:\combatpkmvh
+   git add .
+   git commit -m "Cap nhat Viet hoa dot 4"
+   git push origin main
+)
+
+LƯU Ý QUAN TRỌNG:
+- Gói này là gói overlay (chỉ gồm các tệp đã Việt hóa + cấu trúc thư mục chuẩn).
+- Để web chạy đầy đủ không thiếu ảnh sprite/engine của repo gốc, bạn nên Fork repo gốc trên GitHub rồi giải nén đè gói này lên nhánh main của repo đã fork.
