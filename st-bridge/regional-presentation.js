@@ -22,9 +22,7 @@
   }
   const slot=dex.querySelector('#nativeSlot'),shell=dex.querySelector('.dx-shell');if(slot&&shell&&shell.parentNode!==slot)slot.append(shell);
  }
- /* —— 丰缘图鉴外壳（hoenn-dex-v1）——
-    和城都外壳一样只做“摆放”：原版 .dx-shell 整块搬进丰缘机身的屏幕里，
-    六个页面的内容、事件和存档读写仍由原版状态栏负责。 */
+  
  const hoennOrder=['dex','bag','map','near','aff','tr'];
  const hoennTitle={dex:'POKéDEX',bag:'ITEMS',map:'HOENN MAP',near:'NEARBY',aff:'BONDS',tr:'TRAINER CARD'};
  function ensureHoenn(win,el){
@@ -36,8 +34,8 @@
    const card=dex.querySelector('#hoennCard'),lens=card.querySelector('#hcLens'),toggles=[...card.querySelectorAll('[data-hc-toggle]')];
    const tabNow=()=>dex.querySelector('.dx-tabs [data-t].on')?.dataset.t||'dex';
    const openTab=t=>{const native=dex.querySelector('.dx-tabs [data-t="'+t+'"]');if(native){setClosed(false);native.click();}};
-   // 翻盖的开合分几步走：按下卡扣 → 盖子绕右侧转轴翻开 → 屏幕点亮；合上时反过来。
-   // 机身大小始终不变，所以消息框高度不需要跟着改。
+   
+   
    const lid=card.querySelector('#hcLid'),phases=['opening','closing','thunk','unlatch'];
    let target=null,ticket=0;
    const setClosed=(closed,instant)=>{
@@ -51,13 +49,13 @@
     const still=instant||was===closed||!!win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if(still)card.classList.toggle('closed',closed);
     else if(closed){
-     card.classList.add('closing');                                   // 屏幕先熄灭
-     later(230,()=>card.classList.add('closed'));                     // 盖子落下
-     later(230+580,()=>{card.classList.remove('closing');card.classList.add('thunk');}); // 合拢的一下轻震
+     card.classList.add('closing');                                   
+     later(230,()=>card.classList.add('closed'));                     
+     later(230+580,()=>{card.classList.remove('closing');card.classList.add('thunk');}); 
      later(230+580+460,()=>card.classList.remove('thunk'));
     }else{
-     card.classList.add('unlatch');                                   // 卡扣按下
-     later(130,()=>{card.classList.remove('closed','unlatch');card.classList.add('opening');}); // 盖子翻开，屏幕启动
+     card.classList.add('unlatch');                                   
+     later(130,()=>{card.classList.remove('closed','unlatch');card.classList.add('opening');}); 
      later(130+1500,()=>card.classList.remove('opening'));
     }
     report(win,el);
@@ -66,9 +64,9 @@
    lid.onclick=()=>setClosed(false);
    const tabs=[...card.querySelectorAll('[data-native-tab]')];
    tabs.forEach(b=>{b.onclick=()=>openTab(b.dataset.nativeTab);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=tabs.indexOf(b),n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].click();tabs[n].focus({preventScroll:true});};});
-   // 右侧两枚灰色键：翻到上一个 / 下一个页面。
+   
    card.querySelectorAll('[data-hc-page]').forEach(b=>b.onclick=()=>{const i=hoennOrder.indexOf(tabNow());openTab(hoennOrder[(i+Number(b.dataset.hcPage)+hoennOrder.length)%hoennOrder.length]);});
-   // 转盘：图鉴页里逐只翻看；其他页面上下滚动屏幕。
+   
    const scroller=()=>{const pane=dex.querySelector('.pane.on');for(const n of[pane?.querySelector('.dex-info.show'),pane?.querySelector('.dex-wrap'),pane?.querySelector('.dex-grid'),pane?.querySelector('.items'),dex.querySelector('.dx-screen')])if(n&&n.scrollHeight>n.clientHeight+2&&win.getComputedStyle(n).overflowY!=='visible')return n;return null;};
    const keepVisible=()=>{const grid=dex.querySelector('[data-p=dex] .dex-grid'),cell=grid?.querySelector('.cell.sel');if(!grid||!cell||!grid.clientHeight)return;const g=grid.getBoundingClientRect(),c=cell.getBoundingClientRect();if(c.top<g.top)grid.scrollTop-=g.top-c.top+6;else if(c.bottom>g.bottom)grid.scrollTop+=c.bottom-g.bottom+6;};
    const step=delta=>{
@@ -91,13 +89,13 @@
   const slot=dex.querySelector('#hcNativeSlot'),shell=dex.querySelector('.dx-shell');if(slot&&shell&&shell.parentNode!==slot)slot.append(shell);
  }
  function hoennInfo(win,el,UI,I){
-  // 选中的宝可梦换了：先更新屏幕标题栏里的编号，再换底色。
+  
   const title=el.querySelector('#hcTitle'),text='POKéDEX / No.'+String(UI.sel).padStart(3,'0');
   if(title&&UI.tab==='dex'&&UI.sel&&title.textContent!==text)title.textContent=text;
   hoennTint(win,I);
  }
  function hoennTint(win,I){
-  // 屏幕底色跟随第一属性（参考动画：草绿、橙、浅蓝的纯色底）。
+  
   const chip=I?.querySelector('.di-types>*');if(!chip)return;
   const c=win.getComputedStyle(chip).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&I.style.getPropertyValue('--hc-tint')!==c)I.style.setProperty('--hc-tint',c);
  }

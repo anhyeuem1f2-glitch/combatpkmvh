@@ -11,11 +11,11 @@ window.KantoInk.periodCue=function(line,recognize){
    const part=window.KantoPixelEnv.timeFromClock(clock);
    return part?pre+words[part]:all;
  });
- text=text.replace(/天还没黑|天还没亮|还未入夜|还没入夜|尚未入夜|天黑(?:以?前|之前)|(?:入夜|天亮|清晨|白天|黄昏|夜晚|早上)(?:之|以)前|黑夜魔灵|黑夜诅咒|暗夜手记|晴昼和纸/g,' ')
-   .replace(/凌晨|子夜|夜间|深更半夜|黑夜|晚间|夜半|夜阑|华灯初上|天色已经黑了|天色已黑|天黑了/g,'夜晚')
-   .replace(/清早|一大早|晨间|朝霞|东方泛白|天(?:已经|终于|渐渐|慢慢)亮了|天色大亮/g,'清晨')
-   .replace(/白昼|日间|天光大亮/g,'白天')
-   .replace(/薄暮|暮霭|向晚/g,'黄昏');
+ text=text.replace(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__(?:__vi__?__vi__|__vi__)|(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)(?:__vi__|__vi__)__vi__|__vi__|__vi__|__vi__|__vi__/g,' ')
+   .replace(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__/g,'Ban đêm')
+   .replace(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__(?:__vi__|__vi__|__vi__|__vi__)__vi__|__vi__/g,'Sáng sớm')
+   .replace(/__vi__|__vi__|__vi__/g,'Ban ngày')
+   .replace(/__vi__|__vi__|__vi__/g,'Hoàng hôn');
  const mark=recognize(text);
  if(!mark)return null;
  // A return to light does not on its own create a map jump or reset the weather.
@@ -23,7 +23,7 @@ window.KantoInk.periodCue=function(line,recognize){
  return mark;
 };
 
-// 在原阅读器完成正文解析后接入天气纸张。懒加载的旧楼层不轮询。
+
 (function () {
   const root=document.getElementById('pkx-root');
   function ready(){
@@ -247,7 +247,7 @@ function settle(keep){
  if(old){old.anim.onfinish=null;old.anim.cancel()}
  for(const el of [...paper.children])if(el!==keep)drop(el);
 }
-// 从横幅画布的地面取一个平均色，压到不影响文字对比度的亮度，再晕进纸面顶端。
+
 const ground=(()=>{
  const el=node('div');el.id='jr-ground';el.setAttribute('aria-hidden','true');story.append(el);
  const c=node('canvas');c.width=16;c.height=4;
@@ -276,7 +276,7 @@ const ground=(()=>{
   tone=p;for(const id of timers)clearTimeout(id);
   timers=[setTimeout(paint,40,8),setTimeout(paint,760,0),setTimeout(paint,1700,0)];
  }
- // 旧楼层滚回视野时横幅才会重画，此时补取一次。
+ 
  if(window.IntersectionObserver)new IntersectionObserver(a=>{if(a[0].isIntersecting&&tone)want(tone)}).observe($('pkx-scene'));
  const tile=node('canvas');tile.width=tile.height=96;
  const tx=tile.getContext('2d'),im=tx.createImageData(96,96),rnd=art.rng(4177);

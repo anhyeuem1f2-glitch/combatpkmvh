@@ -62,16 +62,16 @@
         if(facade.encounterType==='wild'&&pokemon.side.n===1&&move.id==='teleport'){
           facade._escape('wildFled',`${facade._native(pokemon)?.name || pokemon.name} đã dùng Dịch Chuyển Tức Thời để bỏ chạy!`);return false;
         }
-        // wild-drag-v2：野外单打的吼叫/吹飞（52poke）——命中后结束战斗；使用者等级低于目标则失败。
-        // 不在“使用招式”这一步提前拦截，而是改到“命中”时结算：这样隔音、黄金之躯、乘风、魔法反射、
-        // 戏法防守、飞翔/挖洞等蓄力中、恶作剧之心对恶属性等免疫全部先由 PS 原生判定；
-        // 吸盘、看门犬、扎根、极巨化走 PS 自己的 DragOut 事件（破格类特性照常无视吸盘/看门犬）；
-        // 替身、守住按原作不能挡住这两招。双打野外：我方使用失败，野生使用按训练家对战处理（换人）。
+        
+        
+        
+        
+        
         if(facade.encounterType==='wild'&&['roar','whirlwind'].includes(move.id)&&target&&!move.wildDrag){
           if(facade.double){if(pokemon.side.n===0){this.add('-fail',pokemon);this.attrLastMove('[still]');return false;}return;}
           move.wildDrag=true;move.forceSwitch=false;
           move.onHit=function(t,s,m){
-            if(s.level<t.level)return false; // PS 自己会写“招式失败了”
+            if(s.level<t.level)return false; 
             if(!this.runEvent('DragOut',t,s,m))return false;
             facade._escape(t.side.n===1?'forceSwitch':'blownAway',`${facade._native(t)?.name || t.name} bị ${m.name} thổi bay khỏi trận đấu!`);
           };
@@ -113,9 +113,8 @@
       if(o){if(o.text===null||o.used)return;o.used=true;text=o.text;}
       return super.say(root.PKMOfficialNames ? root.PKMOfficialNames.displayText(text) : text);
     }
-    /* battle-log-text-v1：协议行 → 战斗记录文字。写法对照 Pokémon Showdown 客户端对同一协议行的解释
-     * （位置参数在前，[from] / [of] / [silent] 等标记在后）。返回 undefined = 维持原来的文字；null = 不显示。 */
-    // 内核把名字截到 20 个字符（“Alcremie-Rainbow-Swi”），截断后译不出中文名；按同一方队伍里的名字找回全名。
+     
+    
     _identName(ident){
       const raw=sourceName(ident);if(raw.length<20)return raw;
       const m=/^p([12])/.exec(ident||''),side=m&&this._ps?.sides?.[Number(m[1])-1];
@@ -135,7 +134,7 @@
       const STAT={atk:'Công',def:'Thủ',spa:'Công ĐB',spd:'Thủ ĐB',spe:'Tốc Độ',accuracy:'Chính Xác',evasion:'Né Tránh'},stat=x=>STAT[x]||x;
       const typeZh=t=>root.PKMMechanics?.TYPE_ZH?.[t]||t;
       switch(type){
-        case 'move': return K.from==='lockedmove'?`${name} đã dùng ${pa[3]}!`:undefined; // 蓄力 / 连续招式的后续回合不是“在招式效果中”
+        case 'move': return K.from==='lockedmove'?`${name} đã dùng ${pa[3]}!`:undefined; 
         case 'cant': {
           if(effId==='flinch')return `${name} bị chùn bước, không thể ra chiêu!`;
           if(effId==='focuspunch')return `${name} mất tập trung, không thể dùng Focus Punch!`;
@@ -146,7 +145,7 @@
           return undefined;
         }
         case '-fail': {
-          if(effId==='unboost'){ // 能力下降被挡住：说的是“谁的什么挡住了”，不是招式失败
+          if(effId==='unboost'){ 
             const what=pa[4]?stat(pa[4]):'chỉ số';
             if(fromKind==='ability')return `Đặc tính ${label(from)} của ${holder} đã ngăn giảm ${what}!`;
             if(fromKind==='item')return `${label(from)} của ${holder} đã ngăn giảm ${what}!`;
@@ -164,7 +163,7 @@
           if(effId==='shedtail')return K.weak?`${name} không đủ HP để dùng Shed Tail!`:`${name} đã có Thế Thân rồi!`;
           if(K.heavy)return `${name} quá nặng, không thể nhấc lên trời!`;
           if(K.forme)return `Hình thái hiện tại của ${name} không thể dùng chiêu này!`;
-          return 'Nhưng chiêu thức đã thất bại!'; // 内核没有说明原因；这一行的宝可梦不一定是出招的一方，不点名
+          return 'Nhưng chiêu thức đã thất bại!'; 
         }
         case '-immune':
           if(fromKind==='ability')return `Đặc tính ${label(from)} của ${holder} giúp nó miễn nhiễm!`;
@@ -189,7 +188,7 @@
         case '-transform': return `${name} đã biến hình thành ${who(pa[3])}!`;
         case '-formechange': return fromKind==='ability'?`Đặc tính ${label(from)} khiến ${name} đổi hình thái!`:`${name} đã đổi hình thái!`;
         case 'detailschange': {
-          const sp=PS.Dex.species.get(String(pa[3]||'').split(',')[0]); // 超级进化 / 原始回归 / 究极爆发另有专门的一句
+          const sp=PS.Dex.species.get(String(pa[3]||'').split(',')[0]); 
           return sp?.isMega||sp?.isPrimal||/ultra/i.test(sp?.forme||'')?undefined:`${name} đã đổi hình thái!`;
         }
         case '-primal': return `${name} Hồi Quy Nguyên Thủy, khôi phục hình dạng cổ đại!`;
@@ -222,7 +221,7 @@
           if(effId==='doomdesire')return `${name} gửi gắm Ước Nguyện Diệt Vong tới tương lai!`;
           if(effId==='disable'&&pa[4])return fromKind==='ability'&&other?`Đặc tính ${label(from)} của ${other} đã phong ấn ${pa[4]} của ${name}!`:`${pa[4]} của ${name} đã bị phong ấn!`;
           if(effId==='mimic'&&pa[4])return `${name} đã học được ${pa[4]}!`;
-          return `${name} nhận hiệu ứng ${label(eff)}${pa[4]?' ('+pa[4]+')':''}!`; // 括号里只放位置参数，不把 [from] / [of] 标记写进去
+          return `${name} nhận hiệu ứng ${label(eff)}${pa[4]?' ('+pa[4]+')':''}!`; 
         }
         case '-end':
           if(effId==='futuresight'||effId==='doomdesire')return `${name} dính đòn từ ${label(eff)}!`;
@@ -232,7 +231,7 @@
           return undefined;
         case 'swap': return fromId==='allyswitch'?`${name} đã đổi vị trí với đồng đội!`:undefined;
         case '-singleturn':
-          if(effId==='helpinghand')return other?`${other} sẵn sàng trợ lực cho ${name}!`:`${name} nhận được trợ lực!`; // 这一行的宝可梦是被帮助的一方
+          if(effId==='helpinghand')return other?`${other} sẵn sàng trợ lực cho ${name}!`:`${name} nhận được trợ lực!`; 
           if(['followme','ragepowder','spotlight'].includes(effId))return `${name} trở thành tâm điểm thu hút đòn đánh!`;
           if(effId==='focuspunch')return `${name} đang tập trung tinh thần!`;
           if(effId==='shelltrap')return `${name} đã đặt Bẫy Mai!`;
@@ -244,7 +243,7 @@
           if(effId==='struggle')return `${name} không còn chiêu nào dùng được!`;
           if(effId==='substitute'&&K.damage)return `Thế Thân đã đỡ đòn thay cho ${name}!`;
           if(isMove&&['bind','wrap','firespin','clamp','whirlpool','sandtomb','magmastorm','infestation','snaptrap','thundercage','gmaxcentiferno','gmaxsandblast'].includes(effId))
-            return other?`${name} bị ${label(eff)} của ${other} trói chặt!`:`${name} bị ${label(eff)} trói chặt!`; // 这一行的宝可梦是被困住的一方
+            return other?`${name} bị ${label(eff)} của ${other} trói chặt!`:`${name} bị ${label(eff)} trói chặt!`; 
           if(isMove&&['spite','eeriespell','gmaxdepletion'].includes(effId)&&pa[4])return `PP của ${pa[4]} (${name}) bị giảm${pa[5]?' '+pa[5]:''}!`;
           if(isMove&&effId==='grudge'&&pa[4])return `${pa[4]} của ${name} mất sạch PP vì oán niệm!`;
           if(eff.startsWith('item: ')&&effId==='leppaberry'&&pa[4])return `${name} dùng ${label(eff)} hồi PP cho ${pa[4]}!`;
@@ -262,7 +261,7 @@
         }
         case '-ability':
           if(fromId==='trace')return `${name} đã sao chép đặc tính ${pa[3]}${other?' của '+other:''}!`;
-          if(from)return `Đặc tính của ${name} đổi thành ${pa[3]}!`; // 特性被招式或特性改写，不是“发动”
+          if(from)return `Đặc tính của ${name} đổi thành ${pa[3]}!`; 
           return undefined;
         case '-item': {
           const item=pa[3];
@@ -450,7 +449,7 @@
         if(!this._c6Entry._c6Rocks)this._c6Entry._c6Rocks='no-chip';this._c6Entry=null;}
       const from=a.slice(3).find(x=>x.startsWith('[from] ability: '));
       if(from&&type!=='-enditem'){
-        // battle-log-text-v1：这类行里特性属于 [of] 那一只（静电、粗糙皮肤、察觉、降雨……），不是这一行的主语。
+        
         const id=norm(from.slice(16)),ofIdent=(a.find(x=>x.startsWith('[of] '))||'').slice(5),ofMon=ofIdent?this._byIdent(ofIdent):null;
         const byOf=['-damage','-status','-fail','-immune','-start','-boost','-unboost','-setboost','-weather','-fieldstart','-sidestart','-block'].includes(type)||(type==='-item'&&id==='frisk');
         const owner=byOf&&ofMon?ofMon:p;if(owner)owner._aiPublicAbility=id;
@@ -539,7 +538,7 @@
       }
       }finally{
         const o=this._logOverride;this._logOverride=null;
-        if(o&&o.text!==null&&!o.used)this.say(o.text); // 原来不显示的协议行，在这里补上
+        if(o&&o.text!==null&&!o.used)this.say(o.text); 
       }
       if(type==='-start'&&norm(a[3])==='dynamax'&&p)this.mechanicUsed[p._side].dynamax=true;
     }
@@ -688,7 +687,7 @@
     }
     turnDouble(actions){return this.turn({kind:'double',actions});}
     // ---- Anime command layer: validation is public & deterministic; effects run inside PS volatiles.
-    // 对手指令能力按档位：馆主及以上才有（AnimeMode.TIER_CMD）；野生宝可梦永远没有。
+    
     _animeSetup(o){
       const AM=root.AnimeMode,b=this._ps,env=AM.ENV[o.env]?o.env:'plain';
       const tc=this.encounterType==='wild'?null:AM.tierCmd(o.tier);
@@ -697,7 +696,7 @@
       const A=this.anime;AM.install(b,{env,on:()=>this.anime===A||!!this.anime,bondOf:q=>(this.anime||A).bond[q.side.n]});
       return A;
     }
-    // 对战中途切换（技能栏顶部开关）：从下一回合起生效。关闭后再打开会恢复本场原来的斗志与已用次数，不能靠反复开关刷新斗志。
+    
     setAnime(o){
       if(this.double||!root.AnimeMode)return false;
       if(!o){if(this.anime){this._animeSaved=this.anime;this.anime=null;for(const s of this._ps.sides)for(const q of s.active)if(q?.volatiles?.animesoaked)q.removeVolatile('animesoaked');}return true;}
@@ -720,7 +719,7 @@
       const foeN=this.cur(1),foeA=enemy?.[0],foeMove=foeA?.kind==='move'&&!foeA.struggle?foeN?.moves[foeA.index]?.id:null;
       let ec=null;
       if(foeA?.kind==='move'&&A.foeCmd&&this.encounterType!=='wild'&&(A.aiRate>=1||this._ps.random(0x10000)/0x10000<A.aiRate)){
-        // 公开信息：玩家在场宝可梦本场已经公开使用过的招式（_aiPublicMoves）；不读玩家本回合的指令或招式。
+        
         const seen=(this.cur(0)?._aiPublicMoves||[]).map(x=>x.id);
         ec=AM.aiCommand(this._ps,1,{tier:A.tier,spirit:A.spirit[1],env:A.env,moveId:foeMove,bond:A.bond[1],revealed:seen,endureUsed:A.endure[1].has(foeN),rng:()=>this._ps.random(0x10000)/0x10000});
         if(ec==='power'&&(!foeMove||this._ps.dex.moves.get(foeMove).category==='Status'))ec=null;

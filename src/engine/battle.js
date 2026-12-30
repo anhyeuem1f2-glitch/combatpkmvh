@@ -62,7 +62,7 @@
   }
 
   let DEX = {}, MOVES = {};
-  // 数据包里没有描述的“自我替换 / 强制替换 / 无视地面免疫”，在装载数据时补上
+  
   const MOVE_EFFECT_PATCH = {
     voltswitch: { selfSwitch: true }, uturn: { selfSwitch: true }, flipturn: { selfSwitch: true },
     partingshot: { selfSwitch: true }, chillyreception: { selfSwitch: true }, shedtail: { selfSwitch: true },
@@ -115,14 +115,14 @@
   const STATUS_BY_ABILITY = { static: 'par', flamebody: 'brn', poisonpoint: 'psn' };
   const newSideField = () => ({ stealthrock: false, spikes: 0, toxicspikes: 0, stickyweb: false, reflect: 0, lightscreen: 0, auroraveil: 0, tailwind: 0, safeguard: 0, wideguard: false, quickguard: false, matblock: false });
 
-  // 千箭齐发 / 千波激荡：数据里带 ignoreImmunity，可以打中飞行系与飘浮特性
+  
   const ignoresImmunity = (move, type) => !!move && (move.ignoreImmunity === true
     || !!(move.ignoreImmunity && type && move.ignoreImmunity[type]));
   function isGrounded(p) {
     if (!p) return false;
     if (p._battle?.field?.gravity > 0) return true;
-    if (p.volatile?.smackdown || p.volatile?.ingrain) return true;   // 被击落 / 扎根
-    if (p.volatile?.magnetrise || p.volatile?.telekinesis) return false; // 电磁飘浮 / 念力挪移
+    if (p.volatile?.smackdown || p.volatile?.ingrain) return true;   
+    if (p.volatile?.magnetrise || p.volatile?.telekinesis) return false; 
     return !p.types?.includes('Flying') && abilityId(p) !== 'levitate';
   }
   const MAJOR_STATUSES = new Set(['par', 'brn', 'psn', 'tox', 'slp', 'frz']);
@@ -316,7 +316,7 @@
     return { id: 'struggle', ...m, target: 'normal', ppLeft: 1, pp: 1 };
   }
 
-  // —— v1.3.55：脚本化招式的“代打执行”——在选择行动时替换成真正要用的招式对象 ——
+  
   const BANNED_SCRIPTED = new Set(['metronome', 'struggle', 'assist', 'copycat', 'mirrormove', 'sleeptalk', 'naturepower',
     'mefirst', 'instruct', 'quash', 'afteryou', 'allyswitch', 'snatch', 'imprison', 'magiccoat', 'bide', 'spitup',
     'swallow', 'destinybond', 'grudge', 'transform', 'sketch', 'mimic', 'counter', 'mirrorcoat', 'metalburst',
@@ -329,8 +329,8 @@
   function resolveScriptedMove(battle, p, base) {
     const id = base?.id;
     if (!id) return base;
-    if (p.volatile?.afteryou) delete p.volatile.afteryou; // 请客：优先度加成用完即消耗
-    // 号令：被号令的宝可梦这一回合自动重复上一招
+    if (p.volatile?.afteryou) delete p.volatile.afteryou; 
+    
     if (p.volatile?.instructMove) {
       const mid = p.volatile.instructMove;
       if (MOVES[mid] && mid !== 'instruct') {
@@ -449,7 +449,7 @@
     return baseMove;
   }
 
-  // v1.3.5：威力为 0 的特殊伤害招式（固定伤害 / 按体重、速度、体力计算威力 / 一击必杀）
+  
   const FIXED_DAMAGE_IDS = ['seismictoss', 'nightshade', 'sonicboom', 'dragonrage', 'superfang', 'naturesmadness', 'ruination', 'psywave', 'endeavor', 'finalgambit'];
   const VARIABLE_POWER_IDS = ['lowkick', 'grassknot', 'heavyslam', 'heatcrash', 'gyroball', 'electroball', 'flail', 'reversal', 'present', 'return', 'frustration', 'hardpress', 'crushgrip', 'wringout', 'magnitude', 'beatup', 'punishment', 'trumpcard', 'spitup', 'fling', 'naturalgift'];
   const weightOf = p => DEX[p.speciesId]?.weightkg || 50;
@@ -515,7 +515,7 @@
     if (!move.basePower) return { damage: 0, eff: 1, crit: false };
     if (L && !L.canHit(attacker, defender, move).allowed) return { damage: 0, eff: 0, crit: false };
     const abilityBlock = abilityMoveInteraction(attacker, defender, move);
-    // 千箭齐发 / 千波激荡 可以打中“飘浮”“食土”的免疫
+    
     const groundPierce = (move.type === 'Ground' && ignoresImmunity(move, 'Ground'));
     if (abilityBlock && !(groundPierce && abilityBlock.kind === 'immune' && ['Lơ Lửng', 'Nuốt Đất'].includes(abilityBlock.label)))
       return { damage: 0, eff: 0, crit: false };
@@ -527,31 +527,31 @@
       let st = hasAbility(defender, 'unaware') ? 0 : (defender.stages[atkKey] || 0); if (opts.crit) st = Math.max(st, 0);
       atk = Math.max(1, Math.floor(defender.stats[atkKey] * stageMult(st)));
     } else atk = battleStat(attacker, atkKey, { ignoreStages: hasAbility(defender, 'unaware'), crit: !!opts.crit, isAttackStat: true });
-    const _wr = !!(attacker._battle?.field?.wonderRoom); // 奇妙空间：防御/特防互换
+    const _wr = !!(attacker._battle?.field?.wonderRoom); 
     const defPhys = move.overrideDefensiveStat === 'def' ? true : move.overrideDefensiveStat === 'spd' ? false : isPhys;
     const def = battleStat(defender, _wr ? (defPhys ? 'spd' : 'def') : (defPhys ? 'def' : 'spd'), { ignoreStages: hasAbility(attacker, 'unaware') || !!move.ignoreDefensive, crit: !!opts.crit, isAttackStat: false });
     let power = modifiedPower(attacker, defender, move);
-    // v1.3.54：玩水 / 玩泥巴 —— 火电威力减半
+    
     const _pw = attacker._battle?.field.pseudoWeather || null;
     if (_pw?.watersport && move.type === 'Fire') power = Math.max(1, Math.floor(power / 2));
     if (_pw?.mudsport && move.type === 'Electric') power = Math.max(1, Math.floor(power / 2));
     const level = attacker.level;
     let dmg = Math.floor(((Math.floor((2 * level / 5 + 2) * power * atk / def)) / 50)) + 2;
-    // v1.3.54：输电（目标被 electrify）/ 等离子浴 —— 一般属性攻击招式变成电属性
+    
     let effType = move.type;
     if (move.category !== 'Status') {
       if (attacker.volatile?.electrify) effType = 'Electric';
       else if (_pw?.iondeluge && effType === 'Normal') effType = 'Electric';
     }
     let eff = effectiveness(effType, defender.types);
-    // 千箭齐发这类招式对“本来免疫该属性”的宝可梦依然造成等倍伤害
+    
     if (eff === 0 && ignoresImmunity(move, move.type)) eff = 1;
     if (eff === 0 && defender.volatile?.foresight && ['Normal', 'Fighting'].includes(move.type) && defender.types.includes('Ghost')) eff = 1;
     if (eff === 0 && defender.volatile?.miracleeye && move.type === 'Dark' && defender.types.includes('Psychic')) eff = 1;
     if (S && attacker._battle) eff = S.effectiveness(attacker._battle, attacker, defender, move, eff, effType);
     let mult = eff * rngVal;
     if (move._spreadTargets > 1) mult *= 0.75;
-    mult *= stabMultiplier(attacker, { ...move, type: effType }); // STAB (incl. Terastal rules; v1.3.54 输电/等离子浴)
+    mult *= stabMultiplier(attacker, { ...move, type: effType }); 
     if (isPhys && attacker.status === 'brn' && !hasAbility(attacker, 'guts') && move.id !== 'facade') mult *= 0.5;
     mult *= defenderDamageMultiplier(attacker, defender, move, eff, opts);
     if (S && attacker._battle) mult *= S.damageMultiplier(attacker._battle, attacker, defender, move);
@@ -566,7 +566,7 @@
       this.teams = [teamA, teamB];
       const battleFormat = String(opts.battleMode || opts.format || opts.mode || '').trim().toLowerCase();
       this.double = opts.double === true || opts.doubles === true || ['double', 'doubles', '2v2', 'Đấu Đôi'].includes(battleFormat);
-      this.firstFaintLoses = this.double && opts.firstFaintLoses === true; // 榴柑道馆特例，不影响普通双打
+      this.firstFaintLoses = this.double && opts.firstFaintLoses === true; 
       this.activeSlots = this.teams.map(team => {
         const living = team.map((p, i) => ({ p, i })).filter(x => !x.p.fainted).map(x => x.i);
         return (this.double ? living.slice(0, 2) : living.slice(0, 1));
@@ -581,7 +581,7 @@
       this.moveCount = 0;
       this.captureContext = opts.captureContext || {};
       this.log = [];
-      this.turnMarks = []; // 每回合在 log 中的起始下标（仅供战后生成“战斗经过”，不影响结算）
+      this.turnMarks = []; 
       this.winner = null; // 0: player | 1: enemy | 2: unresolved simultaneous defeat | null
       this.encounterType = opts.encounterType === 'wild' && teamB.length === 1 ? 'wild' : 'trainer';
       const ballIds=Object.keys(root.PKMCapture?.BALLS||{pokeball:1,greatball:1,ultraball:1,masterball:1,safariball:1,quickball:1,duskball:1,timerball:1,repeatball:1,netball:1,nestball:1,diveball:1,luxuryball:1,healball:1,premierball:1});
@@ -742,9 +742,9 @@
     onEnter(side, initial = false, slot = 0) {
       const p = this.cur(side, slot);
       if (!p || p.fainted) return;
-      // 首发、换入、被迫补位都算实际出场；首回合直接投球也不能把首发算成候补。
+      
       p._participated = true;
-      // v1.3.54：治愈之愿 / 新月舞 —— 换上来的宝可梦完全回复
+      
       const _se = this._slotEffect?.[side]?.[slot];
       if (_se && !initial) {
         delete this._slotEffect[side][slot];
@@ -910,7 +910,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
     consumeItem(p) { const old = p.item; if (old) { p._aiPublicItem = null; p._aiPublicItemKnown = true; } p.item = null; if (old) { p._lastConsumed = old; p._consumedItems.push(old); } return old; }
     checkItemTrigger(p, event, ctx = {}) {
       if (!p || p.fainted || p.hp <= 0 || !p.item) return;
-      // v1.3.55：查封 / 魔法空间 —— 道具（树果/装备自动触发）无效
+      
       if (p.volatile?.embargo || this.field?.magicRoom) return;
       const item = itemId(p), healFrac = f => this.heal(p, Math.max(1, Math.floor(p.maxHp * f)), 'vật phẩm kích hoạt');
       if (item === 'mentalherb' && p.volatile.confusion) { delete p.volatile.confusion; this.consumeItem(p); this.say(`Mental Herb của ${p.name} đã giải trừ hỗn loạn!`); return; }
@@ -981,16 +981,16 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if (this._lastMoveDamage?.target === target && this._lastMoveDamage?.source === attacker && this._lastMoveDamage?.move === move && this._lastMoveDamage.substitute) return;
       S?.onDamagingHit(this, attacker, target, move, damage);
       if (target.status === 'frz' && target.hp > 0 && ((move.type === 'Fire' && move.category !== 'Status') || move.thawsTarget)) { target.status = null; this.say(`Lớp băng trên ${target.name} đã tan chảy!`); }
-      // v1.3.54：记录最后一次受到的伤害（双倍奉还/镜面反射/金属爆炸/复仇用）
+      
       target._lastTaken = { amount: damage, cat: move.category, by: attacker, turn: this.turnCount };
-      // v1.3.55：忍耐 —— 积蓄受到的伤害
+      
       L?.onDamage(target, attacker, damage);
-      // v1.3.55：怨念 —— 直接受到攻击致死时，对手该招式的 PP 归零
+      
       if (target.hp <= 0 && target.volatile?.grudge && !attacker.fainted) {
         const _gm = (attacker.moves || []).find(m => m.id === move.id);
         if (_gm && _gm.ppLeft > 0) { _gm.ppLeft = 0; this.say(`Grudge của ${target.name} khiến PP chiêu ${move.name} của ${attacker.name} tụt về 0!`); }
       }
-      // v1.3.54：同命 —— 直接受到攻击致死时，把对手一起带走
+      
       if (target.hp <= 0 && target.volatile?.destinybond && !attacker.fainted) {
         attacker.hp = 0;
         this.say(`${target.name} kích hoạt Destiny Bond, kéo ${attacker.name} gục theo!`);
@@ -1132,7 +1132,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if (lockReason) { this.say(lockReason); return false; }
       const foes = this.activeMons(this.other(side));
       if (!opts.forced && foes.some(foe => hasAbility(foe, 'shadowtag')) && !old.types.includes('Ghost')) { this.say(`${old.name} bị Shadow Tag giữ chân, không thể đổi ra!`); return false; }
-      // v1.3.54：妖精之锁 / 被盯住（黑色目光、挡路、蛛网） / 蛸固 —— 无法交换
+      
       if (!opts.forced && (this.field.pseudoWeather?.fairylock > 0)) { this.say('Fairy Lock đã khóa sân đấu, không thể đổi Pokémon!'); return false; }
       if (!opts.forced && (old.volatile?.cannotEscape || old.volatile?.octolock) && !old.types.includes('Ghost') && itemId(old) !== 'shedshell') { this.say(`${old.name} bị khóa chân, không thể thoát!`); return false; }
       if (!opts.forced && S) { const why = S.trapped(this, old); if (why) { this.say(why); return false; } }
@@ -1141,7 +1141,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if (old.dynamaxed && !old.fainted) this.endDynamax(old);
       if (!old.fainted && hasAbility(old, 'regenerator')) this.heal(old, Math.floor(old.maxHp / 3), 'hồi HP nhờ Regenerator');
       if (!old.fainted && hasAbility(old, 'naturalcure') && old.status) { old.status = null; this.say(`Natural Cure của ${old.name} đã chữa khỏi trạng thái bất lợi.`); }
-      // v1.3.55：下场时还原被互换/覆盖的能力值、特性、变身
+      
       if (old._transformed && old._transformBackup) {
         const _tb = old._transformBackup;
         old.speciesId = _tb.speciesId; old.stats = _tb.stats; old.types = _tb.types; old.ability = _tb.ability; old.moves = _tb.moves;
@@ -1158,7 +1158,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       old.choiceLockedMove = null;
       old._lastMoveId = null;
       this.setActive(side, slot, index);
-      // 接力棒：把能力变化与部分持续效果交给换上来的宝可梦
+      
       if (this._batonPass && this._batonPass.side === side && this._batonPass.slot === slot) {
         const bp = this._batonPass; this._batonPass = null;
         p.stages = { ...p.stages, ...bp.stages };
@@ -1349,12 +1349,12 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       this.updateWinner();
     }
 
-    // 出招前的“不能使用”判定（挑衅 / 再来一次以外的限制都在这里）
+    
     moveBlocked(p, move) {
       if (!p || !move) return null;
       if (p.volatile?.taunt && move.category === 'Status') return `${p.name} đang bị Taunt, không thể dùng chiêu biến hóa!`;
       const scripted = S?.blocked(this, p, move); if (scripted) return scripted;
-      // v1.3.55：封印 —— 对手使用封印者也会的招式无效
+      
       if (this.activeMons) {
         const _opp = this.activeMons(this.other(this.sideOf(p)));
         if (_opp.some(f => f.volatile?.imprison && (f.moves || []).some(m => m.id === move.id))) return `${p.name} bị Imprison phong ấn, không thể dùng ${move.name}!`;
@@ -1536,11 +1536,11 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
           return;
         }
       }
-      if (firstAction && (move.selfdestruct === 'always' || baseMove.id === 'finalgambit')) this._boom = user; // v1.3.5：大爆炸 / 自爆 / 搏命，使用后自己倒下
+      if (firstAction && (move.selfdestruct === 'always' || baseMove.id === 'finalgambit')) this._boom = user; 
       // Status moves are not inherently self-targeting: use the explicit target chosen by the caller.
       const ghostCurse = move.id === 'curse' && user.types?.includes('Ghost');
       let realTarget = move.id === 'curse' ? (ghostCurse ? target : user) : (move.target === 'self' ? user : target);
-      // v1.3.55：魔法反射 / 抢夺 —— 弹回对手的变化招式
+      
       if (target && target !== user && move.category === 'Status' && !move.sideCondition && !move.pseudoWeather) {
         if (target.volatile?.magiccoat && move.target !== 'self') { this.say(`Magic Coat của ${target.name} đã phản ngược chiêu thức!`); realTarget = user; opts._reflectedBy = target; }
         else if (target.volatile?.snatch && (move.heal || (move.boosts && move.target === 'self'))) { this.say(`${target.name} đã cướp hiệu ứng chiêu thức của đối thủ!`); realTarget = target; opts._snatched = true; }
@@ -1566,7 +1566,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
         if (r) { if (typeof r === 'string') this.say(r); else if (r.handled && shared) shared.anyHit = true; this.checkItemTrigger(user, 'pp'); return; }
       }
       let interaction = realTarget !== user ? abilityMoveInteraction(user, realTarget, move) : null;
-    // 千箭齐发 / 千波激荡可以打中飘浮特性
+    
     if (interaction && interaction.kind === 'immune' && move.type === 'Ground' && ignoresImmunity(move, 'Ground')
       && ['Lơ Lửng', 'Nuốt Đất'].includes(interaction.label)) interaction = null;
       if (interaction) {
@@ -1658,7 +1658,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
             if (move.drain && !user.fainted && user.hp > 0) this.heal(user, Math.max(1, Math.ceil(dealt * move.drain[0] / move.drain[1])), 'hút hồi HP');
           }
         } else if (realTarget !== user && specialDamageInfo(user, realTarget, move)) {
-          // v1.3.5：固定伤害 / 特殊威力 / 一击必杀
+          
           const sp = specialDamageInfo(user, realTarget, move, this.rng());
           if (sp && sp.label) this.say(sp.label);
           const probe = sp && sp.counterHit ? { eff: 1 } : estimateDamage(user, realTarget, { ...move, basePower: sp.basePower || 1, type: sp.type || move.type }, 1);
@@ -1708,9 +1708,9 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
         this.heal(recipient, Math.floor(recipient.maxHp * move.heal[0] / move.heal[1]), 'hồi phục HP');
       }
       if (firstAction) { if (user.volatile?.destinybond && baseMove.id !== 'destinybond') delete user.volatile.destinybond; user._lastMoveId = baseMove.id; user._lastMoveType = baseMove.type; this._lastExecutedMove = baseMove.id; }
-      // 自我替换：伏特替换 / 急速折返 / 快速折返 / 抛下狠话 / 接力棒 …
+      
       if (lastTarget && moveHit && move.selfSwitch && !user.fainted && user.hp > 0 && this.winner === null) shared.selfSwitch = move;
-      // 强制替换：吼叫 / 吹飞 / 龙尾 / 巴投
+      
       if (lastTarget && moveHit && move.forceSwitch && !realTarget.fainted && realTarget.hp > 0 && this.winner === null && this.outcome !== 'escaped') shared.forceSwitch = { target: realTarget, move };
       if (lastTarget) this.checkItemTrigger(user, 'pp');
     }
@@ -1720,7 +1720,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       // For a reflected gender-dependent move the reflector is the effective
       // source; the actual recipient can be the original user.
       const effectSource=context._reflectedBy&&['attract','captivate'].includes(move.id)?context._reflectedBy:user;
-      // v1.3.54：戏法防守 —— 对手的变化招式无效（不影响自己一方的自我招式与场地类）
+      
       if (eff === move && move.category === 'Status' && target && target._side !== effectSource._side
         && !move.sideCondition && !move.pseudoWeather && (this.field.sides[this.sideOf(target)]?.craftyshield > 0)) {
         this.say(`Phe của ${target.name} đang được Crafty Shield bảo vệ!`); return;
@@ -1784,7 +1784,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
           this.say('Các bẫy trên sân đã được quét sạch!');
           this.changeStages(user, { atk: 1, spe: 1 }, user);
         }
-        // v1.3.5：几个常见的变化招式
+        
         if (move.id === 'rest') {
           if (user.hp >= user.maxHp) this.say('Nhưng thất bại! (HP đã đầy)');
           else if (statusImmunityReason(user, 'slp', this)) this.say(`${user.name} không thể ngủ, nhưng thất bại!`);
@@ -1799,13 +1799,13 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
           else { user.volatile.critBoost = 2; this.say(`${user.name} tập trung tinh thần (dễ đánh chí mạng hơn)!`); }
         }
         if (move.id === 'splash') this.say('Nhưng chẳng có chuyện gì xảy ra cả!');
-        // —— v1.3.55：B 组 + C 组 ——
-        // 反制类
+        
+        
         if (move.id === 'snatch') { user.volatile.snatch = true; this.say(`${user.name} chuẩn bị cướp chiêu (Snatch)!`); }
         if (move.id === 'magiccoat') { user.volatile.magiccoat = true; this.say(`${user.name} bao phủ lớp màng Magic Coat!`); }
         if (move.id === 'imprison') { user.volatile.imprison = true; this.say(`${user.name} phong ấn các chiêu trùng với mình của đối thủ!`); }
         if (move.id === 'grudge') { user.volatile.grudge = true; this.say(`${user.name} âm thầm nuôi ý định Grudge!`); }
-        // 复制/交换类
+        
         if (move.id === 'psychup') { user.stages = { ...target.stages }; this.say(`${user.name} sao chép các biến đổi chỉ số của ${target.name} bằng Psych Up!`); }
         if (move.id === 'topsyturvy') { for (const k of Object.keys(target.stages)) target.stages[k] = -target.stages[k]; this.say(`Các biến đổi chỉ số của ${target.name} bị đảo ngược!`); }
         if (move.id === 'psychoshift') {
@@ -1822,7 +1822,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
         if (move.id === 'powerswap') { [user.stages.atk, target.stages.atk] = [target.stages.atk, user.stages.atk]; [user.stages.spa, target.stages.spa] = [target.stages.spa, user.stages.spa]; this.say(`${user.name} và ${target.name} hoán đổi biến đổi Tấn công và Công ĐB!`); }
         if (move.id === 'guardswap') { [user.stages.def, target.stages.def] = [target.stages.def, user.stages.def]; [user.stages.spd, target.stages.spd] = [target.stages.spd, user.stages.spd]; this.say(`${user.name} và ${target.name} hoán đổi biến đổi Phòng thủ và Thủ ĐB!`); }
         if (move.id === 'heartswap') { const us = { ...user.stages }; user.stages = { ...target.stages }; target.stages = us; this.say(`${user.name} và ${target.name} đã hoán đổi toàn bộ biến đổi chỉ số!`); }
-        // 特性类
+        
         const _bkA = q => { if (!q._abilityBackup) q._abilityBackup = q.ability; };
         if (move.id === 'roleplay') { _bkA(user); user.ability = abilityId(target); this.say(`${user.name} đã sao chép Đặc tính của ${target.name}!`); }
         if (move.id === 'skillswap') { _bkA(user); _bkA(target); const a1 = user.ability, a2 = target.ability; user.ability = normId(a2); target.ability = normId(a1); this.say(`${user.name} và ${target.name} đã hoán đổi Đặc tính!`); }
@@ -1831,7 +1831,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
         if (move.id === 'worryseed') { _bkA(target); target.ability = 'insomnia'; this.say(`Đặc tính của ${target.name} biến thành Insomnia!`); }
         if (move.id === 'gastroacid') { target._abilitySuppressed = true; this.say(`Đặc tính của ${target.name} bị Gastro Acid vô hiệu hóa!`); }
         if (move.id === 'doodle') { _bkA(user); const ta = abilityId(target); user.ability = ta; for (const i of this.activeSlots[this.sideOf(user)]) { const a2 = this.teams[this.sideOf(user)][i]; if (a2 && a2 !== user) { _bkA(a2); a2.ability = ta; } } this.say(`${user.name} sao chép Đặc tính của ${target.name} cho bản thân và đồng đội!`); }
-        // 变身
+        
         if (move.id === 'transform') {
           if (user._transformed) this.say('Nhưng thất bại! (Đã biến thân rồi)');
           else {
@@ -1842,7 +1842,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
             this.say(`${user.name} đã biến thân thành ${target.name}!`);
           }
         }
-        // 模仿 / 写生
+        
         if (move.id === 'mimic' || move.id === 'sketch') {
           const lastId = target._lastMoveId;
           if (!lastId || !MOVES[lastId] || (move.id === 'mimic' && ['sketch', 'mimic', 'struggle'].includes(lastId))) this.say('Nhưng thất bại!');
@@ -1852,19 +1852,19 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
             else this.say('Nhưng thất bại!');
           }
         }
-        // 道具类
+        
         if (move.id === 'bestow') { if (!user.item || target.item) this.say('Nhưng thất bại!'); else { const it2 = user.item; user.item = null; target.item = it2; user._itemTransferOccurred = target._itemTransferOccurred = true; this.say(`${user.name} đã tặng vật phẩm cho ${target.name}!`); } }
         if (move.id === 'recycle') { if (user.item || !user._lastConsumed) this.say('Nhưng thất bại!'); else { user.item = user._lastConsumed; this.say(`${user.name} đã thu hồi ${user.item}!`); } }
         if (move.id === 'embargo') { target.volatile.embargo = true; this.say(`${target.name} bị Embargo, không thể dùng vật phẩm!`); }
         if (move.id === 'corrosivegas') { if (!target.item || target._side === user._side) this.say('Nhưng thất bại!'); else { const it2 = target.item; target.item = null; this.say(`Vật phẩm của ${target.name} bị Corrosive Gas làm tan chảy!`); } }
-        // 吞下（喷出的伤害在可变威力里算）
+        
         if (move.id === 'swallow') {
           const n2 = user.volatile.stockpile || 0;
           if (n2 <= 0) this.say('Nhưng thất bại!');
           else { const frac = [0, 1 / 4, 1 / 2, 1][n2] || 1; this.heal(user, Math.floor(user.maxHp * frac), 'nuốt năng lượng tích trữ để hồi HP'); delete user.volatile.stockpile; }
         }
         if (move.id === 'spitup') delete user.volatile.stockpile;
-        // 投掷的道具效果 / 自然之恩消耗树果
+        
         if (move.id === 'fling' && user.item) {
           const it2 = this.consumeItem(user);
           if (it2 === 'toxicorb') this.tryStatus(target, 'tox', user, { fromStatusMove: false });
@@ -1872,7 +1872,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
           else if (it2 === 'lightball') this.tryStatus(target, 'par', user, { fromStatusMove: false });
         }
         if (move.id === 'naturalgift' && user.item && itemId(user).endsWith('berry')) this.consumeItem(user);
-        // 位置交换
+        
         if (move.id === 'allyswitch') {
           if (this.double && this.activeSlots[this.sideOf(user)].length === 2) {
             const sl = this.activeSlots[this.sideOf(user)];
@@ -1880,10 +1880,10 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
             this.say(`${user.name} đã đổi vị trí với đồng đội!`);
           } else this.say('Nhưng thất bại!');
         }
-        // 号令 / 请客（简化：号令=目标本回合末自动重复上一招；请客=目标下一回合优先行动）
+        
         if (move.id === 'instruct') { if (target._lastMoveId && MOVES[target._lastMoveId] && target._lastMoveId !== 'instruct') { target.volatile.instructMove = target._lastMoveId; this.say(`${target.name} nhận hiệu lệnh, sẽ lặp lại chiêu ${MOVES[target._lastMoveId].name}!`); } else this.say('Nhưng thất bại!'); }
         if (move.id === 'afteryou') { target.volatile.afteryou = true; this.say(`${target.name} được After You nhường lượt, sẽ hành động trước ở lượt tới!`); }
-        // —— v1.3.54：A 组 51 招 ——
+        
         if (move.id === 'leechseed') {
           if (target.types.includes('Grass')) this.say(`Không có tác dụng lên ${target.name}...`);
           else if (target.volatile?.leechseed) this.say(`${target.name} đã bị gieo hạt sẵn rồi!`);
@@ -2010,7 +2010,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
             this.requestSelfSwitch(user, move);
           }
         }
-        // —— 回复类（按天气调整）——
+        
         if (['synthesis', 'moonlight', 'morningsun', 'shoreup'].includes(move.id)) {
           let frac = 0.5;
           if (this.weather === 'sun') frac = 2 / 3;
@@ -2018,7 +2018,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
           if (move.id === 'shoreup' && this.weather === 'sand') frac = 2 / 3;
           this.heal(user, Math.max(1, Math.floor(user.maxHp * frac)), 'hồi phục HP');
         }
-        // —— 解除异常状态 ——
+        
         if (['healbell', 'aromatherapy'].includes(move.id)) {
           const sd = this.sideOf(user);
           let cured = 0;
@@ -2029,7 +2029,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
           if (['psn', 'tox', 'par', 'brn'].includes(user.status)) { user.status = null; delete user.toxicCounter; this.say(`Trạng thái bất lợi của ${user.name} đã được chữa khỏi!`); }
           else this.say('Nhưng không có trạng thái nào cần chữa.');
         }
-        // —— 体力操作 ——
+        
         if (move.id === 'painsplit') {
           if (target && !target.fainted && target !== user) {
             const avg = Math.floor((user.hp + target.hp) / 2);
@@ -2054,7 +2054,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
           else { const k = pool[Math.floor(this.rng() * pool.length)]; this.changeStages(user, { [k]: 2 }, user); this.say(`${STAT_LABELS[k]} của ${user.name} tăng mạnh!`); }
         }
         if (move.id === 'wish') { user.volatile.wish = 2; this.say(`${user.name} đã gửi điều ước (Wish)!`); }
-        // —— 道具交换 ——
+        
         if (['trick', 'switcheroo'].includes(move.id)) {
           if (!target || target === user || target.fainted) this.say('Nhưng thất bại!');
           else { const a = user.item, b = target.item; user.item = b || null; target.item = a || null; user._itemTransferOccurred = target._itemTransferOccurred = true; this.say(`${move.name}: hai bên hoán đổi vật phẩm mang theo!`); }
@@ -2069,7 +2069,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if ((eff.volatileStatus === 'protect' || eff.volatileStatus === 'maxguard') && target === user) {
         user.volatile.protect = true; this.say(`${user.name} vào tư thế phòng thủ!`);
       }
-      // 守护系变体（王者盾牌 / 尖刺防守 / 碉堡 / 拦堵 / 线阱 / 火焰守护）
+      
       if (['kingsshield', 'spikyshield', 'banefulbunker', 'obstruct', 'silktrap', 'burningbulwark'].includes(eff.volatileStatus) && target === user) {
         user.volatile.protect = true;
         user.volatile[eff.volatileStatus] = true;
@@ -2228,12 +2228,12 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if (this.pendingSwitch === null && this.pendingSwitches.length) this.pendingSwitch = this.pendingSwitches.shift();
     }
     /** Player forced switch after a faint; in doubles the pending value is the active slot. */
-    /** 备用宝可梦（同侧、未倒下、不在场） */
+     
     benchOf(side) {
       const team = this.teams[side] || [];
       return team.map((p, i) => ({ p, i })).filter(x => !x.p.fainted && x.p.hp > 0 && !this.activeSlots[side].includes(x.i));
     }
-    /** 自我替换（伏特替换等）：我方交给 UI 选择，敌方自动换人 */
+     
     requestSelfSwitch(user, move) {
       const side = this.sideOf(user);
       const bench = this.benchOf(side);
@@ -2242,18 +2242,18 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if (side === 1) {
         const slot = Math.max(0, this.activeSlots[1].indexOf(this.teams[1].indexOf(user)));
         const idx = this.bestSwitch(1, slot);
-        if (idx >= 0) this.doSwitch(1, idx, { forced: true, slot });   // doSwitch 自带“换上”日志
+        if (idx >= 0) this.doSwitch(1, idx, { forced: true, slot });   
         return;
       }
       const slot = this.activeSlots[0].indexOf(this.teams[0].indexOf(user));
       const s = slot >= 0 ? slot : 0;
       if (baton) this._batonPass = { side, slot: s, stages: { ...user.stages }, volatile: { ...user.volatile } };
       this.say(`Hiệu ứng của ${user.name} kích hoạt: hãy chọn Pokémon thay thế ra sân!`);
-      // 交给对战 UI（app.js 读到 pendingSwitch 会切成替换面板，选人后调用 forceSwitch）
+      
       if (this.pendingSwitch === null) this.pendingSwitch = s;
       else if (!this.pendingSwitches.includes(s)) this.pendingSwitches.push(s);
     }
-    /** 强制退场（吼叫 / 吹飞 / 龙尾 / 巴投） */
+     
     forceTargetOut(target, user = null, move = null) {
       const side = this.sideOf(target);
       const bench = this.benchOf(side);
@@ -2269,7 +2269,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       }
       if (side === 1) {
         if (this.encounterType === 'wild') {
-          // 野生对战被吼叫/吹飞赶走：直接结束战斗，不判胜利
+          
           this.outcome = 'escaped';
           this.escapeReason = 'forceSwitch';
           this.winner = 0;
@@ -2310,7 +2310,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
         const p = this.cur(side, slot);
         if (!p || p.fainted) continue;
         const ab = abilityId(p);
-        // —— 计时类持续效果 ——
+        
         for (const key of ['taunt', 'healblock', 'magnetrise', 'telekinesis', 'yawn']) {
           const v = p.volatile?.[key];
           if (v == null) continue;
@@ -2363,7 +2363,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
         if (!p.fainted && !p.status && itemId(p) === 'flameorb') this.tryStatus(p, 'brn', p, { fromStatusMove: false });
         if (!p.fainted && !p.status && itemId(p) === 'toxicorb') this.tryStatus(p, 'tox', p, { fromStatusMove: false });
         this.checkItemTrigger(p, 'end');
-        // —— v1.3.54：持续类效果 ——
+        
         if (!p.fainted && p.volatile?.leechseed) {
           const src = p.volatile.leechseed;
           if (!src.fainted && src.hp > 0) { const d2 = Math.max(1, Math.floor(p.maxHp / 8)); const taken = this.applyDamage(p, d2, `HP của ${p.name} bị Leech Seed hút mất!`); this.heal(src, taken, ''); }
@@ -2387,7 +2387,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
       if (this.field.gravity > 0) this.field.gravity--;
       if (this.field.magicRoom > 0 && --this.field.magicRoom === 0) this.say('Hiệu ứng Magic Room đã biến mất.');
       if (this.field.wonderRoom > 0 && --this.field.wonderRoom === 0) this.say('Hiệu ứng Wonder Room đã biến mất.');
-      // v1.3.54：玩水/玩泥巴/等离子浴/妖精之锁 倒计时
+      
       if (this.field.pseudoWeather) for (const k of Object.keys(this.field.pseudoWeather)) {
         if (this.field.pseudoWeather[k] > 0 && --this.field.pseudoWeather[k] === 0) {
           delete this.field.pseudoWeather[k];
@@ -2422,7 +2422,7 @@ p.stats = calcStats(form, p.level, { ivs: p.ivs, evs: p.evs, nature: p.nature })
         if (down[0] || down[1]) {
           this.pendingSwitch = null; this.pendingSwitches = [];
           if (down[0] && down[1]) {
-            // 原文没有给出双方同一结算步骤同时倒下的裁决：不替裁判决定胜负。
+            
             this.winner = 2; this.outcome = 'draw';
             this.say('Cả hai bên cùng có Pokémon gục ngã trong cùng bước; luật gốc chưa quy định phán quyết đồng gục, vui lòng tự phân định.');
           } else if (down[1]) {

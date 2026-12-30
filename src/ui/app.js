@@ -130,7 +130,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   const BATTLE_BGM_VOLUME_KEY = 'pkmKantoBattleBgmVolume';
   const BATTLE_BGM_MAX_GAIN = 0.38;
   const readBattleBgmVolume = () => { try { const n = Number(localStorage.getItem(BATTLE_BGM_VOLUME_KEY)); return localStorage.getItem(BATTLE_BGM_VOLUME_KEY) == null || !Number.isFinite(n) ? 50 : Math.max(0, Math.min(100, n)); } catch (_) { return 50; } };
-  // 局内不再提供音量调节：固定 50%（原音轨的 19%）。
+  
   let battleMusicLevel = 0.5, battleMusicVolume = battleMusicLevel * BATTLE_BGM_MAX_GAIN, battleMusicRamp = 0;
   let battleMusicAudio = null, battleMusicPlaying = false, battleMusicTrack = null, battleMusicQueue = [], battleMusicLast = '';
   function rampBattleMusicVolume(target, duration = 130) {
@@ -183,7 +183,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       button.title = `Trình duyệt không thể tự phát: ${track.name}; bấm để thử lại`; button.setAttribute('aria-label', 'Thử phát lại nhạc chiến đấu'); retryBattleMusicOnGesture();
     }
   }
-  // 默认开启：浏览器拦截自动播放时，在下一次点击／触摸时自动重试。
+  
   function retryBattleMusicOnGesture() { document.addEventListener('pointerdown', () => { if (!battleMusicPlaying && battle && battle.winner === null) void startBattleMusic(); }, { once: true, capture: true }); }
   async function startBattleMusic() {
     if (battleMusicPlaying || !battleMusicAudio) return;
@@ -214,8 +214,8 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   initBattleMusic();
   const normId = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   let battle = null, moveCache = {}, selectedMechanic = null, animating = false, selectedAnime = null;
-  // ---- 动漫指挥（anime-command-v2）：开关在技能栏最上方；选择记在本浏览器，下一场自动沿用上一场的模式。
-  // 规则仍由 Showdown 内核结算；对手只有馆主及以上档位会下指令，野生宝可梦永远不会。
+  
+  
   const ANIME_KEY = 'pkm-anime-mode-v1';
   const animeLocal = () => { try { return localStorage.getItem(ANIME_KEY) === '1'; } catch (_) { return false; } };
   const animeHasPref = () => { try { return localStorage.getItem(ANIME_KEY) !== null; } catch (_) { return false; } };
@@ -245,7 +245,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   function renderAnimeBar() {
     const strip = $('anime-strip'), bar = $('anime-bar'), chk = $('chk-anime'), foeTag = $('anime-foe'); if (!strip || !bar || !chk) return;
     const AM = window.AnimeMode, A = battle?.anime;
-    const show = !!battle && !!AM && menuView === 'fight' && battle.winner === null && !battle.double; // 双打不支持，直接不显示
+    const show = !!battle && !!AM && menuView === 'fight' && battle.winner === null && !battle.double; 
     strip.hidden = !show;
     if (!show) { if (!A || menuView === 'fight') selectedAnime = null; return; }
     const blocked = battle.double ? 'Đấu đôi không hỗ trợ Chỉ Huy Anime' : animeScene?.forcedOff ? 'Cốt truyện trận này tắt Chỉ Huy Anime' : '';
@@ -277,7 +277,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     if (foeTag) { foeTag.hidden = false; foeTag.title = foeInfo; foeTag.className = 'anime-foe' + (A.foeCmd ? '' : ' none');
       foeTag.innerHTML = A.foeCmd ? `<span class="af-lb">${foeLabel}</span>${pips(A.spirit[1], true)}` : `<span class="af-lb">${battle.encounterType === 'wild' ? 'Hoang dã · Không lệnh' : 'Đối thủ không lệnh'}</span>`; }
   }
-  // 野生战斗"逃离"的不同原因：玩偶 / 野生宝可梦瞬间移动逃走 / 被吼叫·吹飞赶走
+  
   function escapeTitle() {
     const r = battle?.escapeReason;
     return r === 'wildFled' ? 'Pokémon hoang dã đã bỏ chạy' : r === 'forceSwitch' ? 'Pokémon hoang dã đã bị đuổi đi' : r === 'blownAway' ? 'Bị thổi bay khỏi trận đấu' : 'Đã thoát khỏi trận gặp gỡ hoang dã';
@@ -291,16 +291,16 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   let menuView = 'home', commandMessage = '', encounterId = '', collectionLimit = 48, announcedBattle = null;
   let worldStorage = null; try { worldStorage = window.localStorage; } catch (_) {}
   let worldStore = new PKMWorldSave.Store(new URLSearchParams(location.search).has('fxpreview') ? memoryStorage() : worldStorage);
-  // v1.3.2: 外置桥接（SillyTavern 角色卡）嵌入模式：?embed=1
+  
   const EMBED = new URLSearchParams(location.search).has('embed');
   if (EMBED) document.documentElement.classList.add('embed');
   let practiceReturnStore=null;
   let dataReady = false, pendingHostConfig = null, hostTag = null, hostMode = false;
   const APP_VERSION = '20261116-ps-move-scripts-v1';
   const hostVersions = () => ({commandVersion:window.PKMBattle?.commandVersion===COMMAND_BUILD?COMMAND_BUILD:'',fieldInteractionVersion:window.PKMBattle?.fieldInteractionVersion===window.PKMFieldEnvironment?.version&&window.PKMFieldFX?.version===window.PKMFieldEnvironment?.version?window.PKMFieldEnvironment?.version:'',aiVersion:window.PKMBattle?.aiVersion===AI_BUILD?AI_BUILD:'',tierWiringVersion:TIER_WIRING_BUILD,replacementVersion:window.PKMBattle?.replacementVersion===REPLACEMENT_BUILD?REPLACEMENT_BUILD:'',testUiVersion:AI_TEST_UI_BUILD,officialNamesVersion:OFFICIAL_NAMES.version,opponentTrainingVersion:OPPONENT_TRAINING.version,featureVersion:'seven-tier-v71',aiRuntime:'browser-worker-wasm',mobileScrollVersion:battleTouchScroll.version===getComputedStyle(document.documentElement).getPropertyValue('--pkm-mobile-scroll-version').trim()?battleTouchScroll.version:'',flinchPatchVersion:window.PKMBattle?.flinchPatchVersion||'',rulesPatchVersion:window.PKMBattle?.rulesPatchVersion||'',showdownCommit:window.PKMBattle?.rulesEngine?.commit||'',showdownReady:window.PKMBattle?.rulesEngine?.ready===true,version:APP_VERSION,engineVersion:window.PKMBattle?.version||'',moveScriptsVersion:window.PKMMoveScripts?.VERSION||'',lifecycleVersion:window.PKMMoveLifecycle?.version||'',selectionVersion:window.PKMTeamSelection?.version||'',normalAbilityVersion:window.PKMNormalAbility?.version||'',gearVersion:window.PKMGearResolve?.version||'',gearDataVersion:window.PKMBattleGear?.fixVersion||'',genderVersion:window.PKMGender?.version||''});
-  let formatTag = '', formatRule = ''; // v1.3.8：角色卡发来的赛制（例：3v3、3只 vs 1只），显示在行动菜单的标签上
-  let typeLabel = ''; // v1.3.9：角色卡发来的对战类型（道馆战 / 训练家对战 / 劲敌对战 / 火箭队……），标签第一段
-  // 宿主模式：球袋来自角色卡变量（MVU），只存在本页内存里，不读写本机存档。
+  let formatTag = '', formatRule = ''; 
+  let typeLabel = ''; 
+  
   function memoryStorage() { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); } }; }
   function useHostStore(balls) {
     const store = new PKMWorldSave.Store(memoryStorage());
@@ -319,7 +319,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   let SPRITE_FEET = {};
   let SPRITE_FEETX = {};
   let SPRITE_BODY = {};
-  let SPRITE_MOUTH = {}; // v0.9.5: 嘴部锚点（离线测量，tools/measure-mouth-anchors.py）
+  let SPRITE_MOUTH = {}; 
   let textPairs = [], speciesZhToId = {}, textMap = new Map(), textRegex = null;
   const zhType = t => ZH.types?.[t] || PKMMechanics.TYPE_ZH[t] || t || 'Không hệ';
   const zhCat = c => ZH.categories?.[c] || ({ Physical: 'Vật Lý', Special: 'Đặc Biệt', Status: 'Biến Hóa' }[c] || c || 'Biến Hóa');
@@ -431,14 +431,14 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     img.parentElement?.classList.toggle('is-dynamax', !!p.dynamaxed);
     img.parentElement?.classList.toggle('is-mega', !!p.isMega);
   }
-  // 元素相对祖先的布局位置（沿 offsetParent 链累加），忽略所有 CSS transform / 动画。
+  
   function layoutOffsetWithin(el, ancestor) {
     let left = 0, top = 0, node = el;
     while (node && node !== ancestor) {
       left += node.offsetLeft; top += node.offsetTop;
       const parent = node.offsetParent;
       if (!parent || (parent !== ancestor && !ancestor.contains(parent))) {
-        // 场地不在 offsetParent 链上：退回到矩形差（极少见）
+        
         const a = ancestor.getBoundingClientRect(), r = el.getBoundingClientRect();
         return { left: r.left - a.left, top: r.top - a.top };
       }
@@ -471,8 +471,8 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     let permanentScale=giant?(img._spriteState.dynamaxForm==='gmax'?1.55:1.4):(img._spriteState?.isMega?1.07:1),shiftX=0,shiftY=0;
     const arena=box.closest('.arena');
     if(giant&&arena){
-      // 必须用布局坐标：极巨化过场时 PS 动画/入场动画会给精灵框加 transform（缩放到 0 再弹出），
-      // getBoundingClientRect 读到的是变形中的位置，算出的位移会把宝可梦整只推出场地。
+      
+      
       const bo=layoutOffsetWithin(box,arena),arW=arena.offsetWidth,arH=arena.offsetHeight,pivot=geometry.originY/100*img.clientHeight;
       const floor=bo.top+box.clientHeight-27,below=img.clientHeight-pivot;
       permanentScale=Math.min(permanentScale,(arH-36)/img.clientHeight,(arW-28)/img.clientWidth);
@@ -494,10 +494,10 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     box.style.setProperty('--aura-height', `${(img.clientHeight*permanentScale*1.05).toFixed(2)}px`);
     box.style.setProperty('--giant-height',`${(img.clientHeight*permanentScale*.92).toFixed(2)}px`);
   }
-  // v1.3.72 极巨化位置：巨大化时的落地/防出界位移是按“精灵框在场地里的位置”算的。
-  // 以前只监听精灵图本身的尺寸；切换招式菜单、名字换成“超极巨化××”、横竖屏或宿主窗口变化时，
-  // 场地高度和精灵框位置变了，精灵图却没变，旧位移被沿用，宝可梦就被推到场地外面。
-  // 现在场地、精灵框、窗口任何一个尺寸变化，都在下一帧把所有精灵重新对齐。
+  
+  
+  
+  
   let spriteRealignFrame = 0;
   function realignAllSprites() {
     if (spriteRealignFrame) return;
@@ -586,7 +586,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   }
   const hpClass = ratio => ratio <= 0.2 ? 'hpfill crit' : ratio <= 0.5 ? 'hpfill low' : 'hpfill';
 
-  /* ---------- 战斗动画表现 ---------- */
+   
   function snapPokemon(p) {
     p=appearancePokemon(p);
     return p ? {
@@ -703,7 +703,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     box.appendChild(fx);
     setTimeout(() => fx.remove(), ttl);
   }
-  // v0.9.5: 命中闪光落在目标的身体锚点上（而不是精灵框的固定位置），与远程特效的终点一致
+  
   function addImpact(side, ttl = 650) {
     const box = spriteEl(side);
     if (!box) return;
@@ -813,7 +813,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     img.addEventListener('load', () => groundAlign(img, url), { once: true });
     setTimeout(() => { img.onerror = originalOnError; }, 500);
   }
-  // 与参考卡相同的思路（自研实现）：同一张精灵图上 剪影 → 白光爆发时换图 → 冷却发光
+  
   async function runTransformPhases(side, kind, opts = {}) {
     const box = spriteEl(side);
     const img = box?.querySelector('img');
@@ -861,7 +861,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       img.classList.add('state-tera');
     }
   }
-  // Ｚ招式蓄势（自研表现）：精灵金色辉光颤动蓄满 + 身后光柱升起 + 脚下光环扩散 + 金色火花上升
+  
   function playMechanicCharge(side, type) {
     const box = spriteEl(side);
     if (!box) return;
@@ -898,7 +898,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     showBanner('CHIÊU Z!', 'fx-z-banner');
   }
   function showBeam(fromSide, type = 'Normal', big = false, points = null) {
-    // v0.9.5: 光束从攻击方的嘴部（或身体）射向对方身体，而不是精灵框中心连线
+    
     const from = points?.from || spritePoint(fromSide, fxOriginKind({ type }));
     const to = points?.to || spritePoint(fromSide === 0 ? 1 : 0, 'body');
     if (!from || !to) return;
@@ -908,13 +908,13 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     const beam = document.createElement('div');
     beam.className = `fx-beam type-${String(type || 'Normal').toLowerCase()}${big ? ' fx-beam-big' : ''}`;
     beam.style.left = `${x1}px`;
-    beam.style.top = `${y1 - (big ? 9.5 : 5)}px`; // 光束厚度的一半，让光束中心线正好穿过嘴部
+    beam.style.top = `${y1 - (big ? 9.5 : 5)}px`; 
     beam.style.width = `${Math.hypot(dx, dy)}px`;
     beam.style.transform = `rotate(${Math.atan2(dy, dx) * 180 / Math.PI}deg)`;
     arena.appendChild(beam);
     setTimeout(() => beam.remove(), big ? 900 : 680);
   }
-  /* ---------- 招式特效：按属性生成不同的弹道/命中表现（自研粒子） ---------- */
+   
   const TYPE_FX = {
     Fire: { travel: 'flame', shape: '', colors: ['#fff3a6', '#fb923c', '#dc2626'] },
     Water: { travel: 'stream', shape: 'bubble', colors: ['#e0f2fe', '#0ea5e9', '#1d4ed8'] },
@@ -937,10 +937,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     Stellar: { travel: 'proj', shape: 'star', colors: ['#fef08a', '#f472b6', '#0284c7'] },
   };
   const fxRand = (a, b) => a + Math.random() * (b - a);
-  /* v0.9.5: 技能特效的起点/终点取自精灵本体上的锚点，而不是精灵框（345×320 网格格子）的中心。
-     - 'mouth'：嘴部锚点（离线用 tools/measure-mouth-anchors.py 测量，写入 sprite-map.json 的 frontMouth/backMouth）
-     - 'body' ：身体核心锚点（与捕捉/机制图标共用的 frontBody/backBody）
-     锚点是 GIF 画布的比例坐标，PKMSpriteAnchor.project 会把 object-fit 留白、缩放、位移和 --flip 一并算进去。 */
+   
   const MOUTH_TYPES = new Set(['Fire', 'Water', 'Ice', 'Dragon', 'Normal', 'Poison', 'Steel']);
   const fxOriginKind = move => (MOUTH_TYPES.has(move?.type) ? 'mouth' : 'body');
   const isBackSpriteUrl = url => /-back\//.test(String(url || ''));
@@ -948,7 +945,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     const body = SPRITE_BODY[url] || [.5, .5];
     if (kind !== 'mouth') return body;
     if (Array.isArray(SPRITE_MOUTH[url])) return SPRITE_MOUTH[url];
-    // 未测量的图：头部通常在身体核心的斜上方、朝向对手的一侧
+    
     const back = isBackSpriteUrl(url);
     return [Math.max(0, Math.min(1, body[0] + (back ? .2 : -.15))), Math.max(0, body[1] - .25)];
   }
@@ -1000,7 +997,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     const cfg = TYPE_FX[move.type] || TYPE_FX.Normal;
     const targetSelf = /self|ally|field/.test(move.target || '') || move.target === 'all';
     const foeSide = fromSide === 0 ? 1 : 0;
-    // 远程特效从嘴部（火/水/冰/龙/一般/毒/钢）或身体（其余属性）发出，终点是目标的身体核心
+    
     const from = spritePoint(fromSide, fxOriginKind(move)), to = spritePoint(targetSelf ? fromSide : foeSide, 'body');
     if (!from || !to) return;
     const arena = from.arena;
@@ -1098,7 +1095,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     img.style.setProperty('--mech', FX_TYPE_COLORS[type] || '#facc15');
     addClassTemp(img, 'fx-cast', 540);
   }
-  // 退场：精灵闪烁着沉降消失（参考角色卡的节奏，自研实现），随后保持隐藏直到被换下
+  
   function playRecall(side, slot = 0) {
     const img = spriteEl(side, slot)?.querySelector('img');
     if (!img) return;
@@ -1107,7 +1104,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     img.classList.add('fx-blip');
     setTimeout(() => { img.classList.remove('fx-blip'); img.classList.add('fx-gone'); }, 730);
   }
-  // 登场：我方自下而上弹簧升起、敌方自上而下坠落站稳（参考角色卡的节奏，自研实现）
+  
   function playSendOut(side, slot = 0) {
     const img = spriteEl(side, slot)?.querySelector('img');
     if (!img) return;
@@ -1171,7 +1168,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     const beforeActive = side => before.teams[side]?.[before.active[side]];
     const afterActive = side => afterSnap.teams[side]?.[afterSnap.active[side]];
     let delay = 40;
-    // 变身處理：先在第一幀繪製前把精靈切回舊形態剪影，避免新形態先閃現出來
+    
     // The engine resolves end-of-turn expiry before animation playback. Keep the
     // previous giant form through its final attack; restore only after all FX.
     const expiringGiants = [];
@@ -1218,8 +1215,8 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       }
       if (before.active[side] !== afterSnap.active[side]) {
         const at = delay + 60;
-        // 被击败后自动换上的：先把倒下的旧精灵切回来播回收，再送出新精灵
-        const oldMon = afterSnap.teams[side]?.[before.active[side]]; // 回合后同一只的状态（是否刚被击败）
+        
+        const oldMon = afterSnap.teams[side]?.[before.active[side]]; 
         const img0 = spriteEl(side)?.querySelector('img');
         if (oldMon?.fainted && chosen?.kind !== 'switch' && img0) {
           const newUrl = img0.currentSrc || img0.src;
@@ -1366,7 +1363,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     $('action-card').setAttribute('aria-busy', String(animating));
     renderAnimeBar();
   }
-  // ---------- 胜利与结算界面（settle-v3）：只读战斗结果，不改任何战斗状态 ----------
+  
   let lastLaunch = 'start';
   for (const [id, kind] of [['btn-start','start'],['league-start','league'],['btn-wild','wild'],['btn-next-wild','wild']]) $(id)?.addEventListener('click', () => { lastLaunch = kind; }, true);
   function settleSprite(p) {
@@ -1391,8 +1388,8 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     requestAnimationFrame(tick);
   }
 
-  // ---------- settle-v3：经验值／努力值增加动画 ----------
-  // 角色卡模式显示角色卡真实写入存档的数值（PKM_BATTLE_REWARDS）；独立网页模式按同一公式本地预览，不写入任何数据。
+  
+  
   window.addEventListener('message', ev => {
     const d = ev.data || {};
     if (d.type !== 'PKM_BATTLE_REWARDS' || !d.payload || !battle || (hostTag && d.hostTag !== hostTag)) return;
@@ -1412,7 +1409,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       view.estimated = hostMode; b._rewardsLocal = view;
       renderSettleRewards(el, b, view);
     }).catch(e => console.warn('[settle rewards]', e));
-    // 角色卡模式：等待角色卡回传真实结果；旧版角色卡不回传时 8 秒后改用估算。
+    
     if (hostMode) setTimeout(() => { if (!b._rewards && el.isConnected) local(); }, 8000);
     else setTimeout(local, 1350);
   }
@@ -1441,9 +1438,9 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       const ev = evs.find(e => String(e.slot) === String(x.slot));
       settleGainRow(row, x, ev, animate, 250 + k * 140);
     });
-    // 有努力值但没有经验记录（满级）的成员
+    
     for (const e of evs) if (!xs.some(x => String(x.slot) === String(e.slot))) { const row = rows.get(String(e.slot)); if (row) settleGainRow(row, null, e, animate, 250); }
-    // 未上场但在队伍里的伙伴（角色卡模式：队伍全员获得经验）
+    
     el.querySelector('.settle-bench')?.remove();
     if (extra.length) {
       const bench = mk('div', 'settle-bench'); bench.append(mk('span', 'settle-foes-label', 'Các thành viên khác trong đội'));
@@ -1575,7 +1572,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     el.querySelector('.settle-sub').textContent = sub;
     el.querySelectorAll('.settle-confetti i').forEach((c, k) => { const r = Math.random; c.style.cssText = `--x:${(r() * 100).toFixed(1)}%;--delay:${(r() * 1.6).toFixed(2)}s;--dur:${(2.6 + r() * 2.2).toFixed(2)}s;--rot:${Math.round(r() * 720 - 360)}deg;--c:${['#ffd166','#ff6b9a','#5ee7df','#a78bfa','#fff3b0','#7ae582'][k % 6]};--w:${6 + Math.round(r() * 6)}px`; });
     el.querySelector('.settle-chip-tag').textContent = [typeLabel || (isWild ? 'Gặp Hoang Dã' : 'Đấu Huấn Luyện Viên'), tierTag].filter(Boolean).join(' · ');
-    // 统计卡片
+    
     const stats = el.querySelector('.settle-stats');
     const S = sum?.side?.[0], T = sum?.side?.[1];
     const chips = [['Hạ gục', sum ? sum.fainted[1] : 0, ''], ['Sát thương gây ra', S?.dealt || 0, ''], ['Chí mạng', S?.crits || 0, ''], ['Khắc hệ', S?.se || 0, ''], ['Sát thương chịu', T ? (sum.side[0].taken) : 0, '']];
@@ -1586,7 +1583,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       c.append(row, l); stats.appendChild(c); setTimeout(() => countUp(n, sum?.exact || k === 'Hạ gục' ? v : 0), 700);
       if (!sum?.exact && k !== 'Hạ gục') n.textContent = '—';
     }
-    // 我方队伍
+    
     const team = el.querySelector('.settle-team');
     b.teams[0].forEach((p, i) => {
       const m = sum?.mons?.[0]?.[i] || {}, ratio = p.maxHp ? Math.max(0, p.hp) / p.maxHp : 0, down = p.fainted || p.hp <= 0;
@@ -1607,11 +1604,11 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       const gainBox = document.createElement('div'); gainBox.className = 'settle-gain'; gainBox.hidden = true;
       row.append(settleSprite(p), info, nums, gainBox); team.appendChild(row);
     });
-    // 对手
+    
     const foes = el.querySelector('.settle-foes-row');
     b.teams[1].forEach(p => { const down = p.fainted || p.hp <= 0; const f = document.createElement('span'); f.className = 'settle-foe' + (down ? ' down' : ''); f.title = `${displayPokemonName(p)} Lv.${p.level}${down ? ' · Đã gục' : ''}`; f.appendChild(settleSprite(p)); foes.appendChild(f); });
     if (captured) { el.querySelector('.settle-foes').classList.add('caught'); const tag = document.createElement('b'); tag.className = 'settle-caught-name'; tag.textContent = `${displayPokemonName(foe)} Lv.${foe.level}`; foes.appendChild(tag); }
-    // 说明与按钮
+    
     const note = el.querySelector('.settle-note');
     note.textContent = hostMode ? (captured ? 'Kết quả thu phục đã gửi về thẻ nhân vật. ' : 'Kết quả trận đấu đã gửi về thẻ nhân vật, tiền thưởng và diễn biến do cốt truyện xử lý. ') + 'Bấm Quay lại hoặc Esc để tiếp tục.'
       : captured ? `${displayPokemonName(foe)} đã được đưa vào Kho PC${worldStore.error ? ' (chỉ lưu tạm, hãy xuất sao lưu)' : ''}.` : '';
@@ -1693,7 +1690,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       spec: battle.capture.spec, hpAtCapture: battle.capture.hpAtCapture, statusAtCapture: battle.capture.statusAtCapture } : null;
     // Commit before the async animation: reload/double-click cannot repeat the reward.
     worldStore.recordAttempt(battle.ballStock, record);
-    // 捕获结果已经确定，先通知宿主结算，再播放演出；避免玩家提前返回时丢失收服。
+    
     if (attempt.success) announceResult();
     for (const id of Object.keys(PKMCapture.BALLS)) {
       const count = document.querySelector(`[data-ball="${id}"] > b`);
@@ -1801,9 +1798,9 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     renderCollection();
   }
 
-  // v0.9.2: 战斗机制不再是招式栏里的按钮，而是挂在我方血条框左侧的"道具"——
-  // 超级进化石 / Ｚ晶石 / 极巨腕带 / 太晶珠。点一下装备（本回合出招时发动），再点一次取消。
-  // v0.9.3: 道具图标优先用 Pokémon Showdown 的 itemicons-sheet（与精灵图同一 CDN）；预加载失败则退回矢量图。
+  
+  
+  
   let psItemSheet = 'pending';
   function preloadItemSheet() {
     if (!globalThis.PKMMechanicItems || psItemSheet !== 'pending' || typeof Image === 'undefined') return;
@@ -1988,11 +1985,11 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       const mech = selectedMechanic;
       const useIt = () => chooseBattleAction({ kind: 'move', index: i, mechanic: mech });
       b.onclick = () => { if (Date.now() < suppressMoveClickUntil) return; useIt(); };
-      // v1.3.5：长按招式 / 点 ⓘ 查看详细说明
+      
       const ctxFn = () => ({ move: shown, base: m, user: me, foe: foeNow, mechanic: mech, name: displayMoveName(shown, m), foeName: foeNow ? displayPokemonName(foeNow) : '', usable: !b.disabled, onUse: useIt });
       moves.appendChild(moveCell(b, ctxFn));
     });
-    // v1.3.4：招式点数会跨战斗继承；全部用完时只能“挣扎”
+    
     if (!over && battle.pendingSwitch === null && actionLock && (actionLock.kind === 'recharge' || !me.moves.some(m => m.id === actionLock.id))) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'move-btn type-normal';
       b.dataset.forcedAction = actionLock.kind;
@@ -2114,7 +2111,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     act({ kind: 'double', actions: [doubleActions[0] || { kind: 'pass', slot: 0 }, doubleActions[1] || { kind: 'pass', slot: 1 }] });
   }
 
-  // ---------- v1.3.5：招式详细说明（长按招式 / 点 ⓘ / 右键） ----------
+  
   let suppressMoveClickUntil = 0;
   function damagePreviewsFor(c, selectedTarget = null) {
     if (!battle || !window.PKMDamagePreview || !c?.user || !c.base || battle.winner !== null || battle.pendingSwitch !== null) return [];
@@ -2188,7 +2185,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       sx = e.clientX; sy = e.clientY; cancel();
       timer = setTimeout(() => {
         timer = null;
-        // 手指 / 鼠标还按着：松开之前产生的点击（包括落在弹出卡片上的那一下）都忽略，松开后再保护 400ms
+        
         suppressMoveClickUntil = Date.now() + 60000;
         const release = () => { suppressMoveClickUntil = Date.now() + 400; document.removeEventListener('pointerup', release, true); document.removeEventListener('pointercancel', release, true); };
         document.addEventListener('pointerup', release, true); document.addEventListener('pointercancel', release, true);
@@ -2221,7 +2218,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     card.innerHTML = `<div class="mi-body">${PKMMoveInfo.html(info)}</div><div class="mi-actions">${c.usable && !animating ? '<button type="button" class="mi-use">Dùng chiêu này</button>' : ''}<button type="button" class="mi-close">Đóng</button></div>`;
     wrap.appendChild(card);
     wrap.addEventListener('click', e => {
-      if (Date.now() < suppressMoveClickUntil) return; // 长按松手时那一下点击不算
+      if (Date.now() < suppressMoveClickUntil) return; 
       if (e.target === wrap || e.target.closest('.mi-close')) { closeMoveInfo(); return; }
       if (e.target.closest('.mi-use')) { closeMoveInfo(); if (c.onUse) c.onUse(); }
     });
@@ -2233,12 +2230,12 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
   }
 
   function announceResult() {
-    // 战斗引擎已有最终胜负时立即提交；画面动画结束后重绘不会重复提交。
+    
     if (!battle || battle.winner === null || announcedBattle === battle) return;
     announcedBattle = battle;
     const payload = battle.result();
     payload.hostTag = hostTag;
-    // v1.3.74：把逐回合日志（与战斗画面显示的中文一致）交给角色卡，供正文详细描写战斗经过。
+    
     payload.log = (payload.log || []).map(line => translateText(line));
     payload.turnMarks = Array.isArray(payload.turnMarks) ? payload.turnMarks : [];
     const indiv = src => ({ nature: src.nature || '', ivs: { ...src.ivs }, stats: { ...(battle.persistentPokemon?.(src)?.stats || src.stats) } });
@@ -2306,7 +2303,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       }
       requestAnimationFrame(() => unlockAfterAnimations(before, chosen, logStart));
     };
-    // 玩家变身：先在当前精灵上播完变身动画，再结算回合（顺序与参考卡一致）
+    
     const meP = battle.cur(0);
     const willTransform = a.kind === 'move' && mech && mech !== 'z' && meP && meP.mechanic === mech
       && !battle.mechanicUsed[0][mech]
@@ -2325,7 +2322,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
         .catch(() => {})
         .finally(() => { finishTurn(); });
     } else if (a.kind === 'switch' && meP && !meP.fainted && battle.pendingSwitch === null) {
-      // 主动换人：先把当前宝可梦收回精灵球，再执行换人
+      
       animating = true;
       playRecall(0);
       setTimeout(() => { finishTurn(); }, 700);
@@ -2364,7 +2361,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       const species = resolveSpeciesId(rawSpecies);
       if (!PKMBattle._dex[species]) throw new Error('Cấu hình trận đấu chứa loài chưa được hỗ trợ; hãy chọn lại từ danh mục.');
       const level = Math.max(1, Math.min(100, parseInt(spec.lv || spec.level || 50, 10) || 50));
-      // v1.3.4：宿主传来的剩余 PP。pp 可以是 {招式名: 剩余} 或与 moves 对齐的数组；缺省 = 满
+      
       const ppById = {};
       const rawMoves = Array.isArray(spec.moves) ? spec.moves : [];
       if (Array.isArray(spec.pp)) rawMoves.forEach((mv, i) => { const id = mv ? resolveMoveId(mv) : null; const v = spec.pp[i]; if (id && v !== null && v !== undefined && Number.isFinite(Number(v)) && !(id in ppById)) ppById[id] = Number(v); });
@@ -2383,7 +2380,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       delete opts.species; delete opts.moves; delete opts.hp; delete opts.maxHp; delete opts.status; delete opts.pp; delete opts.hostSlot;
       if (opts.ivs && typeof opts.ivs === 'object') { const iv = {}; for (const k of ['hp', 'atk', 'def', 'spa', 'spd', 'spe']) { const v = Number(opts.ivs[k]); if (Number.isInteger(v) && v >= 0 && v <= 31) iv[k] = v; } opts.ivs = iv; }
       else delete opts.ivs;
-      // 宿主模式下没给个体值的（旧版桥接 / AI 自写的阵容）随机生成，避免同种同级数值完全相同
+      
       if (hostMode && !opts.ivs) opts.ivs = Object.fromEntries(['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => [k, Math.floor(Math.random() * 32)]));
       opts.ability = PKMNormalAbility.findLegal(opts.ability, PKMBattle._dex[species].abilities || [], ZH.abilities || {}) || undefined;
       opts.generateIdentity = identity.opponent === true;
@@ -2409,8 +2406,8 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
     }
     return out;
   }
-  // v1.3.2：宿主（角色卡）模式下没写招式的宝可梦，按“升级招式表”取等级以内最近学会的 4 招，
-  // 而不是对战向的最强配招（否则 Lv3 的野生波波会用出大爆炸）。
+  
+  
   let LEVELUP = {};
   // Omitted trainer/wild moves are not an excuse to add an unlearnable attack
   // (e.g. Lv.5 Magikarp). Explicit story moves never enter this fallback.
@@ -2501,7 +2498,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       .filter(v => typeof v === 'string').join(' ');
     const deniedDouble = /(?:không dùng|không phải|cấm)\s*(?:đấu đôi|double)/i.test(ruleText);
     const deniedSingle = /(?:không dùng|không phải|cấm)\s*(?:đấu đơn|single)/i.test(ruleText);
-    const strongDouble = /双打|\bdoubles?\b|\bdouble\s*(?:battle|format)\b|(?:双方各|每方|每队).{0,16}(?:两|二|2)只.{0,16}(?:同时|同场|出战|出场)|(?:两|二|2)只.{0,12}(?:同时上场|同时出战|同场出战)/i.test(ruleText);
+    const strongDouble = /__vi__|\bdoubles?\b|\bdouble\s*(?:battle|format)\b|(?:__vi__|__vi__|__vi__).{0,16}(?:__vi__|__vi__|2)__vi__.{0,16}(?:__vi__|__vi__|__vi__|__vi__)|(?:__vi__|__vi__|2)__vi__.{0,12}(?:__vi__|__vi__|__vi__)/i.test(ruleText);
     const saysSingle = /đấu đơn|\bsingles?\b|\bsingle\s*(?:battle|format)\b|\b1\s*(?:v|vs)\s*1\b/i.test(ruleText);
     if (strongDouble && !deniedDouble) return true;
     if (saysSingle && !deniedSingle) return false;
@@ -2594,7 +2591,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
         encounterType, balls: worldStore.state.balls, itemStock:cfg.host?.battleItems||{}, seed: cfg.seed, captureContext:cfg.host?.captureContext||{} });
       if (environment.terrain) battle.setTerrain(environment.terrain, environment.terrainTurns);
       if (cfg.ui?.openBalls && battle.encounterType === 'wild') menuView = 'balls';
-      // v1.3.9：战斗记录第一行写明这场的类型和赛制（角色卡发来的）
+      
       const prepared=enemyTeam.filter(p=>p._circuitPrepared);if(prepared.length)battle.log.unshift(`Chuẩn bị Liên Minh: ${prepared.length} Pokémon đối thủ chưa chỉ định chiêu đã được cấp bộ chiêu hợp lệ; giữ nguyên cấp độ và vật phẩm.`);
       if (cfg.host?.intro) battle.log.unshift(String(cfg.host.intro).slice(0, 200));
     } else {
@@ -2628,7 +2625,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
         if ($('ai-status')) { $('ai-status').dataset.tier = profile.tier; $('ai-status').dataset.source = profile.source || ''; }
       }
     });
-    // v1.3.9：敌方信息框的小标签：野生 / 对手名字（角色卡发来的），单机模式按野生 / 敌方
+    
     const sideEl = $('e-side-label');
     if (sideEl) sideEl.textContent = String((cfg && cfg.rules?.sideLabel) || (battle.encounterType === 'wild' ? 'Hoang dã' : 'Địch')).slice(0, 6);
     after();
@@ -2929,7 +2926,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       postHost('PKM_BATTLE_ERROR', { message: String(e.message || e) });
     }
   }
-  // SillyTavern host -> simulator（数据未加载完时先排队，加载完再开战）
+  
   window.addEventListener('message', ev => {
     const d = ev.data || {};
     if (d.type === 'PKM_BATTLE_CONFIG' && d.payload) {
