@@ -1157,7 +1157,7 @@ function spriteUrl(name,{anim=false,shiny=false}={}) {
 const spriteImg = (name, opts = {}, cls = 'pk-spr') => { const u = spriteUrl(name, opts); return u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" > ` : `<span class="${cls} pk-spr-ph">?</span>`; };
 function itemIcon(name) {
   const regional=P.PKMRegionalDex?.itemImage(name);if(regional)return regional;
-  if(isMoveMachineName(name))return '<span class="pk-item-e" role="img" aria-label="招式学习机">💿</span>';
+  if(isMoveMachineName(name))return '<span class="pk-item-e" role="img" aria-label="Máy học chiêu (TM)">💿</span>';
   const localCatalogIcons={ '自行车':'bicycle', '香水（30mL）':'sachet' };
   const slug = localCatalogIcons[name] || ppItemInfo(name)?.sprite || K.ITEM_ICONS[name];
   const emoji = (K.ITEM_EMOJI.find(([re,icon]) => (icon!=='🔴'||isCaptureBallName(name))&&re.test(name)) || [null, '🎒'])[1];
@@ -1407,7 +1407,7 @@ const lsGet = (k, d = null) => { try { const v = P.localStorage?.getItem(k); ret
 const lsSet = (k, v) => { try { if (v == null) P.localStorage?.removeItem(k); else P.localStorage?.setItem(k, String(v)); } catch (_) {} };
 /* @voice-prefs-begin（tests/roster-voice.test.mjs 直接执行这一段） */
 const VOICES = ['anime', 'game'];
-const VOICE_ZH = { anime: '🎬 动漫配音', game: '🎮 游戏配音' };
+const VOICE_ZH = { anime: '🎬 Giọng Anime', game: '🎮 Tiếng Game' };
 const FALLBACKS = ['tts', 'game', 'mute'];
 const normVoice = v => (v === 'auto' || v === 'custom' ? 'anime' : VOICES.includes(v) ? v : null);
 const globalVoice = () => normVoice(lsGet('pkmKantoCrySrc')) || 'anime';
@@ -4192,26 +4192,26 @@ function renderSetup(el) {
     el.innerHTML = `<div class="pkb pkm-setup pko pko-title">
       <img class="pko-hero-art" src="${IMG('hero.webp')}" alt="" onerror="this.remove()"><div class="pko-hero-wash"></div><div class="pko-balls" aria-hidden="true">${balls}</div>
       <div class="pko-topline"><div class="pko-brand"><span class="pko-ball-ico"></span>KANTO · JOHTO · HOENN</div><div><button class="pko-quiet" data-act="about">${S.about ? 'Ẩn hướng dẫn' : 'Hướng dẫn hành trình'}</button></div></div>
-      <div class="pko-vert">去吧，<br>向着还没见过的草丛。</div>
+      <div class="pko-vert">Lên đường thôi,<br>hướng về những bụi cỏ chưa từng đặt chân.</div>
       <div class="pko-hero-content">
-        <div class="pko-ribbon">关都 · 城都 · 丰缘 · 你的旅程由此开始</div>
+        <div class="pko-ribbon">Kanto · Johto · Hoenn · Hành trình của bạn bắt đầu từ đây</div>
         <img class="pko-logo" src="${IMG('logo-pokemon.webp')}" alt="Pokémon" onerror="this.remove()">
         <h1 class="pko-cn-title">Hành trình Kanto</h1>
-        <p class="pko-quote">选一片土地，选一位伙伴。<br>今天，是新人训练家出发的日子。</p>
+        <p class="pko-quote">Chọn một vùng đất, chọn một người bạn đồng hành.<br>Hôm nay là ngày huấn luyện viên mới lên đường.</p>
         <div class="pko-menu">
-          <button class="pko-primary" data-act="next"><span class="n">01</span><span><b>开始旅程</b><small>NEW JOURNEY</small></span><i>→</i></button>
-          <button class="pko-second" data-act="about"><span class="n">02</span><span><b>旅程说明</b><small>HOW TO PLAY</small></span><i>${S.about ? '↑' : '↗'}</i></button>
+          <button class="pko-primary" data-act="next"><span class="n">01</span><span><b>Bắt đầu hành trình</b><small>NEW JOURNEY</small></span><i>→</i></button>
+          <button class="pko-second" data-act="about"><span class="n">02</span><span><b>Hướng dẫn hành trình</b><small>HOW TO PLAY</small></span><i>${S.about ? '↑' : '↗'}</i></button>
         </div>
         <div class="pko-meta"><span>3 vùng khởi hành</span><span>3 chế độ chơi</span><span>Khởi đầu / Tự chọn đồng hành</span><span>Đấu Pokémon trực tiếp trên web</span></div>
       </div>
-      ${S.about ? `<div class="pko-about"><b>📖 旅程说明</b><ul>
-        <li>🗺️ 先选出发地区：关都（真新镇）、城都（若叶镇）或丰缘（未白镇），故事从那片土地的第一天开始，沿着动画的时间线一集接一集推进；你可以同行、扮演小智，或者自由旅行。</li>
-        <li>🥚 同行 / 小智模式可以从博士那里领取御三家，也可以让自己照看的蛋孵出任选的伙伴（传说与幻之宝可梦除外）。</li>
-        <li>⚔️ 你亲自参与的对战会打开全屏战斗界面，在你自己的对战网页里实际演算，胜负和体力会自动写回队伍。</li>
-        <li>📕 每条回复末尾是图鉴状态栏（训练家 / 图鉴 / 背包 / 好感 / 地图 / 附近）。</li>
-        <li>🔴 右下角的精灵球是队伍与电脑，可以换首发，也可以让宝可梦出球跟着你。</li></ul></div>` : ''}
+      ${S.about ? `<div class="pko-about"><b>📖 Hướng dẫn hành trình</b><ul>
+        <li>🗺️ Chọn vùng khởi hành trước: Kanto (Thị trấn Pallet), Johto (Thị trấn New Bark) hoặc Hoenn (Thị trấn Littleroot). Câu chuyện bắt đầu từ ngày đầu tiên theo dòng thời gian anime; bạn có thể đồng hành, nhập vai Ash hoặc tự do du hành.</li>
+        <li>🥚 Chế độ Đồng hành / Nhập vai Ash có thể nhận Pokémon khởi đầu từ Giáo sư, hoặc ấp trứng chọn bất kỳ đồng hành nào (trừ Pokémon Huyền thoại & Ảo ảnh).</li>
+        <li>⚔️ Trận đấu bạn trực tiếp tham gia sẽ mở giao diện chiến đấu toàn màn hình trên trang web đấu Pokémon; kết quả thắng thua và HP tự động ghi lại vào đội hình.</li>
+        <li>📕 Cuối mỗi lượt trả lời là thanh trạng thái Pokédex (HLV / Pokédex / Túi đồ / Thân thiết / Bản đồ / Gần đây).</li>
+        <li>🔴 Quả Poké Ball góc dưới bên phải là Đội hình & Hộp PC, giúp đổi tiên phong hoặc cho Pokémon ra ngoài đi cùng bạn.</li></ul></div>` : ''}
       <div class="pko-hero-footer"><span>Pallet Town · New Bark · Littleroot</span><span>POKÉMON · INDIGO · JOHTO · HOENN</span></div>
-      <span class="pko-credit">画面 © Nintendo · Creatures · GAME FREAK · TV Tokyo · ShoPro · JR Kikaku · Pokémon（同人非商用）</span>
+      <span class="pko-credit">画面 © Nintendo · Creatures · GAME FREAK · TV Tokyo · ShoPro · JR Kikaku · Pokémon (Dự án fan phi thương mại)</span>
     </div>`;
     return;
   }
@@ -4222,11 +4222,11 @@ function renderSetup(el) {
       <div class="pko-lic-top"><span class="pko-ball-ico"></span>TRAINER CARD<span class="pko-lic-cn"> · Giấy phép HLV</span><em>ID No.${esc(S.lic)}</em></div>
       <div class="pko-lic-body"><div class="pko-lic-photo">${p ? openArt(p) : '<span style="font-size:40px">🥚</span>'}</div><div class="pko-lic-f">
         <div><small>Tên</small><b data-live="name">${esc(name)}</b></div>
-        <div><small>性别 / 年龄</small><b>${gender} · 10 岁</b></div>
+        <div><small>Giới tính / Tuổi</small><b>${gender === "男" ? "Nam" : gender === "女" ? "Nữ" : gender} · 10 tuổi</b></div>
         <div><small>Quê hương</small><b>${esc(home)}</b></div>
-        <div><small>旅程模式</small><b>${esc(S.region)} · ${esc(S.mode)}</b></div>
-        <div class="w"><small>一句话介绍</small><b data-live="intro">${esc(S.intro || '—')}</b></div>
-      </div></div><div class="pko-lic-foot">${esc(S.region)}地区 · 宝可梦联盟认证 · ${esc(r.lab)} 发行</div></div>`;
+        <div><small>Chế độ chơi</small><b>${esc(S.region)} · ${esc(S.mode)}</b></div>
+        <div class="w"><small>Giới thiệu ngắn</small><b data-live="intro">${esc(S.intro || '—')}</b></div>
+      </div></div><div class="pko-lic-foot">${esc(S.region)} · Chứng nhận Liên minh Pokémon · Cấp bởi ${esc(r.lab)}</div></div>`;
   let body = '', foot = '';
   if (S.step === 1) {
     body = head('01', 'CHOOSE YOUR REGION', '你的旅程从哪片土地开始？', '地区决定故事的起点、给你发执照的博士和能领到的御三家。<b>选定后不能更改。</b>') +
@@ -4236,7 +4236,7 @@ function renderSetup(el) {
         <span class="pko-mode-time">${esc(g.date)} · ${esc(g.town)}</span>
         <span class="pko-rg-facts"><span><i>🧪</i>${esc(g.prof)} · ${esc(g.lab)}</span><span><i>🏆</i>${esc(g.league)}</span><span><i>👥</i>${esc(g.with)}</span></span>
         <span class="pko-mode-desc">${esc(g.desc)}</span>
-        <span class="pko-mode-pk">${g.trio.map(n => `<img src="${OIMG(OPENING.ART[n])}" alt="${esc(n)}" title="${esc(n)}" loading="lazy" onerror="this.remove()">`).join('')}<small>御三家</small></span>
+        <span class="pko-mode-pk">${g.trio.map(n => `<img src="${OIMG(OPENING.ART[n])}" alt="${esc(n)}" title="${esc(n)}" loading="lazy" onerror="this.remove()">`).join('')}<small>Starter</small></span>
         <span class="pko-check">✓</span></button>`).join('')}</div>`;
     foot = `<button class="pko-outline" data-act="home">Về màn hình chính</button><button class="pko-go" data-act="next">Tiếp theo · Chế độ chơi →</button>`;
   } else if (S.step === 2) {
@@ -4246,52 +4246,52 @@ function renderSetup(el) {
         <span class="pko-mode-head"><b>${o.icon} ${m}</b><i>${o.en || ''}</i></span>
         <span class="pko-mode-time">${esc(mi.time)} · ${esc(mi.loc)}</span>
         <span class="pko-mode-desc">${esc(mi.desc)}</span>
-        <span class="pko-mode-pk">${pk.map(n => `<img src="${OIMG(OPENING.ART[n])}" alt="${esc(n)}" title="${esc(n)}" loading="lazy" onerror="this.remove()">`).join('')}${OPENING.hasWay(m) ? '<span title="任选开局" style="font-size:20px;margin-left:4px">🥚</span>' : ''}<small>${OPENING.hasWay(m) ? '御三家 或 任选' : '可选伙伴'}</small></span>
+        <span class="pko-mode-pk">${pk.map(n => `<img src="${OIMG(OPENING.ART[n])}" alt="${esc(n)}" title="${esc(n)}" loading="lazy" onerror="this.remove()">`).join('')}${OPENING.hasWay(m) ? '<span title="Tự chọn khởi đầu" style="font-size:20px;margin-left:4px">🥚</span>' : ''}<small>${OPENING.hasWay(m) ? '御三家 或 任选' : '可选伙伴'}</small></span>
         <span class="pko-check">✓</span></button>`; }).join('')}</div>`;
     if (S.preview && S.preset===S.mode && S.region==='关都'){
-      body='<div class="pko-note"><b>关都 · '+esc(S.mode)+'</b>　已预选，请继续登记训练家和伙伴。<details><summary style="cursor:pointer">阅读开场预览</summary><div style="white-space:pre-wrap">'+esc(S.preview)+'</div></details></div>'+body;
+      body='<div class="pko-note"><b>关都 · '+esc(S.mode)+'</b>　đã chọn sẵn, hãy tiếp tục đăng ký Huấn luyện viên và đồng hành.<details><summary style="cursor:pointer">Xem trước đoạn mở đầu</summary><div style="white-space:pre-wrap">'+esc(S.preview)+'</div></details></div>'+body;
     }
     foot = `<button class="pko-outline" data-act="back">← Quay lại</button><button class="pko-go" data-act="next">Tiếp theo · Hồ sơ HLV →</button>`;
   } else if (S.step === 3) {
     body = head('03', 'TRAINER PROFILE', `${esc(r.prof)}要给你办理训练家执照。`, ash ? '小智模式下可选择扮演小智、智子（小智的性转版少女）或自定义姓名性别；家乡固定为真新镇。' : '填好下面几项，右边的执照会同步更新。') +
       `<div class="pko-profile"><div class="pko-form">
-        ${ash ? `<label class="pko-f">Danh tính nhân vật chính</label><div class="pko-seg">${[['小智', '♂ 小智（原作主角）'], ['智子', '♀ 智子（性转少女）'], ['自定义', '✎ 自定义']].map(([v, t]) => `<button class="${S.protagonist === v ? 'on' : ''}" data-act="protagonist" data-v="${v}">${t}</button>`).join('')}</div>` : ''}
+        ${ash ? `<label class="pko-f">Danh tính nhân vật chính</label><div class="pko-seg">${[['小智', '♂ Ash (Nhân vật gốc)'], ['智子', '♀ Ash bản nữ'], ['自定义', '✎ Tự tùy chỉnh']].map(([v, t]) => `<button class="${S.protagonist === v ? 'on' : ''}" data-act="protagonist" data-v="${v}">${t}</button>`).join('')}</div>` : ''}
         <label class="pko-f">Tên</label><input class="pko-in" type="text" data-f="name" maxlength="16" value="${esc(S.name)}" ${ash && S.protagonist !== '自定义' ? 'disabled' : ''}>
         <label class="pko-f">Giới tính</label><div class="pko-seg">${['男', '女'].map(g => `<button class="${gender === g ? 'on' : ''}" data-act="gender" data-v="${g}" ${ash && S.protagonist !== '自定义' ? 'disabled' : ''}>${g === '男' ? '♂ Nam' : '♀ Nữ'}</button>`).join('')}</div>
         <label class="pko-f">Quê hương</label><select class="pko-in" data-f="hometown" ${S.mode !== '沙盒模式' ? 'disabled' : ''}>${(S.mode === '沙盒模式' ? r.towns : [home]).map(t => `<option ${home === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
-        <label class="pko-f">一句话介绍 <small>可选</small></label><input class="pko-in" type="text" data-f="intro" maxlength="60" placeholder="例如：想成为宝可梦饲育家" value="${esc(S.intro)}">
-        ${S.mode === '同行模式' ? `<label class="pko-f">Ash đồng hành</label><div class="pko-seg">${[['小智', '♂ 小智（原作少年）'], ['智子', '♀ 智子（性转少女）']].map(([v, t]) => `<button class="${S.ashNpc === v ? 'on' : ''}" data-act="ashnpc" data-v="${v}">${t}</button>`).join('')}</div><div class="pko-note">选「智子」时，与你同行的小智由他的性转版少女担任：原作剧情里小智的戏份、收服与对战轨迹不变，人名、人称与性别描写按智子，其他角色称她"智子"。</div>` : ''}
-        ${S.mode !== '小智模式' ? `<label class="pko-f">人物背景 <small>可选</small></label><textarea class="pko-in" data-f="background" maxlength="2000" rows="5" placeholder="填写出身经历、性格、旅行目标或已有的人物关系。">${esc(S.background)}</textarea>` : ''}
-        <div class="pko-note">年龄 10 岁，刚好可以领取训练家执照。${S.mode === '同行模式' ? `同行模式的家乡跟着出发地区走：${esc(r.town)}。` : ash ? '小智模式的家乡固定为真新镇。' : ''}</div>
+        <label class="pko-f">Giới thiệu ngắn <small>Tùy chọn</small></label><input class="pko-in" type="text" data-f="intro" maxlength="60" placeholder="Ví dụ: Muốn trở thành Nhà nuôi dưỡng Pokémon" value="${esc(S.intro)}">
+        ${S.mode === '同行模式' ? `<label class="pko-f">Ash đồng hành</label><div class="pko-seg">${[['小智', '♂ Ash (Thiếu niên gốc)'], ['智子', '♀ Ash bản nữ']].map(([v, t]) => `<button class="${S.ashNpc === v ? 'on' : ''}" data-act="ashnpc" data-v="${v}">${t}</button>`).join('')}</div><div class="pko-note">选「智子」时，与你同行的小智由他的性转版少女担任：原作剧情里小智的戏份、收服与对战轨迹不变，人名、人称与性别描写按智子，其他角色称她"智子"。</div>` : ''}
+        ${S.mode !== '小智模式' ? `<label class="pko-f">Tiểu sử nhân vật <small>Tùy chọn</small></label><textarea class="pko-in" data-f="background" maxlength="2000" rows="5" placeholder="Nhập xuất thân, tính cách, mục tiêu du hành hoặc các mối quan hệ sẵn có.">${esc(S.background)}</textarea>` : ''}
+        <div class="pko-note">10 tuổi, vừa đủ tuổi nhận giấy phép Huấn luyện viên. ${S.mode === '同行模式' ? `Quê hương ở chế độ Đồng hành đi theo vùng khởi hành: ${esc(r.town)}。` : ash ? 'Quê hương ở chế độ Ash cố định là Thị trấn Pallet.' : ''}</div>
       </div>${license}</div>`;
     foot = `<button class="pko-outline" data-act="back">← Quay lại</button><button class="pko-go" data-act="next">Tiếp theo · Pokémon khởi đầu →</button>`;
   } else if (S.step === 4) {
     const waysBar = ways ? `<div class="pko-ways">
         <button class="pko-way ${S.way === '御三家' ? 'on' : ''}" data-act="way" data-v="御三家"><span class="pko-way-art" style="background-image:url('${OIMG(r.img)}')"></span>
-          <span class="pko-way-txt"><i>${ash ? 'AS IN THE ANIME' : 'FROM THE PROFESSOR'}</i><b>🧪 ${ash ? '原作开局' : '御三家开局'}</b><em>${ash ? esc(OPENING.modeInfo(S.region, '小智模式').loc) : esc(r.town) + ' · ' + esc(r.lab)}</em><span>${ash ? (S.region === '关都' ? '照原作来：三只御三家都被领走了，大木博士交给你的是皮卡丘。' : `照原作来：带着皮卡丘抵达${esc(r.town)}，不另外领取御三家。`) : `去研究所，从${esc(r.prof)}手里领取${r.trio.join('、')}中的一只。`}</span></span><span class="pko-check">✓</span></button>
+          <span class="pko-way-txt"><i>${ash ? 'AS IN THE ANIME' : 'FROM THE PROFESSOR'}</i><b>🧪 ${ash ? 'Khởi đầu nguyên tác' : 'Khởi đầu Starter'}</b><em>${ash ? esc(OPENING.modeInfo(S.region, '小智模式').loc) : esc(r.town) + ' · ' + esc(r.lab)}</em><span>${ash ? (S.region === '关都' ? '照原作来：三只御三家都被领走了，大木博士交给你的是皮卡丘。' : `照原作来：带着皮卡丘抵达${esc(r.town)}，不另外领取御三家。`) : `去研究所，从${esc(r.prof)}手里领取${r.trio.join('、')}中的一只。`}</span></span><span class="pko-check">✓</span></button>
         <button class="pko-way ${S.way === '任选' ? 'on' : ''}" data-act="way" data-v="任选"><span class="pko-way-art" style="background-image:url('${OIMG('start-egg')}')"></span>
-          <span class="pko-way-txt"><i>FROM YOUR EGG</i><b>🥚 任选开局</b><em>${esc(OPENING.eggPlace({ region: S.region, mode: S.mode, hometown: S.hometown }).replace('·', ' · '))} · 清晨</em><span>Quả trứng Pokémon bạn chăm sóc đã nở sáng nay. Ai nở ra là do bạn chọn.</span></span><span class="pko-check">✓</span></button>
+          <span class="pko-way-txt"><i>FROM YOUR EGG</i><b>🥚 Tự chọn từ trứng</b><em>${esc(OPENING.eggPlace({ region: S.region, mode: S.mode, hometown: S.hometown }).replace('·', ' · '))} · Sáng sớm</em><span>Quả trứng Pokémon bạn chăm sóc đã nở sáng nay. Ai nở ra là do bạn chọn.</span></span><span class="pko-check">✓</span></button>
       </div>` : '';
     const genderSelect = `<select class="pko-in" data-f="starterGender">${openGenderOptions().map(v => `<option ${S.starterGender === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
     if (egg) {
       body = head('04', 'CHOOSE YOUR PARTNER', '蛋里孵出来的，是哪一位伙伴？', '任选一只宝可梦作为第一位伙伴。<b>传说与幻之宝可梦不能选。</b>') + waysBar +
         `<div class="pko-egg"><div>
-          <div class="pko-egg-tools"><input class="pko-in" type="text" data-q placeholder="搜索名字或图鉴编号，例如 伊布 / 133" value="${esc(S.q)}">
-            <select class="pko-in" data-type><option value="">全部属性</option>${Object.keys(TYPE_COLOR).map(t => `<option ${S.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
-            <button class="pko-dice" data-act="dice" title="在当前筛选结果里随机挑一只">🎲 Ngẫu nhiên</button></div>
+          <div class="pko-egg-tools"><input class="pko-in" type="text" data-q placeholder="Tìm theo tên hoặc số Pokédex, vd: Eevee / 133" value="${esc(S.q)}">
+            <select class="pko-in" data-type><option value="">Tất cả hệ</option>${Object.keys(TYPE_COLOR).map(t => `<option ${S.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+            <button class="pko-dice" data-act="dice" title="Chọn ngẫu nhiên 1 Pokémon trong danh sách đang lọc">🎲 Ngẫu nhiên</button></div>
           <div class="pko-chips"><button class="pko-chip ${S.gen === 0 ? 'on' : ''}" data-act="gen" data-v="0">Tất cả</button>${OPENING.GEN_ZH.slice(1).map((g, i) => `<button class="pko-chip ${S.gen === i + 1 ? 'on' : ''}" data-act="gen" data-v="${i + 1}">${g}</button>`).join('')}<button class="pko-chip sw ${S.baseOnly ? 'on' : ''}" data-act="base">${S.baseOnly ? '✓ ' : ''}Chỉ xem chưa tiến hóa</button></div>
           <div data-grid-wrap></div>
         </div><div data-hatch></div></div>
-        <div class="pko-nick"><label class="pko-f">昵称 <small>可选</small></label><input class="pko-in" type="text" data-f="nickname" maxlength="12" placeholder="${p ? '不填就叫' + esc(p) : '先选一只宝可梦'}" value="${esc(S.nickname)}"></div>
-        <div class="pko-nick"><label class="pko-f">Giới tính đồng hành</label>${genderSelect}<div class="pko-note">默认在确认出发时按物种比例抽一次；无性别的宝可梦不受这一项影响。${ash ? (S.region === '关都' ? '<br>小智模式下皮卡丘仍按原作预登记，到研究所时由你确认是否领取。' : '<br>小智模式下皮卡丘和原作此时的伙伴照常写入队伍。') : ''}</div></div>`;
+        <div class="pko-nick"><label class="pko-f">Biệt danh <small>Tùy chọn</small></label><input class="pko-in" type="text" data-f="nickname" maxlength="12" placeholder="${p ? 'Để trống sẽ gọi là ' + esc(p) : 'Hãy chọn 1 Pokémon trước'}" value="${esc(S.nickname)}"></div>
+        <div class="pko-nick"><label class="pko-f">Giới tính đồng hành</label>${genderSelect}<div class="pko-note">Mặc định sẽ rút ngẫu nhiên theo tỷ lệ loài khi xác nhận khởi hành; Pokémon vô tính không bị ảnh hưởng.${ash ? (S.region === '关都' ? '<br>小智模式下皮卡丘仍按原作预登记，到研究所时由你确认是否领取。' : '<br>小智模式下皮卡丘和原作此时的伙伴照常写入队伍。') : ''}</div></div>`;
     } else {
       const note = S.mode === '同行模式' ? `${r.trio.join('、')}都可以选，确认后直接入队。` : ash ? (S.region === '关都' ? '皮卡丘先预登记；登记后可由你确认是否加入队伍。' : '皮卡丘按原作随你同行；原作此时的其余伙伴按剧情进度写入。') : '后院另有几只伙伴等待训练家；选择后直接入队。';
       body = head('04', 'CHOOSE YOUR PARTNER', '选择你的第一位伙伴', esc(note)) + waysBar +
         `<div class="pko-starters c${list.length}">${list.map(n => { const x = openMon(n); return `<button class="pko-starter ${S.starter === n ? 'on' : ''}" data-act="starter" data-v="${n}" style="--c:${openSoft(x)}">
           <span class="pko-st-no">No.${openNo(x)}</span><span class="pko-st-art">${openArt(n)}</span>
           <b>${n} <small>Lv${ash && S.region !== '关都' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</small></b><span class="pko-st-types">${typeChips(n)}</span><span class="pko-st-desc">${esc(K.STARTERS[n]?.desc || '')}</span><span class="pko-check">✓</span></button>`; }).join('')}</div>
-        <div class="pko-nick"><label class="pko-f">昵称 <small>可选</small></label><input class="pko-in" type="text" data-f="nickname" maxlength="12" placeholder="不填就叫${esc(S.starter)}" value="${esc(S.nickname)}"></div>
-        <div class="pko-nick"><label class="pko-f">伙伴性别 <small>默认保留原预设</small></label>${genderSelect}<div class="pko-note">预设：${esc(PKMGender.label(K.STARTERS[S.starter]?.gender))}。也可选择合法性别，或在确认出发时按物种比例抽一次；不会改动旧伙伴。</div></div>
+        <div class="pko-nick"><label class="pko-f">Biệt danh <small>Tùy chọn</small></label><input class="pko-in" type="text" data-f="nickname" maxlength="12" placeholder="Để trống sẽ gọi là ${esc(S.starter)}" value="${esc(S.nickname)}"></div>
+        <div class="pko-nick"><label class="pko-f">Giới tính đồng hành <small>Mặc định giữ thiết lập gốc</small></label>${genderSelect}<div class="pko-note">预设：${esc(PKMGender.label(K.STARTERS[S.starter]?.gender))}。也可选择合法性别，或在确认出发时按物种比例抽一次；不会改动旧伙伴。</div></div>
         ${ash && S.region !== '关都' ? `<div class="pko-note"><b>原作此时的队伍（登记时一并写入）</b><br>随身：${OPENING.ASH_ROSTER[S.region].party.map(([n, lv]) => esc(n) + ' Lv' + lv).join('、')}<br>大木研究所（电脑）：${OPENING.ASH_ROSTER[S.region].box.map(([n, lv]) => esc(n) + ' Lv' + lv).join('、')}</div>` : ''}`;
     }
     if (S.mode === '沙盒模式') body += customEditor();
@@ -4299,14 +4299,14 @@ function renderSetup(el) {
   } else {
     const o = OPENING.openingScene({ region: S.region, mode: S.mode, way: S.way, partner: egg ? eggPartner(p,S.nickname) : reviewNick || p, hometown: S.hometown });
     const kantoAsh = ash && S.region === '关都';
-    const sub = egg ? (kantoAsh ? '确认后：档案写入变量、蛋里孵出的伙伴放进队伍，皮卡丘照常预登记，并自动发送第一条消息开始旅程。' : '确认后：档案写入变量、蛋里孵出的伙伴放进队伍，并自动发送第一条消息开始旅程。')
-      : chosen ? '确认后按下方自定义名单写入队伍和仓库，并发送开局消息。' : kantoAsh ? '确认后先预登记皮卡丘；登记后由你确认是否加入队伍。' : ash ? '确认后：档案写入变量，皮卡丘和原作此时的伙伴写入队伍与电脑，并自动发送第一条消息开始旅程。' : '确认后：档案写入变量、初始伙伴放进队伍，并自动发送第一条消息开始旅程。';
+    const sub = egg ? (kantoAsh ? 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pokémon nở từ trứng vào đội hình, Pikachu vẫn được đăng ký trước, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.' : 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pokémon nở từ trứng vào đội hình, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.')
+      : chosen ? 'Sau khi xác nhận, danh sách tùy chỉnh bên dưới sẽ được ghi vào Đội hình và Hộp PC, rồi gửi tin nhắn mở đầu.' : kantoAsh ? 'Sau khi xác nhận sẽ đăng ký trước Pikachu; sau đó bạn xác nhận có cho vào đội hình hay không.' : ash ? 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pikachu và các đồng hành nguyên tác thời điểm này được ghi vào Đội hình & Hộp PC, rồi tự động gửi tin nhắn đầu tiên.' : 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, đồng hành khởi đầu vào đội hình, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.';
     body = head('05', 'READY TO GO', '一切就绪，出发吧！', sub) +
       `<div class="pko-confirm"><div class="pko-cf-partner" style="--c:${openSoft(px)}">${openArt(p)}<b>${esc(reviewNick ? reviewNick + '（' + p + '）' : p)}</b><span>${typeChips(p)} Lv${chosen ? Number(chosen.level) : !egg && ash && S.region !== '关都' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</span><span>${egg ? '🥚 今早刚孵化 · ' : ''}性别：${esc(chosen ? (chosen.gender==='默认'?'按物种比例抽取':chosen.gender) : S.starterGender === '预设' ? '预设（' + PKMGender.label(K.STARTERS[S.starter]?.gender) + '）' : S.starterGender)}</span></div>${license}</div>
       <div class="pko-cf-list"><span>🗺️ Vùng ${esc(S.region)}</span><span>${OPEN_MODES[S.mode].icon} ${esc(S.mode)}</span>${ways ? `<span>${egg ? '🥚 Tự chọn từ trứng' : ash ? '🧪 Khởi đầu nguyên tác' : '🧪 Khởi đầu Starter'}</span>` : ''}<span>🎒 Poké Ball ×10 · Potion ×20 · Revive ×5 · Ether ×5</span><span>💴 10,000 ₽</span>${r.dex ? `<span>📕 ${esc(r.dex)}</span>` : ''}<span>🕖 ${esc(o.time)}</span><span>📍 ${esc(o.loc)}</span>${S.mode === '同行模式' ? `<span>${S.ashNpc === '智子' ? 'Đồng hành: ♀ Satoshi (bản nữ)' : 'Đồng hành: ♂ Ash (nguyên tác)'}</span>` : ''}</div>
       <div class="pko-scene"><div class="pko-scene-art" style="background-image:url('${OIMG(o.art)}')"></div><div class="pko-scene-txt"><h4>Mở đầu · ${esc(o.title)}</h4><div class="m">${esc(o.time)} · ${esc(o.loc)}</div>${o.text.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>
       ${S.error ? `<div class="pko-err">${esc(S.error)}</div>` : ''}`;
-    if (S.mode !== '小智模式' && S.background.trim()) body += `<div class="pko-note"><b>人物背景</b><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.background)}</div></div>`;
+    if (S.mode !== '小智模式' && S.background.trim()) body += `<div class="pko-note"><b>Tiểu sử nhân vật</b><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(S.background)}</div></div>`;
     if (S.mode === '沙盒模式' && S.customEnabled) body += customSummary();
     foot = `<button class="pko-outline" data-act="back" ${S.busy ? 'disabled' : ''}>← Quay lại</button><button class="pko-go big" data-act="submit" ${S.busy ? 'disabled' : ''}>${S.busy ? 'Đang đăng ký…' : 'Xác nhận khởi hành!'}</button>`;
   }
@@ -4330,9 +4330,9 @@ function drawOpenGrid(el) {
 function drawOpenHatch(el) {
   const box = el.querySelector('[data-hatch]'); if (!box) return;
   const S = setupState, x = S.egg ? openMon(S.egg) : null;
-  box.innerHTML = `<div class="pko-hatch" style="--c:${x ? openSoft(x) : '#c9a36b'}"><div class="pko-hatch-scene" style="background-image:url('${OIMG('start-egg')}')"><em>🥚 今早孵化</em></div>
+  box.innerHTML = `<div class="pko-hatch" style="--c:${x ? openSoft(x) : '#c9a36b'}"><div class="pko-hatch-scene" style="background-image:url('${OIMG('start-egg')}')"><em>🥚 Nở sáng nay</em></div>
     <div class="pko-hatch-body">${x ? `${openArt(x.n)}<span class="pko-hatch-no">No.${openNo(x)}${x.g ? ' · ' + OPENING.GEN_ZH[x.g] : ''}</span><b>${esc(x.n)} <small>Lv5</small></b><span class="pko-st-types">${typeChips(x.n)}</span><p>${esc(K.STARTERS[x.n]?.desc || '它从蛋壳里探出头，第一眼看见的就是你。')}</p>`
-      : `<span style="font-size:64px;line-height:116px">🥚</span><b>还没有选</b><p>选择进化型时，蛋里会孵出它的初始形态。</p>`}</div></div>`;
+      : `<span style="font-size:64px;line-height:116px">🥚</span><b>Chưa chọn</b><p>Nếu chọn dạng tiến hóa, quả trứng sẽ nở ra dạng cơ bản của nó.</p>`}</div></div>`;
   const nick = el.querySelector('[data-f="nickname"]'); if (nick) nick.placeholder = x ? '不填就叫' + x.n : '先选一只宝可梦';
   const go = el.querySelector('.pko-foot .pko-go'); if (go) go.disabled = !x || S.busy;
   const photo = el.querySelector('.pko-lic-photo'); if (photo && x) photo.innerHTML = openArt(x.n);
@@ -4355,7 +4355,7 @@ function bindSetup(el) {
     // 任选名单里的操作只重画名单和孵化卡
     if (act === 'egg') { if(!selectEgg(S,v))return; el.querySelectorAll('.pko-tile.on').forEach(n => n.classList.remove('on')); b.classList.add('on'); drawOpenHatch(el); return; }
     if (act === 'gen') { S.gen = +v || 0; el.querySelectorAll('.pko-chip[data-act="gen"]').forEach(n => n.classList.toggle('on', (+n.dataset.v || 0) === S.gen)); drawOpenGrid(el); return; }
-    if (act === 'base') { S.baseOnly = !S.baseOnly; b.classList.toggle('on', S.baseOnly); b.textContent = (S.baseOnly ? '✓ ' : '') + '只看未进化'; drawOpenGrid(el); return; }
+    if (act === 'base') { S.baseOnly = !S.baseOnly; b.classList.toggle('on', S.baseOnly); b.textContent = (S.baseOnly ? '✓ ' : '') + 'Chỉ xem chưa tiến hóa'; drawOpenGrid(el); return; }
     if (act === 'dice') { if (!OPEN_PICK) return; const l = OPENING.filterPick(OPEN_PICK, { q: S.q, gen: S.gen, type: S.type, baseOnly: S.baseOnly }); if (l.length) { if(!selectEgg(S,l[Math.floor(Math.random()*l.length)].n))return; drawOpenGrid(el); drawOpenHatch(el); } return; }
     if (act === 'pick-retry') { OPEN_PICK_ERROR = ''; drawOpenGrid(el); loadOpenPick().then(redrawOpenPick); return; }
     if (act === 'next') {
@@ -4389,8 +4389,8 @@ function bindSetup(el) {
 function customEditor(){const S=setupState;return `<section class="pko-custom"><datalist id="custom-species-list">${Object.keys(SPECIES).map(n=>`<option value="${esc(n)}">`).join('')}</datalist><h3>Tùy chỉnh Pokémon</h3><div class="pko-note">仅沙盒模式开放。上方的初始伙伴选择保留；开启后，以下队伍将替代默认初始伙伴。仓库单独填写，不占队伍位置。</div><label class="pko-custom-toggle"><input type="checkbox" data-custom-enable ${S.customEnabled?'checked':''}>启用自定义队伍与仓库</label>${S.customEnabled?`<div class="pko-custom-err" id="custom-error"></div>${customGroup('customParty','随身队伍',6)}${customGroup('customBox','宝可梦仓库',Infinity)}`:''}</section>`}
 function customGroup(key,title,max){const a=setupState[key];return `<div class="pko-custom-header"><b>${title} · ${a.length}${max===6?' / 6':''}</b><button class="pko-custom-add" data-custom-add="${key}" ${a.length>=max?'disabled':''}>＋ Thêm Pokémon</button></div>${a.length?a.map((p,i)=>customRow(key,p,i)).join(''):`<div class="pko-custom-empty">${key==='customParty'?'添加 1～6 只宝可梦作为开局队伍。':'暂未配置仓库宝可梦，可留空。'}</div>`}`}
 function customRow(key,p,i){const ab=SPECIES[p.name]?.abilities||[];const field=(f,label,input)=>`<div><label>${label}</label>${input}</div>`;const ds=f=>`data-custom-list="${key}" data-custom-index="${i}" data-custom-field="${f}"`;const input=(f,extra='')=>`<input class="pko-in" ${ds(f)} ${extra} value="${esc(p[f])}">`;const sel=(f,vs)=>`<select class="pko-in" ${ds(f)}>${vs.map(v=>`<option ${p[f]===v?'selected':''}>${esc(v)}</option>`).join('')}</select>`;return `<article class="pko-custom-row"><div class="pko-custom-row-head"><span>${key==='customParty'?'Đội hình':'Hộp PC'} ${String(i+1).padStart(2,'0')}</span><button class="pko-custom-remove" data-custom-remove="${key}" data-index="${i}">Xóa</button></div><div class="pko-custom-fields">${field('name','宝可梦名称',input('name','list="custom-species-list" placeholder="输入现有宝可梦名称"'))}${field('level','等级',input('level','type="number" min="1" max="100" step="1"'))}${field('nickname','昵称（可选）',input('nickname','maxlength="20" placeholder="留空使用物种名"'))}${field('gender','性别',sel('gender',['默认',...setupGenderChoices(p.name)]))}${field('nature','性格',sel('nature',['默认',...NATURES]))}${field('ability','特性',sel('ability',['默认',...ab]))}</div></article>`}
-function validateCustom(){const S=setupState;if(S.mode!=='沙盒模式'||!S.customEnabled)return true;let err='';if(S.customParty.length<1||S.customParty.length>6)err='随身队伍需要配置 1～6 只宝可梦。';for(const key of ['customParty','customBox'])for(const [i,p]of S[key].entries()){const tag=(key==='customParty'?'队伍':'仓库')+'第 '+(i+1)+' 只';if(!SPECIES[p.name])err ||= tag+'：请选择现有宝可梦的准确名称。';if(p.gender!=='默认'&&!PKMGender.allowed(SPECIES[p.name]?.id,p.gender))err ||= tag+'：所选性别与物种不符。';if(p.nature!=='默认'&&!NATURES.includes(p.nature))err ||= tag+'：性格无效。';if(p.ability!=='默认'&&!SPECIES[p.name]?.abilities.includes(p.ability))err ||= tag+'：特性不属于该宝可梦。';if(!Number.isInteger(Number(p.level))||Number(p.level)<1||Number(p.level)>100)err ||= tag+'：等级必须是 1～100 的整数。'}if(err){const e=PD.getElementById('custom-error');if(e)e.textContent=err;toast(err);return false}return true}
-function customSummary(){const S=setupState;return `<div class="pko-custom-summary"><b>自定义随身队伍 · ${S.customParty.length} 只</b><ul>${S.customParty.map(p=>`<li>${esc(p.nickname?p.nickname+'（'+p.name+'）':p.name)} · Lv.${esc(p.level)} · ${esc(p.gender)} · ${esc(p.nature)}性格 · ${esc(p.ability)}特性</li>`).join('')}</ul><b>宝可梦仓库 · ${S.customBox.length} 只</b>${S.customBox.length?`<ul>${S.customBox.map(p=>`<li>${esc(p.nickname?p.nickname+'（'+p.name+'）':p.name)} · Lv.${esc(p.level)}</li>`).join('')}</ul>`:'<div>空</div>'}</div>`}
+function validateCustom(){const S=setupState;if(S.mode!=='沙盒模式'||!S.customEnabled)return true;let err='';if(S.customParty.length<1||S.customParty.length>6)err='Đội hình mang theo cần thiết lập từ 1 đến 6 Pokémon.';for(const key of ['customParty','customBox'])for(const [i,p]of S[key].entries()){const tag=(key==='customParty'?'队伍':'仓库')+'第 '+(i+1)+' 只';if(!SPECIES[p.name])err ||= tag+'：请选择现有宝可梦的准确名称。';if(p.gender!=='默认'&&!PKMGender.allowed(SPECIES[p.name]?.id,p.gender))err ||= tag+'：所选性别与物种不符。';if(p.nature!=='默认'&&!NATURES.includes(p.nature))err ||= tag+'：性格无效。';if(p.ability!=='默认'&&!SPECIES[p.name]?.abilities.includes(p.ability))err ||= tag+'：特性不属于该宝可梦。';if(!Number.isInteger(Number(p.level))||Number(p.level)<1||Number(p.level)>100)err ||= tag+'：等级必须是 1～100 的整数。'}if(err){const e=PD.getElementById('custom-error');if(e)e.textContent=err;toast(err);return false}return true}
+function customSummary(){const S=setupState;return `<div class="pko-custom-summary"><b>Đội hình tùy chỉnh · ${S.customParty.length} con</b><ul>${S.customParty.map(p=>`<li>${esc(p.nickname?p.nickname+'（'+p.name+'）':p.name)} · Lv.${esc(p.level)} · ${esc(p.gender)} · ${esc(p.nature)}性格 · ${esc(p.ability)}特性</li>`).join('')}</ul><b>宝可梦仓库 · ${S.customBox.length} 只</b>${S.customBox.length?`<ul>${S.customBox.map(p=>`<li>${esc(p.nickname?p.nickname+'（'+p.name+'）':p.name)} · Lv.${esc(p.level)}</li>`).join('')}</ul>`:'<div>空</div>'}</div>`}
 function freshPokemon(name=''){return {name,level:5,nickname:'',gender:'默认',nature:'默认',ability:'默认'}}
 function installCustom(root){root.addEventListener('change',e=>{const t=e.target;if(t.dataset.customField){const p=setupState[t.dataset.customList][Number(t.dataset.customIndex)];p[t.dataset.customField]=t.value;}if(t.hasAttribute('data-custom-enable')){setupState.customEnabled=t.checked;if(t.checked&&!setupState.customParty.length)setupState.customParty.push(freshPokemon(setupState.starter));renderSetup(root)}else if(t.dataset.customField==='name'){const p=setupState[t.dataset.customList][Number(t.dataset.customIndex)];p.name=t.value.trim();t.value=p.name;p.ability='默认';const select=t.closest('.pko-custom-row')?.querySelector('[data-custom-field=ability]');if(select)select.innerHTML=['默认',...(SPECIES[p.name]?.abilities||[])].map(a=>'<option>'+esc(a)+'</option>').join('');const sexSelect=t.closest('.pko-custom-row')?.querySelector('[data-custom-field=gender]'),choices=['默认',...setupGenderChoices(p.name)];if(!choices.includes(p.gender))p.gender='默认';if(sexSelect)sexSelect.innerHTML=choices.map(a=>'<option'+(a===p.gender?' selected':'')+'>'+esc(a)+'</option>').join('')}});root.addEventListener('input',e=>{const t=e.target;if(t.dataset.customField){const p=setupState[t.dataset.customList][Number(t.dataset.customIndex)];p[t.dataset.customField]=t.value}});root.addEventListener('click',e=>{const add=e.target.closest('[data-custom-add]'),del=e.target.closest('[data-custom-remove]');if(add){const k=add.dataset.customAdd;if(k==='customParty'&&setupState[k].length>=6)return;setupState[k].push(freshPokemon());renderSetup(root)}if(del){setupState[del.dataset.customRemove].splice(Number(del.dataset.index),1);renderSetup(root)}});}
 function makeCustomSetupMon(p, index, box = false) {
@@ -4841,16 +4841,16 @@ function dexFishing(pkm,st){
  return `<div class="pkm-fishing" id="pkmFishingApp"><section class="scene" aria-label="第一人称钓鱼画面"><canvas id="water"></canvas>
   <div class="scene-top"><button class="exit" id="exit">‹ Về mục Gần đây</button><div class="place-name" id="placeName">${esc(loc||'当前水域')}<small>STATUS BAR LOCATION · AUTO</small></div><span class="weather">${esc(label)} · 真实地点${sprayTag}</span></div>
   <div class="landing" id="landing"><div class="splash-pixels"></div><img id="landingSprite" alt="钓上来的宝可梦"><b id="landingName"></b></div>
-  <div class="bite" id="bite"><b>有宝可梦咬钩！</b><small id="biteTime">现在提竿！</small></div>
-  <div class="scene-bottom"><small>FIRST-PERSON / 第一人称</small><strong id="sceneNote">水面很安静，适合抛出第一竿。</strong><span class="water-tag" id="poolTag">${esc(label)}</span></div>
+  <div class="bite" id="bite"><b>Pokémon cắn câu rồi!</b><small id="biteTime">Giật cần ngay!</small></div>
+  <div class="scene-bottom"><small>FIRST-PERSON / Góc nhìn thứ nhất</small><strong id="sceneNote">Mặt nước yên ả, thích hợp để quăng cần đầu tiên.</strong><span class="water-tag" id="poolTag">${esc(label)}</span></div>
  </section><section class="panel" id="fishControls"><div class="panel-label"><span>Hệ thống câu cá · Pokémon gần đây</span><span class="live" id="phase">Sẵn sàng</span></div>
   <div class="selects"><div class="field"><label for="location">Vùng nước thực tế</label><select id="location" disabled><option value="${gamePlace}">${esc(loc||label)} · ${esc(label)}</option></select></div><div class="field"><label for="rod">Cần câu mang theo</label><select id="rod">${rodOptions}</select></div></div><div class="rod-cap" id="rodCap"></div>
-  <div class="state" aria-live="polite"><h2 id="stateTitle">Hôm nay sẽ gặp ai đây?</h2><p id="stateDesc">抛出鱼钩，等待浮漂下沉。咬钩后及时提竿，再根据张力收放鱼线。</p></div>
-  <div class="meters"><div id="tensionSection"><div class="meter-head"><span>Độ căng dây câu</span><span id="tensionValue">50 <small>/ 100</small></span></div><div class="track" id="track"><div class="safe" id="safe">安全区</div><div class="needle" id="needle"></div></div><div class="meter-labels"><span>Quá chùng · Dễ tuột</span><span>Quá căng · Dễ đứt</span></div></div>
+  <div class="state" aria-live="polite"><h2 id="stateTitle">Hôm nay sẽ gặp ai đây?</h2><p id="stateDesc">Quăng lưỡi câu, chờ phao chìm. Khi cá cắn câu hãy giật cần kịp lúc rồi thu/nhả dây theo độ căng.</p></div>
+  <div class="meters"><div id="tensionSection"><div class="meter-head"><span>Độ căng dây câu</span><span id="tensionValue">50 <small>/ 100</small></span></div><div class="track" id="track"><div class="safe" id="safe">Vùng an toàn</div><div class="needle" id="needle"></div></div><div class="meter-labels"><span>Quá chùng · Dễ tuột</span><span>Quá căng · Dễ đứt</span></div></div>
    <div><div class="meter-head"><span>Tiến độ kéo dây</span><span id="progressText">0%</span></div><div class="progress-line"><i id="progress"></i></div></div></div>
-  <div class="subrow"><span id="fishMood">Chưa cắn câu</span><strong id="risk">保持耐心</strong></div>
-  <div class="action"><button id="action" class="primary"><span id="actionText">Quăng cần, chờ cá cắn câu</span></button><div id="actionHint" class="action-caption">点按提竿 · 按住收线 · 松开缓线</div><button id="quick" class="quick" hidden>⚡ Câu nhanh · Bấm vùng xanh để kéo lên ngay</button></div>
-  <div class="practice"><label><input type="checkbox" id="practice">练习辅助（放宽容错）</label></div><button id="previewCatch" class="preview-demo" hidden>Xem trước</button><button id="reset" hidden>Đặt lại</button>
+  <div class="subrow"><span id="fishMood">Chưa cắn câu</span><strong id="risk">Giữ kiên nhẫn</strong></div>
+  <div class="action"><button id="action" class="primary"><span id="actionText">Quăng cần, chờ cá cắn câu</span></button><div id="actionHint" class="action-caption">Chạm để giật cần · Giữ để thu dây · Thả để nới dây</div><button id="quick" class="quick" hidden>⚡ Câu nhanh · Bấm vùng xanh để kéo lên ngay</button></div>
+  <div class="practice"><label><input type="checkbox" id="practice">Hỗ trợ tập luyện (dễ hơn)</label></div><button id="previewCatch" class="preview-demo" hidden>Xem trước</button><button id="reset" hidden>Đặt lại</button>
  </section><div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="result"><div class="seal" id="resultSeal">A NEW WILD ENCOUNTER</div><div class="fish-art" id="fishArt"></div><h2 id="resultTitle">Magikarp hoang dã xuất hiện!</h2><div class="badges"><span id="speciesType">水系</span><span id="speciesLevel">Lv. 12</span><span id="speciesGender">Chưa rõ giới tính</span></div><p id="resultDesc">成功钓起后，这次遭遇才会进入附近列表。</p><button class="primary" id="battle">Về Gần đây · Mở trận thu phục →</button><button class="secondary" id="again">Câu lần nữa</button><button class="secondary quick-again" id="quickAgain" hidden>⚡ Câu nhanh</button></div></div></div>`;
 }
 function stopFishingGame(m){
@@ -9337,7 +9337,7 @@ function renderBall() {
   if (f && voiceOf(f) === 'anime') { const id = cryId(f.species || f.name); if (id && !cryHave.has(id) && !cryMiss.has(id)) probeCry(id); }
   // Keep nodes stable across MVU refreshes; never replace a finger's current target.
   let orb = el.querySelector('.orb');
-  if (!orb) { orb = PD.createElement('button'); orb.type = 'button'; orb.className = 'orb'; orb.title = '拖到屏幕边缘松手可收纳；收纳时首击展开，次击打开队伍栏'; orb.innerHTML = '<img class="ball-art" src="'+BALL_CLOSED_SRC+'" alt="" aria-hidden="true"><span class="count"></span>'; el.appendChild(orb); }
+  if (!orb) { orb = PD.createElement('button'); orb.type = 'button'; orb.className = 'orb'; orb.title = 'Kéo sát mép màn hình để thu gọn; bấm để mở bảng Đội hình'; orb.innerHTML = '<img class="ball-art" src="'+BALL_CLOSED_SRC+'" alt="" aria-hidden="true"><span class="count"></span>'; el.appendChild(orb); }
   if (!orb.querySelector('.ball-art')) { const art=PD.createElement('img'); art.className='ball-art'; art.alt=''; art.setAttribute('aria-hidden','true'); art.src=BALL_CLOSED_SRC; orb.insertBefore(art,orb.firstChild); }
   orb.querySelector('.count').textContent = n;
   let img = el.querySelector('.follower');
@@ -9356,8 +9356,8 @@ function statBlock(s) {
   const [up,down]=K.NATURE_EFFECT[natureZh(s.nature)]||[];
   const cells=K.STAT_KEYS.map(k=>`<span class="${k===up?'up':k===down?'down':''}"><b>${K.STAT_ZH[k]}</b>${st?st[k]:'—'}${k===up?'↑':k===down?'↓':''}<em>个体 ${ivOk(iv[k])?iv[k]:'?'} · 努力 ${Math.max(0,Math.min(252,Math.floor(Number(ev[k])||0)))}/252</em></span>`).join('');
   const evTotal=K.STAT_KEYS.reduce((n,k)=>n+Math.max(0,Math.min(252,Math.floor(Number(ev[k])||0))),0);
-  const bars=`<span><b>亲密度</b><i><u style="width:${friendship/FRIENDSHIP_MAX*100}%"></u></i>${friendship}/255</span><span><b>努力值</b><i><u style="width:${evTotal/510*100}%"></u></i>${evTotal}/510 · 已获得 ${effortEarned(s)}</span>`;
-  return `<details class="stx" open><summary>能力 · 努力值 · 亲密度 <span class="muted">${evTotal}/510 · ${friendship}/255（进化线 160）${esc(K.QUALITY_ZH[s.quality]||'')}${cryLines(s.species||s.name)[0]?' · 叫声「'+esc(cryLines(s.species||s.name)[0])+'」':''}</span></summary><div class="sg">${cells}</div><div class="bd2">${bars}</div></details>`;
+  const bars=`<span><b>Thân mật</b><i><u style="width:${friendship/FRIENDSHIP_MAX*100}%"></u></i>${friendship}/255</span><span><b>Điểm EV</b><i><u style="width:${evTotal/510*100}%"></u></i>${evTotal}/510 · Đã nhận ${effortEarned(s)}</span>`;
+  return `<details class="stx" open><summary>Chỉ số · EV · Thân mật <span class="muted">${evTotal}/510 · ${friendship}/255 (mốc tiến hóa 160)${esc(K.QUALITY_ZH[s.quality]||'')}${cryLines(s.species||s.name)[0]?' · 叫声「'+esc(cryLines(s.species||s.name)[0])+'」':''}</span></summary><div class="sg">${cells}</div><div class="bd2">${bars}</div></details>`;
 }
 function closePanel() {
   const p = PD.getElementById('pkm-kanto-panel'); if (p) p.remove();
@@ -9381,7 +9381,7 @@ function openPanel() {
 function voiceRow(s, where, i) {
   const pref = monVoicePref(s), eff = pref || globalVoice(), st = cryStatus(s);
   const chip = (v, label, title) => `<button type="button" data-op="voice" data-v="${v}" data-i="${i}" data-w="${where}" class="${(pref || '') === v ? 'on' : !pref && v === eff ? 'eff' : ''}" title="${esc(title)}">${label}</button>`;
-  return `<div class="vc"><span class="vl">Tiếng kêu</span><span class="seg">${chip('', '默认', `跟随下方的默认配音（现在是${VOICE_ZH[globalVoice()]}）`)}${chip('anime', '🎬 动漫', '这只用动漫配音')}${chip('game', '🎮 游戏', '这只用游戏配音（原作叫声）')}</span><button type="button" class="hear" data-op="hear" data-i="${i}" data-w="${where}" title="试听一声">▶</button><i class="vs ${st.cls}">${esc(st.text)}</i></div>`;
+  return `<div class="vc"><span class="vl">Tiếng kêu</span><span class="seg">${chip('', 'Mặc định', `跟随下方的默认配音（现在是${VOICE_ZH[globalVoice()]}）`)}${chip('anime', '🎬 Anime', 'Dùng giọng anime cho Pokémon này')}${chip('game', '🎮 Game', 'Dùng tiếng kêu bản game gốc')}</span><button type="button" class="hear" data-op="hear" data-i="${i}" data-w="${where}" title="试听一声">▶</button><i class="vs ${st.cls}">${esc(st.text)}</i></div>`;
 }
 // 打开面板时探测这一页宝可梦有没有动漫录音，探测完刷新一次小字
 const cryUnsure = new Set();
@@ -9438,17 +9438,17 @@ function panelPartyMarkup(pkm) {
     const item = s.item ? ` · ${itemIcon(s.item).replace('class="pk-item"', 'class="pk-item held-img"')} ${esc(s.item)}` : '';
     const hpWidth = Math.round(hp.ratio * 100);
     return `<article class="slot-card ${selected ? 'selected' : ''} ${hp.faint ? 'faint' : ''}" role="button" tabindex="0" data-select="party" data-i="${i}" title="${esc(monName(s))} Lv.${esc(s.lv ?? '?')}">
-      <div class="slot-menu"><button type="button" class="tiny-action" data-op="lead" data-i="${i}" ${s.isLead ? 'disabled title="当前首发"' : 'title="设为首发"'}>${s.isLead ? 'Tiên phong' : 'Đặt tiên phong'}</button></div>
+      <div class="slot-menu"><button type="button" class="tiny-action" data-op="lead" data-i="${i}" ${s.isLead ? 'disabled title="Đang là tiên phong"' : 'title="Đặt làm tiên phong"'}>${s.isLead ? 'Tiên phong' : 'Đặt tiên phong'}</button></div>
       ${spriteImg(s.species || s.name, { shiny: s.shiny }, 'pk-spr party-sprite')}
       <div class="mon-meta"><div class="mon-title"><b>${esc(monName(s))}</b>${s.isLead ? '<span class="tag lead">Tiên phong</span>' : ''}${follows ? '<span class="tag follow">Đi theo</span>' : ''}${hp.faint ? '<span class="tag faint">Ngất</span>' : ''}</div>
       <div class="level-line">Lv.${esc(s.lv ?? '?')} · ${esc(PKMGender.label(s.gender))}${item}</div>
       <div class="hp-row"><span class="hp-bar"><i class="${hp.color}" style="width:${hpWidth}%"></i></span><span class="hp-text">HP ${esc(hp.label)}</span></div>
-      <div class="status-line">${esc(state === '—' ? '状态正常' : state)}</div></div>
+      <div class="status-line">${esc(state === '—' ? 'Bình thường' : state)}</div></div>
     </article>`;
   }).join('');
   const emptyCount = Math.max(0, 6 - party.length);
-  const empties = Array.from({length:emptyCount},()=>'<div class="slot-card empty" aria-label="队伍空位">空位</div>').join('');
-  return `<div class="party-grid party">${cards}${empties}</div><div class="pk-note">队伍 ${party.length}/6 · 呼吸恢复按原规则生效；点击伙伴可查看完整资料。</div>${genderRepairBulkMarkup(pkm)}`;
+  const empties = Array.from({length:emptyCount},()=>'<div class="slot-card empty" aria-label="Ô trống">Trống</div>').join('');
+  return `<div class="party-grid party">${cards}${empties}</div><div class="pk-note">Đội hình ${party.length}/6 · Hồi phục theo quy tắc chuẩn · Bấm vào đồng hành để xem hồ sơ chi tiết.</div>${genderRepairBulkMarkup(pkm)}`;
 }
 function panelStorageMarkup(pkm) {
   const box = pkm.party.box || [];
@@ -9457,33 +9457,33 @@ function panelStorageMarkup(pkm) {
   const start = panelBoxPage * 30;
   const cells = Array.from({length:30},(_,k)=>{
     const i=start+k,s=box[i];
-    if(!hasMon(s)) return '<div class="box-cell bx empty e" aria-label="空仓位"></div>';
+    if(!hasMon(s)) return '<div class="box-cell bx empty e" aria-label="Ô trống"></div>';
     const selected=panelSelection?.scope==='box'&&panelSelection.index===i;
     const follows=!!isFollowing(pkm,s.uid);
     return `<div class="box-cell bx ${selected?'selected sel':''}" data-select="box" data-i="${i}" role="button" tabindex="0" title="${esc(monName(s))} Lv.${esc(s.lv??'?')}">${follows?'<span class="box-follow fo">Đi theo</span>':''}${spriteImg(s.species||s.name,{shiny:s.shiny},'pk-spr')}<small>Lv.${esc(s.lv??'?')}</small></div>`;
   }).join('');
-  return `<div class="storage-grid boxgrid">${cells}</div><div class="pages"><button type="button" data-page="-1" ${pages===1?'disabled':''} aria-label="上一页">Trang trước</button><span>Trang ${panelBoxPage+1} / ${pages} · Hộp PC ${box.length} con · 30 ô/trang</span><button type="button" data-page="1" ${pages===1?'disabled':''} aria-label="下一页">Trang sau</button></div>${genderRepairBulkMarkup(pkm)}`;
+  return `<div class="storage-grid boxgrid">${cells}</div><div class="pages"><button type="button" data-page="-1" ${pages===1?'disabled':''} aria-label="Trang trước">Trang trước</button><span>Trang ${panelBoxPage+1} / ${pages} · Hộp PC ${box.length} con · 30 ô/trang</span><button type="button" data-page="1" ${pages===1?'disabled':''} aria-label="下一页">Trang sau</button></div>${genderRepairBulkMarkup(pkm)}`;
 }
 function panelAudioSettings() {
   let muted = false; try { muted = P.localStorage?.getItem('pkmKantoMute') === '1'; } catch (_) {}
   const gv = globalVoice(), fb = cryFallback(), cvol = cryVol(), tts = ttsReady(), baseVal = lsGet('pkmKantoCryBase') || '';
   const seg = (op, v, label, on, title = '') => `<button type="button" data-op="${op}" data-v="${v}" class="${on ? 'on' : ''}"${title ? ` title="${esc(title)}"` : ''}>${label}</button>`;
   return `<div class="pk-snd">
-    <div class="r"><span class="l">Âm lượng tiếng kêu</span><input type="range" min="0" max="100" step="5" value="${cvol}" data-op="vol" title="叫声音量"><b class="vv">${cvol}</b></div>
-    <div class="r"><span class="l">Giọng mặc định</span><span class="seg">${seg('gvoice', 'anime', '🎬 动漫配音', gv === 'anime', '没单独选过的宝可梦都用动漫配音')}${seg('gvoice', 'game', '🎮 游戏配音', gv === 'game', '没单独选过的宝可梦都用原作游戏叫声')}</span></div>
-    <div class="r"><span class="l">Khi không có âm thanh anime</span><span class="seg">${seg('fallback', 'tts', '🗣️ 语音合成', fb === 'tts', tts ? '用浏览器的中文语音喊它的名字（按体型调音高）' : '这台设备暂时没有中文语音，会自动改播游戏叫声')}${seg('fallback', 'game', '🎮 游戏叫声', fb === 'game', '无动漫录音时播放原作游戏叫声；当前为默认')}${seg('fallback', 'mute', '🔇 不出声', fb === 'mute')}</span></div>
+    <div class="r"><span class="l">Âm lượng tiếng kêu</span><input type="range" min="0" max="100" step="5" value="${cvol}" data-op="vol" title="Âm lượng tiếng kêu"><b class="vv">${cvol}</b></div>
+    <div class="r"><span class="l">Giọng mặc định</span><span class="seg">${seg('gvoice', 'anime', '🎬 Giọng Anime', gv === 'anime', '没单独选过的宝可梦都用动漫配音')}${seg('gvoice', 'game', '🎮 Tiếng Game', gv === 'game', '没单独选过的宝可梦都用原作游戏叫声')}</span></div>
+    <div class="r"><span class="l">Khi không có âm thanh anime</span><span class="seg">${seg('fallback', 'tts', '🗣️ Giọng đọc TTS', fb === 'tts', tts ? '用浏览器的中文语音喊它的名字（按体型调音高）' : '这台设备暂时没有中文语音，会自动改播游戏叫声')}${seg('fallback', 'game', '🎮 游戏叫声', fb === 'game', '无动漫录音时播放原作游戏叫声；当前为默认')}${seg('fallback', 'mute', '🔇 不出声', fb === 'mute')}</span></div>
     ${fb === 'tts' && !tts ? '<div class="warn">这台设备的浏览器暂时没有中文语音：语音合成会自动改播游戏叫声（在系统设置里装上中文语音包后刷新即可）。</div>' : ''}
-    <details class="adv"${baseVal ? ' open' : ''}><summary>动漫录音地址（高级）</summary><div class="r"><input type="text" data-op="cbase" value="${esc(baseVal)}" placeholder="留空 = 网站的 st-bridge/audio/cries/" spellcheck="false"><button type="button" data-op="cbase-save">Lưu</button></div><small>录音按「英文名小写.mp3」命名（pikachu.mp3、mrmime.mp3……对照表见网站 st-bridge/audio/cries/CHECKLIST.md）。只放在自己电脑上：放进酒馆的 public/pkm-cries/，这里填 /pkm-cries/。现在读取：${esc(CRY_BASE)}</small></details>
+    <details class="adv"${baseVal ? ' open' : ''}><summary>Nguồn âm thanh Anime (Nâng cao)</summary><div class="r"><input type="text" data-op="cbase" value="${esc(baseVal)}" placeholder="留空 = 网站的 st-bridge/audio/cries/" spellcheck="false"><button type="button" data-op="cbase-save">Lưu</button></div><small>录音按「英文名小写.mp3」命名（pikachu.mp3、mrmime.mp3……对照表见网站 st-bridge/audio/cries/CHECKLIST.md）。只放在自己电脑上：放进酒馆的 public/pkm-cries/，这里填 /pkm-cries/。现在读取：${esc(CRY_BASE)}</small></details>
     <div class="pk-note">🎬 动漫配音有录音就播你的录音；尚无录音时按上方设置回退。🎮 游戏配音为原作游戏叫声。配音设置保存在当前浏览器。</div>
   </div>`;
 }
 function expPanelMarkup(mon){
   const lv=Math.max(1,Math.min(100,Math.floor(Number(mon.lv)||5)));
-  if(lv>=100)return '<div class="expbar"><i style="width:100%"></i></div><small class="expnote">Lv.100 · 已达最高等级</small>';
+  if(lv>=100)return '<div class="expbar"><i style="width:100%"></i></div><small class="expnote">Lv.100 · Đã đạt cấp tối đa</small>';
   const start=experienceThreshold(mon,lv),next=experienceThreshold(mon,lv+1);
   const raw=mon.exp!=null&&Number.isFinite(Number(mon.exp))?Number(mon.exp):start;
   const total=Math.max(start,Math.min(next,raw)),earned=Math.max(0,total-start),need=Math.max(1,next-start),pct=Math.max(0,Math.min(100,earned/need*100));
-  return `<div class="expbar"><i style="width:${pct.toFixed(1)}%"></i></div><small class="expnote">经验 ${Math.floor(earned)} / ${need} · 升级还需 ${Math.max(0,Math.ceil(next-total))}</small>`;
+  return `<div class="expbar"><i style="width:${pct.toFixed(1)}%"></i></div><small class="expnote">EXP ${Math.floor(earned)} / ${need} · Còn ${Math.max(0,Math.ceil(next-total))} để lên cấp</small>`;
 }
 function battleGearOptionsFor(mon,pkm){
  const api=globalThis.PKMBattleGear;if(!api||!mon)return[];
@@ -9546,9 +9546,9 @@ function battleGearMarkup(mon,pkm,index){
  const itemGear=gear&&(gear.kind==='mega'||gear.kind==='z');
  return `<section class="detail-section battle-gear"><h5 class="section-title">Vật phẩm mang theo · Hệ thống chiến đấu</h5>`+
   `<div class="battle-gear-current">携带：${esc(now.held||'无')}${now.mech?` · 战斗系统：${esc(now.mech)}`:''}</div>`+
-  `<div class="battle-gear-controls"><select data-held-select ${any?'':'disabled'} aria-label="选择要携带的道具"><option value="">${any?'从背包选择要携带的道具…':'背包里没有可携带的道具'}</option>${stoneOpts?`<optgroup label="超级进化石 / Ｚ纯晶（带上即可发动）">${stoneOpts}</optgroup>`:''}${plainOpts?`<optgroup label="携带道具">${plainOpts}</optgroup>`:''}</select>`+
+  `<div class="battle-gear-controls"><select data-held-select ${any?'':'disabled'} aria-label="Chọn vật phẩm mang theo"><option value="">${any?'Chọn vật phẩm mang theo từ túi…':'Túi đồ chưa có vật phẩm mang theo'}</option>${stoneOpts?`<optgroup label="Đá Mega / Pha lê Z (mang vào là kích hoạt)">${stoneOpts}</optgroup>`:''}${plainOpts?`<optgroup label="携带道具">${plainOpts}</optgroup>`:''}</select>`+
   `<button type="button" class="action primary" data-op="held-set" data-i="${index}" ${any?'':'disabled'}>Trang bị</button>${now.held?`<button type="button" class="action" data-op="held-clear" data-i="${index}">Tháo ra</button>`:''}</div>`+
-  `<div class="battle-gear-controls" style="margin-top:6px"><select data-mech-select ${hasDev?'':'disabled'} aria-label="极巨化或太晶化"><option value="">${hasDev?(itemGear?'（当前用进化石 / 纯晶）改用极巨化、太晶化…':'不使用极巨化 / 太晶化'):'极巨化 / 太晶化：背包里需要有极巨腕带或太晶珠'}</option>${devOpts}</select>`+
+  `<div class="battle-gear-controls" style="margin-top:6px"><select data-mech-select ${hasDev?'':'disabled'} aria-label="Dynamax hoặc Terastal"><option value="">${hasDev?(itemGear?'(Đang dùng Đá Mega / Pha lê Z) Đổi sang Dynamax / Terastal…':'Không dùng Dynamax / Terastal'):'Dynamax / Terastal: Túi đồ chưa có需要有极巨腕带或太晶珠'}</option>${devOpts}</select>`+
   `<button type="button" class="action" data-op="mech-set" data-i="${index}" ${hasDev?'':'disabled'}>Thiết lập</button></div>`+
   `<small class="battle-gear-note">超级进化石、Ｚ纯晶就是携带道具，带上后进入对战即可发动（进化石只列出本宝可梦有对应形态的；Ｚ纯晶需要有同属性招式）。极巨化、太晶化不占携带位，靠背包里的极巨腕带、太晶珠发动。一只宝可梦同一时间只能指定一种战斗系统；换下来的道具会放回背包。</small></section>`;
 }
@@ -9658,7 +9658,7 @@ async function promptGenderRepair(all,choice){
 }
 function panelDetailMarkup(pkm) {
   const selection=panelSelection;
-  const empty='<div class="detail-hero"><div class="detail-name"><b>选择一只宝可梦</b><small>点击队伍或仓库里的伙伴查看详细资料</small></div></div>';
+  const empty='<div class="detail-hero"><div class="detail-name"><b>Chọn một Pokémon</b><small>Bấm vào đồng hành trong đội hoặc Hộp PC để xem chi tiết</small></div></div>';
   if(!selection)return empty+panelAudioSettings();
   const list=selection.scope==='party'?pkm.party.slots:pkm.party.box,s=list?.[selection.index];
   if(!hasMon(s)){panelSelection=null;return empty+panelAudioSettings();}
@@ -9667,8 +9667,8 @@ function panelDetailMarkup(pkm) {
   const heldNow=heldSummary(s),heldShown=heldNow.held;
   const itemHtml=(heldShown?`<span title="${esc(heldShown)}">${itemIcon(heldShown).replace('class="pk-item"','class="pk-item held-img"')} ${esc(heldShown)}</span>`:'无')+(heldNow.mech?`<small style="display:block;opacity:.8">${esc(heldNow.mech)}</small>`:'');
   const hpLabel=hp.label,moves=(s.moves||[]).filter(Boolean);
-  const moveMarkup=moves.length?moves.map(m=>{const id=moveIdOf(m),label=id?zhMove(id):'未收录招式（请更正配置）',pp=ppText(s,m);return `<div class="move"><span>${esc(label)}</span><small>${pp?`PP ${esc(pp)}`:'PP —'}</small></div>`;}).join(''):'<div class="move"><span>Chưa ghi nhận chiêu</span><small>—</small></div>';
-  const pendingMoveMarkup=Array.isArray(s.pendingMoves)&&s.pendingMoves.length?`<div class="pk-note" style="margin-top:8px"><b>待学习招式：${s.pendingMoves.map(x=>esc(x.name||zhMove(x.move)||x.move)).join('、')}</b><br>招式栏已满，选择要替换的旧招式。<button type="button" class="action primary" data-op="learn-pending" style="margin-top:6px">Chọn học</button></div>`:'';
+  const moveMarkup=moves.length?moves.map(m=>{const id=moveIdOf(m),label=id?zhMove(id):'Chiêu chưa có trong dữ liệu',pp=ppText(s,m);return `<div class="move"><span>${esc(label)}</span><small>${pp?`PP ${esc(pp)}`:'PP —'}</small></div>`;}).join(''):'<div class="move"><span>Chưa ghi nhận chiêu</span><small>—</small></div>';
+  const pendingMoveMarkup=Array.isArray(s.pendingMoves)&&s.pendingMoves.length?`<div class="pk-note" style="margin-top:8px"><b>Chiêu chờ học: ${s.pendingMoves.map(x=>esc(x.name||zhMove(x.move)||x.move)).join('、')}</b><br>招式栏已满，选择要替换的旧招式。<button type="button" class="action primary" data-op="learn-pending" style="margin-top:6px">Chọn học</button></div>`:'';
   const pCount=pkm.party.slots.filter(hasMon).length,voice=voiceRow(s,where,selection.index),evs=effortValues(s),evTotal=K.STAT_KEYS.reduce((n,k)=>n+evs[k],0);
   const evEarnedTotal=effortEarned(s),evUnspent=Math.max(0,evEarnedTotal-evTotal);
   const effortMarkup=`<section class="detail-section effort-editor" data-ev-budget="${evEarnedTotal}"><h5 class="section-title">Điểm EV · Đã phân bổ ${evTotal}/510 · Đã nhận ${evEarnedTotal}/510</h5><small class="ev-preview" data-ev-preview>当前输入合计：${evTotal} · 未分配 ${evUnspent}</small><p class="pk-note">努力值只能通过<b>战斗结算</b>（击败宝可梦按种族产出）和六项<b>增强剂</b>（每瓶 +10）获得；这里只是把已获得的额度重新分配到六项上，不会凭空增加。单项最多 252、合计最多 510，未分配的额度会保留。</p><div class="facts">${K.STAT_KEYS.map(k=>`<label class="fact"><span>${EFFORT_LABELS[k]}</span><input type="number" min="0" max="252" step="1" value="${evs[k]}" data-ev-stat="${k}" aria-label="${EFFORT_LABELS[k]}努力值"></label>`).join('')}</div><div class="actions"><button type="button" class="action" data-op="effort-recommend">Tự động gợi ý</button><button type="button" class="action" data-op="effort-clear">Xóa phân bổ</button><button type="button" class="action primary" data-op="effort-save">Lưu phân bổ</button></div></section>`;
@@ -9698,7 +9698,7 @@ function panelSelect(scope, index) {
 function renderPanel() {
   let el=PD.getElementById('pkm-kanto-panel');
   if(!el){
-    el=PD.createElement('div');el.id='pkm-kanto-panel';el.className='pkb show';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','宝可梦队伍栏');PD.documentElement.appendChild(el);
+    el=PD.createElement('div');el.id='pkm-kanto-panel';el.className='pkb show';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Bảng đội hình Pokémon');PD.documentElement.appendChild(el);
     el.addEventListener('click',onPanelClick);
     el.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const pick=e.target.closest?.('[data-select]');if(!pick)return;e.preventDefault();panelSelect(pick.dataset.select,Number(pick.dataset.i));});
     el.addEventListener('input',onPanelInput);el.addEventListener('change',onPanelChange);
@@ -9713,9 +9713,9 @@ function renderPanel() {
   const resetIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-6.6 8-13A8 8 0 1 0 4 9c0 6.4 8 13 8 13Z" fill="#ff557c"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>';
   const soundIcon=muted?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8M18.5 5.5a9.5 9.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const closeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
-  el.innerHTML=`<header class="panel-head pb-head"><span class="head-ball" aria-hidden="true"></span><div class="title"><b>宝可梦队伍</b><small>队伍、仓库与伙伴资料</small></div><div class="header-actions"><button type="button" class="head-action pb-x" data-op="center-heal" ${canHealAtCenter(pkm)?'':'disabled'} title="仅在宝可梦中心治疗全队">Hồi phục</button><button type="button" class="head-action pb-x reset-action" data-op="resetpos" title="把精灵球放回右下角">${resetIcon}</button><button type="button" class="head-action pb-x" data-op="mute" title="切换跟随叫声">${muted?'Âm thanh: Tắt':'Âm thanh: Bật'}</button></div><button type="button" class="close-btn pb-x" data-op="close" aria-label="关闭队伍栏">×</button></header>
-  <nav class="tabbar"><button type="button" class="tab ${panelTab==='party'?'active on':''}" data-tab="party">队伍 <span class="tab-count">${count}/6</span></button><button type="button" class="tab ${panelTab==='box'?'active on':''}" data-tab="box">电脑仓库 <span class="tab-count">${pkm.party.box.length}</span></button></nav>
-  <div class="panel-body pb-body"><section class="list-pane pb-left"><div class="pane-top"><strong>${panelTab==='party'?'队伍伙伴':'电脑仓库'}</strong><span>${panelTab==='party'&&starterClaimable(pkm)?'<button type="button" data-op="claim-reserved" style="color:#402500;background:#ffd355;padding:5px 9px;border-radius:9px;border:0;font-weight:bold;cursor:pointer">Xác nhận nhận Pikachu</button>':panelTab==='party'?'选择宝可梦查看详情':`第 ${panelBoxPage+1} 页 · 每页 30 格`}</span></div>${panelTab==='party'?panelPartyMarkup(pkm):panelStorageMarkup(pkm)}</section><section class="detail-pane pb-right ${panelSelection?'show':''}">${panelDetailMarkup(pkm)}</section></div>
+  el.innerHTML=`<header class="panel-head pb-head"><span class="head-ball" aria-hidden="true"></span><div class="title"><b>Đội hình Pokémon</b><small>Đội hình, Hộp PC & Hồ sơ đồng hành</small></div><div class="header-actions"><button type="button" class="head-action pb-x" data-op="center-heal" ${canHealAtCenter(pkm)?'':'disabled'} title="Chỉ hồi phục toàn đội khi ở Trung tâm Pokémon">Hồi phục</button><button type="button" class="head-action pb-x reset-action" data-op="resetpos" title="Đưa Poké Ball về lại góc dưới phải">${resetIcon}</button><button type="button" class="head-action pb-x" data-op="mute" title="Bật / Tắt tiếng kêu đồng hành">${muted?'Âm thanh: Tắt':'Âm thanh: Bật'}</button></div><button type="button" class="close-btn pb-x" data-op="close" aria-label="Đóng bảng đội hình">×</button></header>
+  <nav class="tabbar"><button type="button" class="tab ${panelTab==='party'?'active on':''}" data-tab="party">Đội hình <span class="tab-count">${count}/6</span></button><button type="button" class="tab ${panelTab==='box'?'active on':''}" data-tab="box">Hộp PC <span class="tab-count">${pkm.party.box.length}</span></button></nav>
+  <div class="panel-body pb-body"><section class="list-pane pb-left"><div class="pane-top"><strong>${panelTab==='party'?'Đồng hành trong đội':'Hộp PC'}</strong><span>${panelTab==='party'&&starterClaimable(pkm)?'<button type="button" data-op="claim-reserved" style="color:#402500;background:#ffd355;padding:5px 9px;border-radius:9px;border:0;font-weight:bold;cursor:pointer">Xác nhận nhận Pikachu</button>':panelTab==='party'?'Chọn Pokémon để xem chi tiết':`Trang ${panelBoxPage+1} · 30 ô/trang`}</span></div>${panelTab==='party'?panelPartyMarkup(pkm):panelStorageMarkup(pkm)}</section><section class="detail-pane pb-right ${panelSelection?'show':''}">${panelDetailMarkup(pkm)}</section></div>
   <footer class="panel-foot pb-foot"><span>Bấm vào Pokémon để xem chi tiết</span><span>Đội hình ${count}/6 · Hộp PC ${pkm.party.box.length} con</span></footer><div class="toast"></div>`;
   placePanel();updateEffortPreview();
   placeClaim();
@@ -10526,7 +10526,7 @@ function enterBattleOverlay(m) {
   try { overlay.showPopover?.(); } catch (_) {}
   P.setTimeout(() => { if (modal === m) ensureBattleOverlayOnTop(m); }, 0);
   const btn = m.el.querySelector('[data-op=fullscreen]');
-  if (btn) { btn.textContent = (isBattleNativeFullscreen() || m.pseudoFullscreen) ? '退出全屏' : '全屏'; btn.setAttribute('aria-label', '浏览器全屏'); }
+  if (btn) { btn.textContent = (isBattleNativeFullscreen() || m.pseudoFullscreen) ? 'Thoát toàn màn hình' : 'Toàn màn hình'; btn.setAttribute('aria-label', 'Toàn màn hình trình duyệt'); }
   syncOverlayViewport(m);
 }
 function syncOverlayViewport(m) {
@@ -10552,7 +10552,7 @@ function exitBattleOverlay(m) {
   m.overlayParent = null;
   m.overlayNext = null;
   const btn = m.el.querySelector('[data-op=fullscreen]');
-  if (btn) { btn.textContent = '全屏'; btn.setAttribute('aria-label', '浏览器全屏'); }
+  if (btn) { btn.textContent = 'Toàn màn hình'; btn.setAttribute('aria-label', 'Toàn màn hình trình duyệt'); }
   try { m.el._viewportSync?.(); } catch (_) {}
 }
 function isBattleNativeFullscreen() {
@@ -10689,7 +10689,7 @@ async function launchBattle(m) {
     if(modal!==m||m.started||m.done||m.selecting||m.el.querySelector('.pkm-battle-error'))return;
     const note=PD.createElement('div');note.className='pkm-load-wait';note.setAttribute('role','status');
     note.style.cssText='position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:9;width:max-content;max-width:90%;padding:8px 14px;border-radius:10px;background:#ffefc9;color:#573912;pointer-events:none;font:14px/1.5 sans-serif';
-    note.textContent='对战页仍在加载。长时间没有响应时，可返回后重试。';
+    note.textContent='Trang chiến đấu đang tải. Nếu chờ quá lâu, hãy quay lại và thử lại.';
     m.el.append(note);
   },15000);
 }
@@ -10714,7 +10714,7 @@ function closeBattle(silent) {
   m.el.remove();
   if(m.needsMoveChoice)schedulePendingMovePrompt();
   if (m.sess) { if (!m.done) m.sess.status = 'idle'; entryStatus(m.sess); }
-  if (!m.done && silent !== true) toast(m.frame ? '对战没有结束，已放弃。可以重新点“开始对战”。' : '还没开战，已取消。可以重新点“开始对战”。');
+  if (!m.done && silent !== true) toast(m.frame ? 'Trận đấu chưa kết thúc, đã hủy bỏ. Bạn có thể bấm lại "Bắt đầu chiến đấu".' : 'Chưa vào trận, đã hủy. Bạn có thể bấm lại "Bắt đầu chiến đấu".');
 }
 function onEngineMessage(d) {
   const m = modal; if (!m) return;
@@ -10751,7 +10751,7 @@ function onEngineMessage(d) {
       setSettlementNotice(m,[`${r.outcomeZh}：结果已保存。`,r.rental?'考场借用：只记录胜负与图鉴，借用的宝可梦已归还，你的队伍没有变化。':'',xp?'经验：'+xp:'',ev?'努力值：'+ev:'',r.evolutionBalls?`脱壳忍者进化额外消耗：精灵球×${r.evolutionBalls}`:'',notice?'注意：'+notice:'',r.batched?'返回后可在附近列表结束刷级并回剧情。':'返回后可发送结果继续剧情。'].filter(Boolean).join('\n'),!!notice);
       if(notice)toast(notice,'warning');
       postBattleRewards(m,r);
-      const b = m.el.querySelector('[data-op=close]'); if (b) b.textContent = '返回剧情 ›';
+      const b = m.el.querySelector('[data-op=close]'); if (b) b.textContent = 'Về cốt truyện ›';
       if (m.sess) { m.sess.status = 'ended'; m.sess.summary = r.summary; m.sess.finishedFormat=m.fmt?.label; entryStatus(m.sess); }
     }).catch(err => { m.settling=false;LOG('写回失败', err);setSettlementNotice(m,'结果未保存：'+(err?.message||err),true);setBar('结果写回失败：' + (err?.message || err)); toast('对战结果写回变量失败：' + (err?.message || err), 'error'); });
   }
@@ -11398,8 +11398,8 @@ function renderStarterClaim(){
   if(el){placeClaim(el);return;}
   el=PD.createElement('div');el.id='pkm-claim-starter';el.setAttribute('role','group');
   el.style.cssText='position:fixed;z-index:2147481800;box-sizing:border-box;overflow:auto;left:10px;top:10px;bottom:auto;max-width:calc(100vw - 20px);padding:10px 12px;background:#fff9de;color:#503b18;border:2px solid #d29c24;border-radius:12px;box-shadow:0 3px 18px #0003;font:13px/1.45 sans-serif';
-  const text=PD.createElement('div');text.textContent='皮卡丘已预登记，确认后加入队伍。';el.appendChild(text);
-  const button=PD.createElement('button');button.type='button';button.textContent='确认领取皮卡丘';button.style.cssText='margin-top:7px;padding:7px 12px;border:0;border-radius:8px;background:#e3ac29;color:#251c0b;font-weight:bold;cursor:pointer';
+  const text=PD.createElement('div');text.textContent='Pikachu đã đăng ký trước, xác nhận để thêm vào đội hình.';el.appendChild(text);
+  const button=PD.createElement('button');button.type='button';button.textContent='Xác nhận nhận Pikachu';button.style.cssText='margin-top:7px;padding:7px 12px;border:0;border-radius:8px;background:#e3ac29;color:#251c0b;font-weight:bold;cursor:pointer';
   button.onclick=()=>takeStarter(button);
   el.appendChild(button);PD.body.appendChild(el);
   placeClaim(el);
@@ -11422,7 +11422,7 @@ function rekickFrames() {
     const root = doc.getElementById('pkdex-root');
     if (root && !root.querySelector('.pkdex')) { try { mountDex(f.contentWindow, root); } catch (e) { LOG(e); } return; }
     const st = doc.getElementById('status');
-    if (st && /没有连上对战系统|正在读取对战块/.test(st.textContent || '') && (f.getAttribute('srcdoc') || '').includes(CH)) { try { f.srcdoc = f.getAttribute('srcdoc'); } catch (_) {} }
+    if (st && /没有连上对战系统|正在读取对战块|Đang đọc dữ liệu trận đấu|Chưa kết nối hệ thống chiến đấu/.test(st.textContent || '') && (f.getAttribute('srcdoc') || '').includes(CH)) { try { f.srcdoc = f.getAttribute('srcdoc'); } catch (_) {} }
   });
 }
 function onChatEvent(recheck=false) {
@@ -11477,7 +11477,7 @@ function onGenerationAfterCommands(type,options,dryRun){
     try{ctx()?.stopGeneration?.();}catch(e){LOG('此宿主未能取消生成',e);}
     let el=PD.getElementById('pkm-setup-warning');
     if(!el){el=PD.createElement('div');el.id='pkm-setup-warning';el.setAttribute('role','alert');el.style.cssText='position:fixed;z-index:2147483645;top:68px;right:8px;max-width:min(480px,calc(100vw - 28px));padding:10px 12px;border:2px solid #c98d37;border-radius:10px;background:#fff7df;color:#5c3e16;font:13px/1.5 sans-serif';PD.body.appendChild(el);}
-    el.textContent='尚未检测到训练家登记。请先在开场界面完成档案，再开始剧情；若宿主未能停止生成，请手动停止。本提示不会覆盖旧档。';
+    el.textContent='Chưa phát hiện hồ sơ Huấn luyện viên. Hãy hoàn tất đăng ký ở màn mở đầu trước khi bắt đầu cốt truyện; thông báo này không ghi đè bản lưu cũ.';
     generationInFlight=false;rerenderSetups(true);refreshInjection();return;
   }
   PD.getElementById('pkm-setup-warning')?.remove();
@@ -12067,7 +12067,7 @@ function purchaseMoveMachine(pkm,moveName){
 async function showMoveMachineShop(){
  try{await TM_COMPATIBILITY_READY;}catch(_){}if(!TM_COMPATIBILITY){toast('招式学习器兼容表未加载；为避免出现非列表招式或不兼容招式，商店暂不可用。','warning');return;}
  const rows=machineMoveRows(),d=PD.createElement('div');d.id='pkm-machine-shop';d.className='pkb';
- d.innerHTML=`<div class="care-card" style="max-width:720px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column"><h3>Cửa hàng TM</h3><p>招式表按 <b>Bulbapedia《List of TMs》</b> 逐代核对：第一世代 50、第二 50、第三 50、第四 92、第五 95、第六 100、第七 100、LGPE 60、剑盾 100、BDSP 100（秘传机改号 TM93–100）、朱紫 229、Z-A 107 + Mega Dimension 53，取并集共 ${rows.length} 招。每种各售一台、1000 声望；购买后可重复使用。学习招式时仍按宝可梦与 TM 兼容表过滤。</p><input type="search" data-tm-search placeholder="搜索招式名称 / 编号（如 十万伏特、TM24、tm24）" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #ccd3df;border-radius:9px;margin:6px 0"><div data-tm-list style="overflow:auto;min-height:120px;max-height:55vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px"></div><div class="acts"><span data-tm-balance>Danh vọng: ${Number(readPkm().player?.reputation)||0}</span><button type="button" class="ghost" data-tm-close>Đóng</button></div></div>`;PD.body.append(d);
+ d.innerHTML=`<div class="care-card" style="max-width:720px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column"><h3>Cửa hàng TM</h3><p>招式表按 <b>Bulbapedia《List of TMs》</b> 逐代核对：第一世代 50、第二 50、第三 50、第四 92、第五 95、第六 100、第七 100、LGPE 60、剑盾 100、BDSP 100（秘传机改号 TM93–100）、朱紫 229、Z-A 107 + Mega Dimension 53，取并集共 ${rows.length} 招。每种各售一台、1000 声望；购买后可重复使用。学习招式时仍按宝可梦与 TM 兼容表过滤。</p><input type="search" data-tm-search placeholder="Tìm tên chiêu / mã TM (vd: Thunderbolt, TM24)" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #ccd3df;border-radius:9px;margin:6px 0"><div data-tm-list style="overflow:auto;min-height:120px;max-height:55vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px"></div><div class="acts"><span data-tm-balance>Danh vọng: ${Number(readPkm().player?.reputation)||0}</span><button type="button" class="ghost" data-tm-close>Đóng</button></div></div>`;PD.body.append(d);
  const draw=()=>{const q=String(d.querySelector('[data-tm-search]')?.value||'').trim().toLowerCase(),pkm=readPkm(),bag=pkm.player?.bag||{},list=d.querySelector('[data-tm-list]');if(!list)return;const raw=q.replace(/^#/,'').replace(/^tm/,'');
   const filtered=rows.filter(x=>{if(!q)return true;if(x.name.toLowerCase().includes(q)||x.id.includes(q))return true;if(!raw)return false;const nums=x.numbers||{};return Object.values(nums).some(n=>String(n)===raw);});
   list.innerHTML=filtered.map(x=>{const sku=MOVE_MACHINE_PREFIX+x.name,owned=Number(bag[sku])>0,tag=tmNumbersOf(x.id);return `<div style="border:1px solid #d8deea;border-radius:9px;padding:7px;display:flex;align-items:center;justify-content:space-between;gap:6px"><span><b>${esc(x.name)}</b><small style="display:block;opacity:.7">${tag?esc(tag)+' · ':''}${esc(x.id)}</small></span><button type="button" class="${owned?'ghost':'blue'}" data-tm-buy="${esc(x.id)}" ${owned?'disabled':''}>${owned?'Đã mua':'1000 Danh vọng'}</button></div>`;}).join('')||'<div class="pk-note">没有匹配的招式。</div>';const balance=d.querySelector('[data-tm-balance]');if(balance)balance.textContent=`声望：${Number(pkm.player?.reputation)||0} · 每台 1000 · 共 ${rows.length} 台`};
@@ -12098,18 +12098,18 @@ async function showMoveAdjust(id){
  const row=m=>`<label class="mv-row${m.checked?' is-on':''}" data-src="${m.src}" data-name="${esc(m.x.name)} ${esc(m.mid||'')} ${esc(m.type)} ${esc(m.cat)}" style="--tc:${color(m.type)}"><input type="checkbox" class="mv-cb" data-move-pick="${m.i}" ${m.checked?'checked':''}><span class="mv-band"></span><span class="mv-main"><span class="mv-top"><b class="mv-name">${esc(m.x.name)}</b>${pill(m.type)}${m.cat?`<span class="mv-cat cat-${m.cat==='物理'?'phy':m.cat==='特殊'?'spe':'sta'}">${esc(m.cat)}</span>`:''}${m.stab?'<span class="mv-stab" title="招式属性与宝可梦相同，威力×1.5">Đồng hệ ×1.5</span>':''}<span class="mv-src src-${m.src}">${esc(m.srcLabel)}</span><span class="mv-check" aria-hidden="true"></span></span>${data?`<span class="mv-stats">${stat('威力',m.cat==='变化'?'—':m.bp>1?m.bp:'视情况')}${stat('命中',m.acc===0?'必中':m.acc+'%')}${stat('PP',m.left!=null&&Number.isFinite(m.left)&&m.left<m.pp?`${m.left}<small>/${m.pp}</small>`:m.pp)}${m.pri?stat('先制',(m.pri>0?'+':'')+m.pri,m.pri>0?'pri-up':'pri-down'):''}${m.tgt?stat('范围',esc(MV_TARGET[m.tgt]||m.tgt)):''}</span><span class="mv-desc">${esc(m.desc)}</span>`:`<span class="mv-stats">${stat('PP',m.pp||'—')}</span>`}</span></label>`;
  const tabs=[['all','全部',info.length],['cur','当前',counts.cur||0],['lv','等级回忆',counts.lv||0],['old','曾经学会',counts.old||0],['tm','学习机',counts.tm||0]].filter(t=>t[0]==='all'||t[2]>0);
  const d=PD.createElement('div');d.id='pkm-move-adjust';d.className='pkb';
- d.innerHTML=`<div class="care-card mv-card" role="dialog" aria-label="调整招式">
+ d.innerHTML=`<div class="care-card mv-card" role="dialog" aria-label="Chỉnh chiêu">
  <header class="mv-hero"><div class="mv-hero-spr">${spriteImg(mon.species||mon.name)}</div><div class="mv-hero-txt"><div class="mv-hero-k">Chỉnh chiêu</div><div class="mv-hero-name">${esc(monName(mon))}<span>Lv.${esc(mon.lv??'?')}</span></div><div class="mv-hero-types">${monTypes.map(pill).join('')}</div></div><button type="button" class="mv-x" data-move-close aria-label="关闭">×</button></header>
  <div class="mv-slots" data-move-slots></div>
  <div class="mv-tools"><div class="mv-tabs">${tabs.map((t,k)=>`<button type="button" class="mv-tab${k?'':' on'}" data-move-tab="${t[0]}">${t[1]}<em>${t[2]}</em></button>`).join('')}</div><input type="search" class="mv-search" data-move-search placeholder="搜索招式 / 属性 / 物理特殊"></div>
- <div class="mv-list" data-move-list>${info.map(row).join('')||'<div class="mv-empty">暂无可选招式。</div>'}<div class="mv-empty" data-move-none hidden>没有匹配的招式。</div></div>
+ <div class="mv-list" data-move-list>${info.map(row).join('')||'<div class="mv-empty">Chưa có chiêu nào để chọn.</div>'}<div class="mv-empty" data-move-none hidden>Không tìm thấy chiêu phù hợp.</div></div>
  <details class="mv-help"><summary>看不懂这些数值？</summary><ul><li><b>物理 / 特殊</b>：物理招式看攻击与防御，特殊招式看特攻与特防；<b>变化</b>招式不直接造成伤害（如提升能力、异常状态）。</li><li><b>威力</b>越高伤害越大；<b>命中</b>是命中率，“必中”不会落空。</li><li><b>Đồng hệ ×1.5</b>：招式属性与这只宝可梦的属性相同，伤害提高 50%。</li><li><b>PP</b>是可用次数；<b>先制</b>为正时比对手先出手。</li><li>当前招式保留剩余 PP；已遗忘的招式恢复原 PP；首次学会的招式按满 PP。学习机可重复使用，不会消耗。</li></ul></details>
  <footer class="mv-foot"><span class="mv-count" data-move-count></span><button type="button" class="mv-btn ghost" data-move-close>Hủy</button><button type="button" class="mv-btn primary" data-move-save>Lưu bộ chiêu</button></footer></div>`;
  PD.body.append(d);
  const update=()=>{
   const picked=[...d.querySelectorAll('[data-move-pick]:checked')].map(x=>info[Number(x.dataset.movePick)]).filter(Boolean),c=picked.length;
   d.querySelectorAll('.mv-row').forEach(r=>{const cb=r.querySelector('[data-move-pick]');r.classList.toggle('is-on',cb.checked);r.classList.toggle('is-full',!cb.checked&&c>=4);});
-  const lab=d.querySelector('[data-move-count]');if(lab)lab.innerHTML=`已选 <b>${c}</b> / 4`;
+  const lab=d.querySelector('[data-move-count]');if(lab)lab.innerHTML=`Đã chọn <b>${c}</b> / 4`;
   const slots=d.querySelector('[data-move-slots]');if(slots)slots.innerHTML=[0,1,2,3].map(k=>{const m=picked[k];return m?`<div class="mv-slot" style="--tc:${color(m.type)}"><span class="mv-slot-n">${k+1}</span><b>${esc(m.x.name)}</b><small>${esc(m.type||'')}${m.cat?' · '+esc(m.cat):''}</small></div>`:`<div class="mv-slot empty"><span class="mv-slot-n">${k+1}</span><b>空</b><small>点击下方招式加入</small></div>`;}).join('');
   const save=d.querySelector('[data-move-save]');if(save)save.disabled=c>4;
  };

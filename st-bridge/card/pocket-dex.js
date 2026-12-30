@@ -165,7 +165,7 @@
     <span class="twin" aria-hidden="true"></span>
     <div class="stage"><section class="panel" id="dock" role="dialog" aria-labelledby="caption" aria-modal="false" style="visibility:hidden" inert>
     <div class="shade" aria-hidden="true"></div>
-    <div class="cap"><span class="name" id="caption" aria-live="polite"></span><button class="handle" type="button" aria-hidden="true" tabindex="-1" inert></button><button class="fold" type="button" aria-label="收起图鉴" title="收起图鉴"></button></div>
+    <div class="cap"><span class="name" id="caption" aria-live="polite"></span><button class="handle" type="button" aria-hidden="true" tabindex="-1" inert></button><button class="fold" type="button" aria-label="Thu gọn Pokédex" title="Thu gọn Pokédex"></button></div>
     <div class="viewport"><div class="wait" role="status"><span></span><button type="button" class="retry" hidden>Kết nối lại</button></div></div>
     <div class="lid" aria-hidden="true" hidden><div class="cast"></div><div class="leaf"><div class="front"></div><i class="edge"></i></div></div>
     <div class="sheen" aria-hidden="true"><i></i></div>

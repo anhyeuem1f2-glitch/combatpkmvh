@@ -62,7 +62,7 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
   const IT_ALIAS = { '老旧鱼竿': '破旧钓竿', '旧鱼竿': '破旧钓竿', '破旧鱼竿': '破旧钓竿', '鱼竿': '破旧钓竿', '钓竿': '破旧钓竿', '好鱼竿': '好钓竿', '厉害鱼竿': '厉害钓竿', '脚踏车': '自行车', '单车': '自行车', '解毒剂': '解毒药', '麻痹药': '解麻药', '解麻痹药': '解麻药', '烧伤药': '灼伤药', '全复药': '全复药', '圣特安努号船票': '船票', '地图': '城镇地图', '学习机': '学习装置', '解烧伤药': '灼伤药', '穿洞绳': '离洞绳', '宝可梦玩偶': '皮皮玩偶', 'HP增强剂': 'ＨＰ增强剂', '击中要害': '要害攻击' };
   const itemById = {}; Object.keys(DATA.IT).forEach(k => { itemById[DATA.IT[k][0]] = k; });
   function item(name) {
-    const s = String(name || '').trim(); const regional=host.PKMRegionalDex?.item(s);if(regional)return regional;if(isMoveMachineName(s))return{name:s,id:'',pk:0,d:'招式学习机。到队伍的招式调整中，为兼容的宝可梦选择对应招式；可重复使用，不消耗。'};const pp=ppItemInfo(s);if(pp)return{name:s,id:pp.sprite,pk:1,d:pp.description};const k = DATA.IT[s] ? s : IT_ALIAS[s] && DATA.IT[IT_ALIAS[s]] ? IT_ALIAS[s] : itemById[s.toLowerCase().replace(/[\s_]+/g, '-')] || null;
+    const s = String(name || '').trim(); const regional=host.PKMRegionalDex?.item(s);if(regional)return regional;if(isMoveMachineName(s))return{name:s,id:'',pk:0,d:'Máy học chiêu (TM). Vào mục Chỉnh chiêu trong đội hình để dạy cho Pokémon tương thích; dùng nhiều lần không tiêu hao.'};const pp=ppItemInfo(s);if(pp)return{name:s,id:pp.sprite,pk:1,d:pp.description};const k = DATA.IT[s] ? s : IT_ALIAS[s] && DATA.IT[IT_ALIAS[s]] ? IT_ALIAS[s] : itemById[s.toLowerCase().replace(/[\s_]+/g, '-')] || null;
     if (k) { const r = DATA.IT[k]; return { name: s, id: r[0], pk: r[1], d: r[2] }; }
     let pk = 0; if (isCaptureBallName(s)) pk = 2; else if (/(伤药|解.药|灼伤药|万灵药|全复药|活力|元气|PP回复药|果$|牛奶|汽水|之水|果汁)/.test(s)) pk = 1; else if (/(票|证|钥匙|卡$|信$|地图|检视镜|之笛|自行车|钓竿|学习机|化石|琥珀)/.test(s)) pk = 3;
     return { name: s, id: '', pk: pk, d: '' };
@@ -73,13 +73,13 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
   const staUrl=(d,sh)=>aniUrl(d,sh);
   // 宝可梦：与对战网站同款 Showdown 动图；加载失败退回静态图
   const pkImg = (d, sh, cls, still) => d && d.id ? `<img class="${cls || ''}" src="${still ? staUrl(d, sh) : aniUrl(d, sh)}" data-fb="${staUrl(d, sh)}" alt="" loading="lazy" draggable="false">` : `<img class="${cls || ''}" alt="" style="visibility:hidden">`;
-  const itemImg = (n, cls) => { const regional=host.PKMRegionalDex?.itemImage(n,cls);if(regional)return regional;if(isMoveMachineName(n))return '<span role="img" aria-label="招式学习机" title="Máy học chiêu (TM)">💿</span>';const it = item(n); return it.id ? `<img class="${cls || 'iimg'}" src="${PA[0]}items/${it.id}.png" data-fb="${PA[1]}items/${it.id}.png" alt="${esc(n)}" title="${esc(n)}">` : ''; };
+  const itemImg = (n, cls) => { const regional=host.PKMRegionalDex?.itemImage(n,cls);if(regional)return regional;if(isMoveMachineName(n))return '<span role="img" aria-label="Máy học chiêu (TM)" title="Máy học chiêu (TM)">💿</span>';const it = item(n); return it.id ? `<img class="${cls || 'iimg'}" src="${PA[0]}items/${it.id}.png" data-fb="${PA[1]}items/${it.id}.png" alt="${esc(n)}" title="${esc(n)}">` : ''; };
   // Badge record parsing and textures are isolated read-only presentation modules.
   const SPK = '<svg class="spk" viewBox="0 0 16 16"><path d="M8 0l1.9 6.1L16 8l-6.1 1.9L8 16l-1.9-6.1L0 8l6.1-1.9z" fill="#ffc400" stroke="#b07800" stroke-width=".8"/></svg>';
   const tyHtml = ts => ts.map(t => `<span class="ty" style="background:${TYC[t] || '#888'}">${esc(t)}</span>`).join('');
   const statColor = v => v >= 110 ? '#2bb673' : v >= 80 ? '#8ccf3f' : v >= 55 ? '#f2c12e' : '#f08a3c';
-  const REP = [[0, '无名新人'], [100, '新人训练家'], [300, '崭露头角'], [600, '小有名气'], [1000, '远近闻名'], [1600, '实力派'], [2500, '联盟精英'], [4000, '传奇训练家']];
-  const STAGE = [[-100, '敌视', '#5b6b85'], [-40, '戒备', '#7b8aa3'], [-10, '陌生', '#9aa4b5'], [10, '熟识', '#58b4d8'], [30, '友好', '#4fb36a'], [55, '信赖', '#f2a23a'], [80, '挚友', '#e0457b']];
+  const REP = [[0, 'Tân binh vô danh'], [100, 'HLV tập sự'], [300, 'Bắt đầu nổi danh'], [600, 'Có chút tiếng tăm'], [1000, 'Nổi tiếng gần xa'], [1600, 'Thực lực dày dạn'], [2500, 'Tinh anh Liên minh'], [4000, 'HLV Huyền thoại']];
+  const STAGE = [[-100, 'Thù địch', '#5b6b85'], [-40, 'Cảnh giác', '#7b8aa3'], [-10, 'Xa lạ', '#9aa4b5'], [10, 'Quen biết', '#58b4d8'], [30, 'Thân thiện', '#4fb36a'], [55, 'Tin tưởng', '#f2a23a'], [80, 'Tri kỷ', '#e0457b']];
   const NPC_DEF = {
     ash: ['男', '真新镇·立志成为宝可梦大师', '#e3350d'], misty: ['女', '华蓝道馆·水系训练家', '#3b8be0'], brock: ['男', '深灰道馆馆主·立志成为饲育家', '#a5682a'],
     gary: ['男', '大木博士的孙子·劲敌', '#6d55c9'], oak: ['男', '真新镇·宝可梦研究权威', '#5c8a5a'], jessie: ['女', '火箭队', '#c23a6b'], james: ['男', '火箭队', '#3c63c4'],
@@ -275,7 +275,7 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
     const kind = r.kind || repelKindOf(item);
     if (kind !== '黄金喷雾') {
       const left = Math.max(0, num(r.remaining, 0));
-      return left > 0 ? { item, text: `剩余 ${left} 步`, tone: 'green', lv: Math.max(1, num(r.minLevel, 1)) } : null;
+      return left > 0 ? { item, text: `Còn ${left} bước`, tone: 'green', lv: Math.max(1, num(r.minLevel, 1)) } : null;
     }
     const now = timeMinute(st['时间'] || st['時間'] || (pk.world && pk.world.time));
     // Historical message snapshots may still contain the v5 clock; interpret
@@ -285,10 +285,10 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
     if (left == null && r.expiresAtGameMinute==null) { const at = r.expiresAt==null?NaN:Number(r.expiresAt); if (Number.isFinite(at)) left = Math.round((at - Date.now()) / 60000); }
     const target = String(r.targetName || '');
     const lv = Math.max(1, num(r.targetLevel, num(r.minLevel, 1)));
-    if (left == null) return { item, text: r.expiresAtGameMinute!=null?'旧计时无法核对，请手动结束或重新使用':'时效 24 小时', target, lv, tone: 'gold' };
-    if (left <= 0) return { item, text: '已到期', target, lv, tone: 'gray', expired: true };
+    if (left == null) return { item, text: r.expiresAtGameMinute!=null?'Không thể đối chiếu bộ đếm cũ, hãy tắt thủ công hoặc dùng lại':'Hiệu lực 24 giờ', target, lv, tone: 'gold' };
+    if (left <= 0) return { item, text: 'Đã hết hạn', target, lv, tone: 'gray', expired: true };
     const h = Math.floor(left / 60), mi = left % 60;
-    const text = h ? `剩余 ${h} 小时${mi ? ' ' + mi + ' 分' : ''}` : `剩余 ${mi} 分钟`;
+    const text = h ? `Còn ${h} giờ${mi ? ' ' + mi + ' phút' : ''}` : `Còn ${mi} phút`;
     return { item, text, target, lv, tone: 'gold', left };
   }
   function view(pk, st, prevPk) {
@@ -402,18 +402,18 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
       try { for (let i = 0; i < 6 && view.parent && view.parent !== view; i++) { if (!view.parent.document.body) break; view = view.parent; } } catch (_) {}
       const doc = view.document;
       const box = doc.createElement('div');
-      box.id = 'pkx-mapfs'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '地图 · 全屏');
+      box.id = 'pkx-mapfs'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Bản đồ toàn màn hình');
       box.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;z-index:2147483000;box-sizing:border-box;display:block;background:#17304d;overflow:hidden;overscroll-behavior:contain;touch-action:none;'
         + 'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);';
       const veil = doc.createElement('div');
       veil.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#17304d;color:#eaf3ff;font:600 15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;padding:20px;box-sizing:border-box;';
-      const note = doc.createElement('div'); note.textContent = '正在展开地图……';
-      const quit = doc.createElement('button'); quit.type = 'button'; quit.textContent = '返回图鉴';
+      const note = doc.createElement('div'); note.textContent = 'Đang mở bản đồ…';
+      const quit = doc.createElement('button'); quit.type = 'button'; quit.textContent = 'Về Pokédex';
       quit.style.cssText = 'font:inherit;font-size:14px;min-width:120px;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #eaf3ff;background:transparent;color:#eaf3ff;cursor:pointer;touch-action:manipulation;';
       quit.onclick = () => mapFsClose();
       veil.append(note, quit);
       const f = doc.createElement('iframe');
-      f.title = '关都、橘子群岛、城都与丰缘 · 三级地图（全屏）'; f.setAttribute('allow', 'fullscreen'); f.setAttribute('allowfullscreen', '');
+      f.title = 'Bản đồ Kanto, Quần đảo Orange, Johto & Hoenn (Toàn màn hình)'; f.setAttribute('allow', 'fullscreen'); f.setAttribute('allowfullscreen', '');
       f.style.cssText = 'display:block;width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0;border:0;background:#cfe4f7;';
       box.append(f, veil);
       let shown = false;
@@ -442,8 +442,8 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
       (doc.body || doc.documentElement).appendChild(box);
       // 页面不允许全屏时（沙盒预览、iPhone）不去硬要，铺满窗口就够了。
       try { const ask = box.requestFullscreen || box.webkitRequestFullscreen, can = doc.fullscreenEnabled ?? doc.webkitFullscreenEnabled; if (ask && can !== false) { const p = ask.call(box, { navigationUI: 'hide' }); p?.catch?.(() => {}); } } catch (_) {}
-      try { f.srcdoc = mapDoc('full'); } catch (e) { note.textContent = '地图没有加载出来：' + e.message; shown = true; }
-      mapFs.timer = view.setTimeout(() => { if (!shown && mapFs.box === box) note.textContent = '地图还没有加载出来，可以再等一下，或者先返回图鉴。'; }, 8000);
+      try { f.srcdoc = mapDoc('full'); } catch (e) { note.textContent = 'Không tải được bản đồ: ' + e.message; shown = true; }
+      mapFs.timer = view.setTimeout(() => { if (!shown && mapFs.box === box) note.textContent = 'Bản đồ chưa tải xong, bạn có thể đợi thêm chút hoặc quay về Pokédex.'; }, 8000);
     };
     const mapFsAsk = e => {
       try { const d = e.data; if (!d || d.type !== 'pokemap-fs' || d.act !== 'open' || mapFsMini()?.contentWindow !== e.source) return; mapFsOpen(d.snap); } catch (err) { log('地图全屏打开失败', err); }
@@ -492,15 +492,15 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
     template.innerHTML = `<div class="pkdex ${UI.folded ? 'folded' : ''}">
   <div class="dx-head"><div class="lens"><i></i></div><div class="leds"><b></b><b></b><b></b></div>
    <div class="dx-title"><h3>Pokédex</h3><p>📍 ${esc(w.location || '—')} · 🕒 ${esc(w.time || '—')}</p></div>
-   <div class="dx-count"><span>遇见<b>${nSeen}</b></span><span title="Số loài Pokémon đã thu phục hoặc tiến hóa">录入<b>${nCaught}</b></span><span class="shc" title="Kỷ lục Shiny">${SPK}<b>${nShiny}</b></span></div>
+   <div class="dx-count"><span>Đã gặp <b>${nSeen}</b></span><span title="Số loài Pokémon đã thu phục hoặc tiến hóa">Đã bắt <b>${nCaught}</b></span><span class="shc" title="Kỷ lục Shiny">${SPK}<b>${nShiny}</b></span></div>
    <button class="dx-fold" title="Thu gọn / Mở rộng">${UI.folded ? '▸' : '▾'}</button></div>
   <div class="dx-shell">
    <div class="dx-tabs"><button data-t="tr">HLV</button><button data-t="dex">Pokédex</button><button data-t="bag">Túi đồ</button><button data-t="aff">Thân thiết</button><button data-t="map">Bản đồ</button><button data-t="near">Gần đây</button></div>
-   <div class="dx-screen">${R.none ? '<div class="warn" style="margin:8px">还没有读到 MVU 变量。请确认“MVU 加载”脚本已开启；新开的聊天在第一条回复后会自动初始化。</div>' : ''}
+   <div class="dx-screen">${R.none ? '<div class="warn" style="margin:8px">Chưa đọc được biến MVU. Hãy kiểm tra script nạp MVU đã bật chưa; cuộc trò chuyện mới sẽ tự khởi tạo sau lượt trả lời đầu tiên.</div>' : ''}
     <div class="pane" data-p="tr"></div><div class="pane" data-p="dex"></div><div class="pane" data-p="bag"></div><div class="pane" data-p="aff"></div><div class="pane" data-p="map"></div><div class="pane" data-p="near"></div>
    </div>
   </div>
-  <div class="dx-foot"><span class="fl">${esc([w.mode, w.stage, w.event].filter(Boolean).join(' · ') || '自由旅行')}${w.present ? ' · 在场：' + esc(w.present) : ''}</span>${legacySeen ? '<span style="color:#ffd9a8">⚠ Script thanh trạng thái bản cũ vẫn đang chạy, chỉ giữ lại bản sửa lỗi</span>' : ''}<span class="dpad"><i></i><i></i></span></div>
+  <div class="dx-foot"><span class="fl">${esc([w.mode, w.stage, w.event].filter(Boolean).join(' · ') || 'Du hành tự do')}${w.present ? ' · Có mặt: ' + esc(w.present) : ''}</span>${legacySeen ? '<span style="color:#ffd9a8">⚠ Script thanh trạng thái bản cũ vẫn đang chạy, chỉ giữ lại bản sửa lỗi</span>' : ''}<span class="dpad"><i></i><i></i></span></div>
  </div>`;
     const nextRoot = template.content.firstElementChild;
     nextRoot.dataset.statusVersion = '1.3.20-mapfix-3';
@@ -559,18 +559,18 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
     function info(open) {
       const I = $('.dex-info'), d = byNum[UI.sel]; if (!d) return; const s = seen[d.n], o = caught.has(d.n), sh = shiny[d.n];
       if (!s) {
-        I.innerHTML = `<div class="di-top"><span>No.${pad3(d.n)}</span><button class="di-close">✕</button></div><div class="di-pic unseen">${pkImg(d, false, '', true)}</div><div class="di-name">？？？</div><div class="di-lock">还没有遇见过这只宝可梦。<br>在旅途中遇到它，图鉴就会自动点亮。</div>`;
+        I.innerHTML = `<div class="di-top"><span>No.${pad3(d.n)}</span><button class="di-close">✕</button></div><div class="di-pic unseen">${pkImg(d, false, '', true)}</div><div class="di-name">？？？</div><div class="di-lock">Chưa từng gặp Pokémon này.<br>Khi gặp nó trên hành trình, Pokédex sẽ tự động sáng lên.</div>`;
       } else {
         const tot = d.bs.reduce((a, b) => a + b, 0);
         I.innerHTML = `<div class="di-top"><span>No.${pad3(d.n)}</span><span style="color:${o ? '#e3350d' : '#3b8be0'}">${o ? itemImg('精灵球', 'mini') + ' Đã bắt' : '◉ Đã gặp'}</span><button class="di-close">✕</button></div>
     <div class="di-pic">${pkImg(d, !!(UI.shv && sh))}</div>${sh ? `<div class="di-sw"><button data-v="0" class="${UI.shv ? '' : 'on'}">Thường</button><button data-v="1" class="${UI.shv ? 'on' : ''}">${SPK} Shiny</button></div>` : ''}<div class="di-name">${esc(d.zh)}</div><div class="di-types">${tyHtml(d.t)}</div>
     <div class="di-meta"><div><span>Chiều cao</span>${d.h} m</div><div><span>Cân nặng</span>${d.w} kg</div><div style="grid-column:1/-1"><span>Đặc tính</span>${d.ab.map(esc).join(' / ')}</div></div>
     ${o ? d.bs.map((v, i) => `<div class="stat"><span>${SN[i]}</span><b>${v}</b><i><b style="width:${Math.min(100, v / 1.6)}%;background:${statColor(v)}"></b></i></div>`).join('') + `<div class="stat"><span>Tổng cộng</span><b>${tot}</b><i></i></div>` : '<div class="di-lock" style="padding:2px 0 0">Thu phục để xem chỉ số gốc</div>'}
-    ${s[0] || s[1] || s[2] ? `<div class="di-met">📖 首次遇见：<b>${esc(s[0] || '—')}</b><br>📍 ${esc(s[1] || '—')}<br>🕒 ${esc(s[2] || '—')}</div>` : ''}
-    ${sh ? `<div class="di-shiny">${SPK} <b>异色记录</b>（${sh[3] ? '已录入' : '仅目击，让它跑掉了'}）<br>📖 ${esc(sh[0] || '—')} · 📍 ${esc(sh[1] || '—')}<br>🕒 ${esc(sh[2] || '—')}</div>` : ''}`;
+    ${s[0] || s[1] || s[2] ? `<div class="di-met">📖 Lần đầu gặp: <b>${esc(s[0] || '—')}</b><br>📍 ${esc(s[1] || '—')}<br>🕒 ${esc(s[2] || '—')}</div>` : ''}
+    ${sh ? `<div class="di-shiny">${SPK} <b>Kỷ lục Shiny</b> (${sh[3] ? 'Đã bắt' : 'Chỉ chạm trán, đã bỏ chạy'})<br>📖 ${esc(sh[0] || '—')} · 📍 ${esc(sh[1] || '—')}<br>🕒 ${esc(sh[2] || '—')}</div>` : ''}`;
         I.querySelectorAll('.di-sw button').forEach(b => b.onclick = () => { UI.shv = b.dataset.v === '1'; info(true); });
       }
-      const back=I.querySelector('.di-close');back.textContent='‹ 返回图鉴';back.setAttribute('aria-label','返回图鉴列表');
+      const back=I.querySelector('.di-close');back.textContent='‹ Về Pokédex';back.setAttribute('aria-label','Quay lại danh sách Pokédex');
       back.onclick=()=>{I.classList.remove('show');const pane=$('[data-p=dex]');pane.classList.remove('detail-page');const screen=$('.dx-screen');if(screen)screen.scrollTop=UI.listScroll||0;};
       if(open){const pane=$('[data-p=dex]'),screen=$('.dx-screen');if(!pane.classList.contains('detail-page'))UI.listScroll=screen?.scrollTop||0;pane.classList.add('detail-page');I.classList.add('show');I.scrollTop=0;if(screen)screen.scrollTop=0;}else if($('[data-p=dex]').classList.contains('detail-page'))I.classList.add('show');
       host.PKMRegionalPresentation?.info(el.ownerDocument.defaultView,el,UI,S,I);
@@ -581,30 +581,30 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
       P.innerHTML = `<div class="tcard"><div class="tc-ava">${esc(p.name[0] || '?')}</div><div>
     <div class="tc-id">TRAINER CARD · ID No.${esc(p.id)}</div><div class="tc-name">${esc(p.name)} ${['f','m'].includes(p.gender) ? `<span style="font-size:15px;color:${p.gender === 'f' ? '#e0457b' : '#3b7be0'}">${p.gender === 'f' ? '♀' : '♂'}</span>` : ''}</div>
     <span class="tc-title">${esc(p.title)}</span>
-    <div class="tc-rows"><div><span>Tiền hiện có</span><b class="money">₽ ${p.money.toLocaleString()}</b><b style="margin-left:10px;color:#8b5bd6">声望 ${p.rep.toLocaleString()}</b>${S.pendingMoney ? `<small style="display:block;margin-top:3px;color:#9a6b00">回复变更未同步：${S.pendingMoney.delta > 0 ? '+' : '−'}₽ ${Math.abs(S.pendingMoney.delta).toLocaleString()}；预计 ₽ ${S.pendingMoney.expected.toLocaleString()}</small>` : ''}</div><div><span>Xuất thân</span><b>${esc(p.hometown)}</b></div>
-     <div><span>Pokédex</span><b>${nSeen}</b> 遇见 / <b>${nCaught}</b> 录入</div><div><span>Thành tích đấu</span><b>${S.battle.wins}</b> 胜 / ${S.battle.count} 战</div></div>
+    <div class="tc-rows"><div><span>Tiền hiện có</span><b class="money">₽ ${p.money.toLocaleString()}</b><b style="margin-left:10px;color:#8b5bd6">声望 ${p.rep.toLocaleString()}</b>${S.pendingMoney ? `<small style="display:block;margin-top:3px;color:#9a6b00">Thay đổi trong lượt chưa đồng bộ: ${S.pendingMoney.delta > 0 ? '+' : '−'}₽ ${Math.abs(S.pendingMoney.delta).toLocaleString()}; dự kiến ₽ ${S.pendingMoney.expected.toLocaleString()}</small>` : ''}</div><div><span>Xuất thân</span><b>${esc(p.hometown)}</b></div>
+     <div><span>Pokédex</span><b>${nSeen}</b> đã gặp / <b>${nCaught}</b> đã bắt</div><div><span>Thành tích đấu</span><b>${S.battle.wins}</b> thắng / ${S.battle.count} trận</div></div>
     <div class="rep"><div class="rep-top"><span>声望 · ${esc(r[1])}</span><span>${p.rep}${nx ? ' / ' + nx[0] : ''}</span></div><div class="rep-bar"><b style="width:${pct}%"></b></div>
      <div style="font-size:11px;color:#7b869c;margin-top:3px">${nx ? `再获得 ${nx[0] - p.rep} 声望晋升为「${nx[1]}」` : '已是最高声望'}</div></div>
    </div></div>
    ${badgeCollectionsHTML(p.badges,{activeDex:region})}
-   ${S.world.repel ? `<div class="repel-line ${S.world.repel.tone}">🧴 <b>${esc(S.world.repel.item)}</b>${S.world.repel.target ? ` · 基准 ${esc(S.world.repel.target)} Lv${S.world.repel.lv}` : (S.world.repel.lv > 1 ? ` · 基准 Lv${S.world.repel.lv}` : '')} · <b>${esc(S.world.repel.text)}</b></div>` : ''}`;
+   ${S.world.repel ? `<div class="repel-line ${S.world.repel.tone}">🧴 <b>${esc(S.world.repel.item)}</b>${S.world.repel.target ? ` · Chuẩn ${esc(S.world.repel.target)} Lv${S.world.repel.lv}` : (S.world.repel.lv > 1 ? ` · Chuẩn Lv${S.world.repel.lv}` : '')} · <b>${esc(S.world.repel.text)}</b></div>` : ''}`;
     }
     function bagPane() {
       const P = $('[data-p=bag]'), B = S.player.bag;
       const pending = (S.pendingBag || []).filter(x => item(x.name).pk === UI.pocket);
       const keepScroll=Number(UI.bagScroll?.[UI.pocket]||0);
-      const pendingHead = pending.length ? `<div style="margin:8px 10px 4px;padding:9px 11px;border:1px solid #e8b64a;border-radius:10px;background:#fff7df;color:#72520a"><b style="display:block;font-size:12px">⚠ 检测到未同步的背包变更</b><small style="display:block;margin-top:3px;line-height:1.45">以下来自最新回复的 JSONPatch，尚未写入持久变量；仅供核对，不代表已实际拥有。</small></div>` : '';
-      const pendingRows = pending.map(x => { const d = item(x.name).d || '回复中提及的背包变更'; const sign = x.delta > 0 ? '+' : '−'; const amount = Math.abs(x.delta); return `<div class="item" style="opacity:.78;border:1px dashed #d5a52e;background:#fffaf0"><div class="ico">${itemImg(x.name)}</div><div><b>${esc(x.name)} <small style="color:#9a6b00">待同步</small></b><p>${esc(d)} · 当前 ${x.before} → 回复预计 ${x.expected}</p></div><em style="color:#9a6b00">${sign}${amount}</em></div>`; }).join('');
+      const pendingHead = pending.length ? `<div style="margin:8px 10px 4px;padding:9px 11px;border:1px solid #e8b64a;border-radius:10px;background:#fff7df;color:#72520a"><b style="display:block;font-size:12px">⚠ Phát hiện thay đổi túi đồ chưa đồng bộ</b><small style="display:block;margin-top:3px;line-height:1.45">Dưới đây là thay đổi từ JSONPatch ở lượt mới nhất, chưa ghi vào biến lưu trữ; chỉ để đối chiếu.</small></div>` : '';
+      const pendingRows = pending.map(x => { const d = item(x.name).d || 'Thay đổi túi đồ được nhắc trong lượt'; const sign = x.delta > 0 ? '+' : '−'; const amount = Math.abs(x.delta); return `<div class="item" style="opacity:.78;border:1px dashed #d5a52e;background:#fffaf0"><div class="ico">${itemImg(x.name)}</div><div><b>${esc(x.name)} <small style="color:#9a6b00">Chờ đồng bộ</small></b><p>${esc(d)} · Hiện có ${x.before} → Dự kiến ${x.expected}</p></div><em style="color:#9a6b00">${sign}${amount}</em></div>`; }).join('');
       const money = S.pendingMoney;
-      const pendingMoney = money ? `<div style="margin:7px 0 0;color:#9a6b00;font-size:11px">回复中的金钱变更也未写入：${money.delta > 0 ? '+' : '−'}₽ ${Math.abs(money.delta).toLocaleString()}（预计余额 ₽ ${money.expected.toLocaleString()}）</div>` : '';
-      P.innerHTML = `<div class="bag"><div class="pockets">${POCKETS.map((k, i) => { const n = (S.pendingBag || []).filter(x => item(x.name).pk === i).length; return `<button data-k="${i}" class="${i === UI.pocket ? 'on' : ''}">${k}<small>${B[i].length}${n ? ` · +${n}待同步` : ''}</small></button>`; }).join('')}</div>
+      const pendingMoney = money ? `<div style="margin:7px 0 0;color:#9a6b00;font-size:11px">Thay đổi tiền tệ trong lượt cũng chưa ghi: ${money.delta > 0 ? '+' : '−'}₽ ${Math.abs(money.delta).toLocaleString()} (dự kiến còn ₽ ${money.expected.toLocaleString()})</div>` : '';
+      P.innerHTML = `<div class="bag"><div class="pockets">${POCKETS.map((k, i) => { const n = (S.pendingBag || []).filter(x => item(x.name).pk === i).length; return `<button data-k="${i}" class="${i === UI.pocket ? 'on' : ''}">${k}<small>${B[i].length}${n ? ` · +${n} chờ đồng bộ` : ''}</small></button>`; }).join('')}</div>
    <div class="items">${pendingHead}${B[UI.pocket].map(x => `<div class="item" data-use-item="${esc(x.name)}" role="button" tabindex="0" title="Bấm để dùng; nhấn giữ và kéo tới mục tiêu"><div class="ico">${itemImg(x.name)}</div><div><b>${esc(x.name)}</b><p>${esc(x.d)}</p></div><em>×${x.c}</em></div>`).join('')}${pendingRows}${!B[UI.pocket].length && !pending.length ? '<div class="empty">Ngăn túi đang trống</div>' : ''}${pendingMoney}</div></div>`;
       const list=P.querySelector('.items');if(list){list.scrollTop=keepScroll;if(!P.dataset.bagScrollBound){P.dataset.bagScrollBound='1';P.addEventListener('scroll',e=>{if(e.target?.matches?.('.items'))UI.bagScroll[UI.pocket]=e.target.scrollTop;},true);}}
       P.querySelectorAll('.pockets button').forEach(b => b.onclick = () => { UI.bagScroll[UI.pocket]=P.querySelector('.items')?.scrollTop||0; UI.pocket = +b.dataset.k; bagPane(); });
     }
     function affPane() {
       const P = $('[data-p=aff]'); const list = S.npcs.filter(n => !UI.onlyF || n.gender === '女').sort((a, b) => b.love - a.love);
-      P.innerHTML = `<div class="aff-bar"><span>Đã quen ${S.npcs.length} người · Hiển thị ${list.length}</span><label class="switch"><input type="checkbox" ${UI.onlyF ? 'checked' : ''}><span></span>只看女性角色</label></div>
+      P.innerHTML = `<div class="aff-bar"><span>Đã quen ${S.npcs.length} người · Hiển thị ${list.length}</span><label class="switch"><input type="checkbox" ${UI.onlyF ? 'checked' : ''}><span></span>Chỉ xem nhân vật nữ</label></div>
    <div class="aff-list">${list.map(n => { const st = STAGE.filter(s => n.love >= s[0]).pop(); const wd = Math.abs(n.love) / 2, left = n.love >= 0 ? 50 : 50 - wd;
      return `<div class="aff"><div class="av" style="background:${n.c}">${esc(n.name[0])}${n.gender !== '无' ? `<i class="${n.gender === '女' ? '' : 'm'}">${n.gender === '女' ? '♀' : '♂'}</i>` : ''}</div><div>
      <h4>${esc(n.name)}<small style="background:${st[2]}22;color:${st[2]}">${st[1]} ${n.love > 0 ? '+' : ''}${n.love}</small></h4><div class="role">${esc(n.role)}</div>
@@ -617,14 +617,14 @@ if(globalThis.PKMPlotGuard?.version!=='20261113-comprehensive-fix-v6')throw new 
       const P = $('[data-p=map]');
       const pushRole = f => { if (!f || !f.contentWindow) return; try { const hintText=String(S.world?.stage||'')+' '+String(S.world?.event||'');const m=hintText.match(/EP(\d{3})/i), n=m?Number(m[1]):0;const regionHint=/(?:S19|S2[0-7]|丰缘|彩幽大会)/i.test(hintText)||(n>=276&&n<=405)?'hoenn':/(?:S1[1-8]|城都|白银大会)/i.test(hintText)||(n>=118&&n<=275)?'johto':'';const mapFs=MAP_FS_OF.get(el)||{},say={ type: 'pokemap', roles: [{ name: S.player?.name || '训练家', place: String(S.world?.location || ''), regionHint }] };mapFs.roles=say;f.contentWindow.postMessage(say, '*');if(mapFs.frame?.contentWindow&&mapFs.frame!==f)mapFs.frame.contentWindow.postMessage(say, '*'); } catch (_) {} };
       if (P.dataset.built) { const location = P.querySelector('.map-loc b'); if (location) location.textContent = S.world.location || '—'; pushRole(P.querySelector('iframe')); return; } P.dataset.built = 1;
-      P.innerHTML = `<div class="map-loc">📍 当前位置：<b>${esc(S.world.location || '—')}</b></div><div class="map-wrap"><iframe class="map-fr" title="关都、橘子群岛、城都与丰缘 · 三级地图" style="height:${MAP_H(el.ownerDocument.defaultView)}px"></iframe></div><div class="map-tip">Kéo/cuộn để phóng to & di chuyển · Bấm địa điểm để vào thành phố/công trình · 📍 Định vị vị trí hiện tại · Chỉ mua sắm được khi đang ở thành phố đó</div>`;
+      P.innerHTML = `<div class="map-loc">📍 Vị trí hiện tại: <b>${esc(S.world.location || '—')}</b></div><div class="map-wrap"><iframe class="map-fr" title="Bản đồ Kanto, Quần đảo Orange, Johto & Hoenn" style="height:${MAP_H(el.ownerDocument.defaultView)}px"></iframe></div><div class="map-tip">Kéo/cuộn để phóng to & di chuyển · Bấm địa điểm để vào thành phố/công trình · 📍 Định vị vị trí hiện tại · Chỉ mua sắm được khi đang ở thành phố đó</div>`;
       try { const f=P.querySelector('iframe');f.addEventListener('load',()=>pushRole(f));f.srcdoc = mapDoc('mini');pushRole(f); } catch (e) { P.querySelector('.map-wrap').innerHTML = '<div class="empty">Tải bản đồ thất bại: ' + esc(e.message) + '</div>'; }
     }
     function nearPane() {
       const P = $('[data-p=near]');
       if (P.dataset.built) return; P.dataset.built = '1';
       const f = el.ownerDocument.createElement('iframe');
-      f.title = '附近的宝可梦'; f.style.cssText = 'display:block;width:100%;height:210px;border:0;background:#f4f7f2';
+      f.title = 'Pokémon quanh đây'; f.style.cssText = 'display:block;width:100%;height:210px;border:0;background:#f4f7f2';
       P.appendChild(f);
       f.onload = () => {
         let count = 0;
