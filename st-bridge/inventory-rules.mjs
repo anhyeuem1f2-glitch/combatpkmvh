@@ -10,23 +10,25 @@ const BALL_IDS = new Set(['pokeball','greatball','ultraball','masterball','safar
 export function isMoveMachineName(value) {
   const s = text(value);
   // A bare legacy “学习机” alias is not enough: require a move/name after it.
-  return /^(?:(?:招式|技能)?学习(?:机|器)|技能机|招式记录|秘传(?:招式)?学习(?:机|器))[\s·•:：\-—(【\[]*[^\s·•:：\-—(【\]]/u.test(s)
+  return /^(?:(?:招式|技能)?学习(?:机|器)|技能机|招式记录|秘传(?:招式)?学习(?:机|器)|Máy học chiêu|Đĩa chiêu|Máy kỹ năng|Bí truyền)[\s·•:：\-—(【\[]*[^\s·•:：\-—(【\]]/iu.test(s)
     || /^(?:TM|TR|HM)\s*\d{1,3}(?:\b|[\s·•:：\-—(【\[])/i.test(s);
 }
 export function isCaptureBallName(value) {
   const s = text(value);
   if (isMoveMachineName(s)) return false;
-  return BALL_NAMES.has(s) || BALL_IDS.has(s.toLowerCase().replace(/[\s_-]+/g, ''));
+  const normBall = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\s_-]+/g, '');
+  return BALL_NAMES.has(s) || BALL_IDS.has(normBall);
 }
-const DEX_NAMES = Object.freeze({kanto:'关都图鉴',johto:'城都图鉴',hoenn:'丰缘图鉴'}); // hoenn-dex-v1
+const DEX_NAMES = Object.freeze({kanto:'Pokédex Kanto',johto:'Pokédex Johto',hoenn:'Pokédex Hoenn'}); // hoenn-dex-v1
+const DEX_ALIASES = Object.freeze({'关都图鉴':'kanto','城都图鉴':'johto','丰缘图鉴':'hoenn','pokédex kanto':'kanto','pokedex kanto':'kanto','pokédex johto':'johto','pokedex johto':'johto','pokédex hoenn':'hoenn','pokedex hoenn':'hoenn','kanto pokedex':'kanto','johto pokedex':'johto','hoenn pokedex':'hoenn'});
 const object = x => !!x && typeof x === 'object' && !Array.isArray(x);
-const hasItem = (pkm, name) => { const n = Number(pkm?.player?.bag?.[name]); return Number.isFinite(n) && n > 0; };
+const hasItem = (pkm, name) => { const bag = pkm?.player?.bag; if (!bag) return false; const n = Number(bag[name]); if (Number.isFinite(n) && n > 0) return true; const r = DEX_ALIASES[String(name||'').trim().toLowerCase()]; if (!r) return false; return Object.entries(bag).some(([k,v]) => DEX_ALIASES[String(k).trim().toLowerCase()] === r && Number(v) > 0); };
 export function activeRegionalDex(pkm) {
   const region = pkm?.integration?.activeRegionalDex;
   return typeof region === 'string' && region !== 'kanto' && Object.hasOwn(DEX_NAMES, region) && hasItem(pkm, DEX_NAMES[region]) ? region : 'kanto';
 }
 export function regionalDexUseState(pkm, value) {
-  const name = String(value ?? '').trim(), region = Object.keys(DEX_NAMES).find(k => DEX_NAMES[k] === name);
+  const name = String(value ?? '').trim(), region = Object.keys(DEX_NAMES).find(k => DEX_NAMES[k] === name) || DEX_ALIASES[name.toLowerCase()];
   if (!region) return {allowed:false,restore:false,name,region:null,reason:'Không phải vật phẩm Pokédex vùng'};
   const from = activeRegionalDex(pkm), owned = hasItem(pkm, name);
   // Kanto was the original always-available status UI. An old Johto save may

@@ -6,7 +6,7 @@
     if(typeof raw!=='string')return [];
     const s=raw.trim();
     if(/^[\[{]/.test(s)){try{return tokens(JSON.parse(s))}catch(_){}}
-    return s.split(/[\/／、,，;；|｜+＋\n]+/).map(x=>x.trim().replace(/^(?:特性|隐藏特性|隱藏特性)[:：]\s*/, '').replace(/[（(](?:隐藏|隱藏|梦特|夢特|普通|H|HA)[）)]/gi,'').trim()).filter(Boolean);
+    return s.split(/[\/／、,，;；|｜+＋\n]+/).map(x=>x.trim().replace(/^(?:特性|隐藏特性|隱藏特性|Đặc tính ẩn|Đặc tính|Ability)[:：]\s*/i, '').replace(/[（(](?:隐藏|隱藏|梦特|夢特|普通|ẩn|thường|H|HA)[）)]/gi,'').trim()).filter(Boolean);
   }
   const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   function select(raw,legal=[],zh={}){

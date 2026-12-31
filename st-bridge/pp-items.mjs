@@ -1,35 +1,35 @@
 const RULES = Object.freeze({
-  'pp回复药': Object.freeze({
-    name: 'PP回复药', scope: 'single', amount: 10, sprite: 'ether',
+  'ether': Object.freeze({
+    name: 'Ether', scope: 'single', amount: 10, sprite: 'ether',
     description: 'Chọn 1 chiêu thức để hồi tối đa 10 PP.',
   }),
-  'pp单项小补剂': Object.freeze({
-    name: 'PP单项小补剂', scope: 'single', amount: 10, sprite: 'ether',
-    description: 'Chọn 1 chiêu thức để hồi tối đa 10 PP.',
-  }),
-  'pp多项小补剂': Object.freeze({
-    name: 'PP多项小补剂', scope: 'all', amount: 10, sprite: 'elixir',
+  'elixir': Object.freeze({
+    name: 'Elixir', scope: 'all', amount: 10, sprite: 'elixir',
     description: 'Hồi tối đa 10 PP cho mọi chiêu của 1 Pokémon.',
   }),
-  'pp单项全补剂': Object.freeze({
-    name: 'PP单项全补剂', scope: 'single', amount: 'full', sprite: 'max-ether',
+  'maxether': Object.freeze({
+    name: 'Max Ether', scope: 'single', amount: 'full', sprite: 'max-ether',
     description: 'Chọn 1 chiêu thức để hồi đầy PP tối đa.',
   }),
-  'pp多项全补剂': Object.freeze({
-    name: 'PP多项全补剂', scope: 'all', amount: 'full', sprite: 'max-elixir',
+  'maxelixir': Object.freeze({
+    name: 'Max Elixir', scope: 'all', amount: 'full', sprite: 'max-elixir',
     description: 'Hồi đầy PP tối đa cho toàn bộ chiêu của 1 Pokémon.',
   }),
 });
 
 const ALIASES = Object.freeze({
-  ether: 'pp回复药',
-  elixir: 'pp多项小补剂',
-  'max-ether': 'pp单项全补剂',
-  'max-elixir': 'pp多项全补剂',
+  'pp回复药': 'ether',
+  'pp单项小补剂': 'ether',
+  'pp多项小补剂': 'elixir',
+  'pp单项全补剂': 'maxether',
+  'pp多项全补剂': 'maxelixir',
+  'thuốchồipp': 'ether',
+  'max-ether': 'maxether',
+  'max-elixir': 'maxelixir',
 });
 
 function itemKey(value) {
-  return String(value ?? '').normalize('NFKC').trim().replace(/[\s\u200b]+/g, '').toLowerCase();
+  return String(value ?? '').normalize('NFKC').trim().replace(/[\s\u200b_-]+/g, '').toLowerCase();
 }
 
 const LOOKUP = new Map();
