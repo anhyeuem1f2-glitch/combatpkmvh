@@ -726,9 +726,9 @@ const CONDITION_RULES = Object.freeze({
  calmSnow:/__vi__|__vi__|__vi__|__vi__|__vi__/
 });
 const CONDITION_LABELS = Object.freeze({butterflyBreeding:'',bulbasaurFestival:'',ancientAwake:'',magikarpMigration:'',chinchouMigration:'',calmWater:'',calmSnow:''});
-const facility = /__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__/;
+const facility = /Trung tâm Pok[eé]mon|Pok[eé]mon Center|Viện nghiên cứu|Phòng thí nghiệm|Phòng Gym|Cửa hàng|Siêu thị|Pok[eé] Mart|Khách sạn|Nhà trọ|Nhà hàng|Bệnh viện|Lớp học|Tòa nhà|Trong nhà|Phòng ngủ|Khoang tàu|Trạm gác|Đồn cảnh sát/i;
 const outdoors = /__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__/;
-const regionName = x=>/vi|vi|vi|vi|vi|hoenn/i.test(String(x||''))?'hoenn':/__vi__|__vi__|orange/i.test(String(x||''))?'orange':/__vi__|johto/i.test(String(x||''))?'johto':/__vi__|kanto/i.test(String(x||''))?'kanto':'';
+const regionName = x=>/hoenn|phong duyên|littleroot|oldale|petalburg|rustboro|dewford|slateport|mauville|verdanturf|fallarbor|lavaridge|fortree|lilycove|mossdeep|sootopolis|pacifidlog|ever grande/i.test(String(x||''))?'hoenn':/orange|quần đảo cam|cam đảo/i.test(String(x||''))?'orange':/johto|thành đô|new bark|cherrygrove|violet|azalea|goldenrod|ecruteak|olivine|cianwood|mahogany|blackthorn/i.test(String(x||''))?'johto':/kanto|quan đô|pallet|viridian|pewter|cerulean|vermilion|lavender|celadon|fuchsia|saffron|cinnabar|indigo/i.test(String(x||''))?'kanto':'';
 function chineseRoute(n){const d={'':1,'':2,'':3,'':4,'':5,'':6,'':7,'':8,'':9};if(n==='')return 10;if(n.includes('')){const [a,b]=n.split('');return (d[a]||1)*10+(d[b]||0);}return d[n]||n;}
 const normalize = x=>String(x??'').normalize('NFKC').replace(/(\d+)\s*__vi__\s*(?:__vi__|__vi__(?!__vi__))/g,'$1').replace(/(\d+)\s*__vi__\s*__vi__/g,'$1').replace(/([__vi__]{1,3})__vi__(__vi__|__vi__|__vi__)/g,(_,n,k)=>chineseRoute(n)+''+k).replace(/__vi__|__vi__|__vi__/g,'Pokémon').replace(/__vi__/g,'').replace(/__vi__/g,'Rừng').replace(/__vi__/g,'Tháp').replace(/(^|[^\d])(19|20|21|40|41)\s*__vi__\s*(__vi__|__vi__)/g,'$1$2').replace(/[\s·•・—–\-→>「」『』【】\[\]，,。:：/\\]/g,'').toUpperCase();
 const atlasPoints={"kanto":{"Thị trấn Pallet":[240,780],"Thành phố Viridian":[240,540],"Rừng Viridian":[240,384.0],"Thành phố Pewter":[240,240],"Núi Mặt Trăng":[540,180],"Thành phố Cerulean":[780,180],"Thành phố Vermilion":[780,540],"Tàu S.S. Anne":[852.0,636.0],"Thị trấn Lavender":[780,360],"Thành phố Celadon":[600,360],"Thành phố Saffron":[1020,360],"Thành phố Fuchsia":[720,780],"Khu Bảo tồn Safari":[771.0,708.0],"Đảo Cinnabar":[918.0,-147.0],"Cao nguyên Indigo":[60,120],"Nhà thi đấu của A.J.":[861.0,219.0],"Học viện Nghiên cứu Pokémon":[927.0,285.0],"Làng Ẩn Pokémon":[915.0,411.0],"Ngọn hải đăng của Bill":[918,584],"Đảo Pokémon Khổng lồ":[1212.0,666.0],"Bãi biển Porta Vista":[1218.0,519.0],"Cảng Maiden Peak":[1224.0,435.0],"Hẻm núi Thiếu Nữ":[1143.0,285.0],"Thị trấn HopHopHop":[618.0,441.0],"Phố Làm đẹp Scissor":[567.0,507.0],"Đạo quán Võ thuật":[552.0,627.0],"Thành phố Gringey":[561.0,798.0],"Đập nước Otego":[642.0,738.0],"Khu Bảo tồn Pokémon":[843.0,741.0],"Làng Lara":[960.0,744.0],"Thị trấn Sunny":[690.0,957.0],"Nhà diễn của Duplica":[610,985],"Thành phố Matcha":[530,962],"Khu rừng Pikachu":[455,990],"Thị trấn Stone":[370,980],"Núi Tiến Hóa":[340,936],"Thành phố Dark":[510,1062],"Rừng Exeggutor":[590,1040],"Thị trấn Mossgreen":[670,1062],"Thị trấn Neon":[750,1040],"Hẻm núi Grandpa":[830,1058],"Biệt thự nhà Kojiro":[770,1140],"Thị trấn Búp Bê":[455,1140],"Trại Huấn luyện Growlithe":[550,1190],"Đảo Blastoise":[840.0,-96.0],"Tảng đá Charmander chờ đợi":[951.0,468.0],"Thị trấn Đội quân Squirtle":[981.0,513.0],"Vách biển chia tay Butterfree":[1098.0,357.0],"Bãi dã ngoại Primeape":[690.0,390.0],"Nguồn suối bị Snorlax chặn":[430,1045],"Phòng khám Bác sĩ Proctor":[845,1122],"Rừng cây Farfetch'd":[690,1118],"Thành phố Togepi ra đời":[610,1140],"Khu vườn Kỳ diệu":[530,1118],"Nhà trẻ Hoa Anh Đào":[470,1200],"Nhà của Todd":[662,1200],"Trung tâm Kiểm định Liên minh Pokémon":[742,1188],"Thị trấn Cảng Nhà Chăm sóc":[815,1214],"Thị trấn Pinu":[340,840],"Vườn Thực vật Murasame":[327.0,708.0],"Khu Cắm trại Ven hồ":[360.0,759.0],"Hollywood":[411.0,825.0],"Núi Moonrise":[429.0,741.0],"Núi Potoro":[400,680],"Battle Factory":[882.0,123.0],"Battle Arena":[849.0,459.0],"Thị trấn Giluba":[975.0,231.0],"Battle Dome":[1059.0,438.0],"Học viện Ninja":[510.0,663.0],"Battle Pike":[807.0,810.0],"Đảo Vanilla":[951.0,1008.0],"Đảo Chamomile":[1071.0,924.0],"Đảo Yuzuriha":[1188.0,831.0],"Đảo Kim Loại":[93.0,921.0],"Thành phố Komoda":[132.0,456.0],"Thị trấn Rokudou":[153.0,360.0],"Thị trấn Mikimi":[-60.0,525.0],"Thị trấn Koumoku":[372.0,132.0],"Thành phố Sabi":[339.0,318.0],"Pokélantis":[366.0,393.0],"Ngọn núi Slaking Khổng lồ":[156.0,195.0],"Thung lũng Fennel":[138.0,93.0],"Thị trấn Ashwood":[33.0,642.0],"Đảo Mới (New Island)":[-54.0,1014.0],"Bến tàu Bờ biển Cũ":[75.0,795.0],"Thị trấn Rota":[645.0,81.0],"Cây Khởi Nguyên Thế Giới":[717.0,63.0],"Rạp xiếc Pokémon":[240,606],"Đường tắt Trong núi":[140,672],"Đường Chiến Thắng":[60,222.0],"Đường hầm Đá":[1020,258.0],"Hang Diglett":[819.0,507.0],"Đảo Seafoam":[396.0,888.0],"Nhà máy Điện Bỏ hoang":[1086.0,213.0],"Cầu Nugget":[780,117.0],"Cầu Tĩnh Lặng":[1020,627.0],"Mũi Cerulean":[1077.0,93.0],"Thác Tohjo":[-105.0,537.0],"Tuyến đường 1":[240.0,660.0],"Tuyến đường 2":[240.0,390.0],"Tuyến đường 3":[408.0,240.0],"Tuyến đường 4":[672.0,180.0],"Tuyến đường 5":[780.0,270.0],"Tuyến đường 6":[780.0,450.0],"Tuyến đường 7":[690.0,360.0],"Tuyến đường 8":[900.0,360.0],"Tuyến đường 9":[900.0,180.0],"Tuyến đường 10":[1020.0,270.0],"Tuyến đường 11":[900.0,540.0],"Tuyến đường 12":[1020.0,529.5],"Tuyến đường 13":[966.0,699.0],"Tuyến đường 14":[912.0,739.5],"Tuyến đường 15":[816.0,780.0],"Tuyến đường 16":[540.0,360.0],"Tuyến đường 17":[480.0,570.0],"Tuyến đường 18":[600.0,780.0],"Tuyến biển 19":[720.0,834.0],"Tuyến biển 20":[480.0,888.0],"Tuyến biển 21":[240.0,834.0],"Tuyến đường 22":[150.0,540.0],"Tuyến đường 23":[60.0,330.0],"Tuyến đường 24":[929.656,364.591],"Tuyến đường 25":[874.5,63.0],"Viện nghiên cứu Okido":[240,780],"Trang trại Viện nghiên cứu":[240,780],"Nhà thi đấu Viridian":[240,540],"Nhà thi đấu Pewter":[240,240],"Nhà thi đấu Cerulean":[780,180],"Nhà thi đấu Vermilion":[780,540],"Nhà thi đấu Celadon":[600,360],"Nhà thi đấu Saffron":[1020,360],"Nhà thi đấu Fuchsia (Nhà Ninja)":[720,780],"Nhà thi đấu Cinnabar":[918.0,-147.0],"Viện nghiên cứu Pokémon":[918.0,-147.0],"Viện nghiên cứu Tiến sĩ Akihabara":[530,962],"Nhà thi đấu Kaz":[510,1062],"Nhà thi đấu Yas":[510,1062],"Viện nghiên cứu Giáo sư Westwood":[340,840]},"orange":{"Đảo Valencia":[198.0,774.0],"Đảo Tangelo":[336.0,714.0],"Đảo Mikan":[198.0,516.0],"Đảo Sunburst":[324.0,276.0],"Đảo Pinkan":[474.0,756.0],"Đảo Mandarin Bắc":[558.0,648.0],"Đảo Four-Fula":[702.0,702.0],"Du thuyền Pokémon":[792.0,642.0],"Đảo Kinnow":[876.0,720.0],"Đảo Vô Danh (EP093)":[1020.0,606.0],"Đảo Navel":[1176.0,492.0],"Quần đảo Seven Grapefruit":[1098.0,780.0],"Đảo Moro":[966.0,852.0],"Đảo Mèo Bí Ẩn (Meowth)":[822.0,876.0],"Đảo Murcott":[731,838],"Đảo Vô Danh (EP099)":[630.0,798.0],"Đảo Mandarin Nam":[563,915],"Đảo Trovita":[363,895],"Đảo Pummelo":[456.0,204.0],"Đảo Cleopatra":[900.0,312.0],"Đảo Kumquat":[1302.0,282.0],"Đảo Butwal":[1056.0,372.0],"Đảo Rind":[750.0,156.0],"Đảo Hamlin":[966.0,198.0],"Đảo Vô Danh (EP111)":[858.0,174.0],"Đảo Tarocco":[1140.0,198.0],"Đảo Banpeiyu":[1236.0,126.0],"Đảo Dekopon":[900.0,72.0],"Đảo Shamouti":[726.0,474.0],"Đảo Lửa":[600.0,384.0],"Đảo Băng":[852.0,384.0],"Đảo Sấm":[726.0,600.0],"Viện nghiên cứu Giáo sư Ivy":[198.0,774.0],"Bảo tàng Nghệ thuật":[966.0,852.0]},"johto":{"Rừng Sương Mù":[1035,1080],"Thị trấn New Bark":[1100,1040],"Thành phố Cherrygrove":[850,740],"Thành phố Violet":[750,700],"Thị trấn Azalea":[630,1070],"Thành phố Goldenrod":[460,840],"Thành phố Ecruteak":[470,400],"Thành phố Olivine":[230,650],"Thành phố Cianwood":[110,740],"Thị trấn Mahogany":[900,400],"Thành phố Blackthorn":[1190,400],"Thị trấn Silver":[1590,650],"Rừng Ilex":[505,1080],"Giếng Slowpoke":[670,1145],"Hang Tối (Dark Cave)":[910,690],"Công viên Quốc gia":[470,680],"Di tích Alph":[610,670],"Núi Mortar":[722,168],"Hồ Phẫn Nộ":[900,140],"Đường hầm Băng (Ice Path)":[1090,400],"Hang Rồng":[1230,305],"Quần đảo Xoáy Nước":[122,1062],"Núi Bạc (Mt. Silver)":[1460,560],"Cửa khẩu Liên minh":[1515,900],"Khu Bảo tồn Safari Johto":[50,650],"Thị trấn Thảo Nguyên Xanh":[625,830],"Rừng Hinoki":[306,778],"Alto Mare":[1485,355],"Rừng Heracross":[1055,995],"Thung lũng Donphan":[1025,955],"Rừng Mê Hoặc":[995,915],"Thị trấn Đông Bắc":[965,875],"Thị trấn Spinarak":[935,835],"Thị trấn Tenmo":[905,795],"Thị trấn Hạnh Phúc":[785,660],"Vườn táo Sáo Trúc":[815,700],"Thung lũng Charizard":[840,820],"Thị trấn Sunny (Johto)":[835,860],"Rừng Dưỡng sức Thanh Vu":[800,900],"Thị trấn Gligar":[740,975],"Thị trấn Lá Xanh":[540,1010],"Vườn ươm Wooper":[555,950],"Sông Soro":[640,865],"Rừng Cây Ngô Đồng":[620,765],"Rừng Ursaring":[580,850],"Thị trấn Tâm Linh":[530,885],"Thị trấn Hieki":[660,625],"Dinh thự Zubat":[610,565],"Rừng Sương Nóng":[550,510],"Hồ Vảy Vàng":[650,560],"Thị trấn Buro":[700,550],"Thung lũng Gió":[700,490],"Làng Wobbuffet":[600,455],"Vườn Quả Vàng":[372,428],"Núi Yushu":[428,420],"Núi Remoraid":[320,295],"Rừng Sồi Mật":[280,355],"Nhà trọ Sunflora":[275,425],"Dốc Ấm Áp":[320,480],"Núi Tuyết Trắng":[380,505],"Thị trấn Đồi Đào":[355,560],"Sông Phản Chiếu":[275,580],"Thị trấn Lực Sĩ":[360,640],"Di tích Đá Đen":[415,700],"Thị trấn Đá Trắng":[420,775],"Đồng Gió Lộng":[425,925],"Thị trấn Thông Mạch":[320,1005],"Thị trấn Hoa Dịch":[325,865],"Ao Ngọc Mới":[320,735],"Sa mạc Sỏi Cát":[258,705],"Đảo Đá Xanh":[192,987],"Đảo Pidgey Khổng lồ":[150,878],"Đảo Đá Vàng":[62,987],"Đảo Đá Đỏ":[62,1138],"Đảo Đá Bạc":[188,1140],"Đảo Oki":[108,1246],"Thị trấn Cá Chim":[184,1250],"Thị trấn Sấm Sét":[760,320],"Lối Mòn Cành Mát":[800,265],"Am Ẩn Sương":[745,250],"Hẻm núi Nước":[818,118],"Đồng Gió Nam":[960,325],"Bãi Tro Đỏ":[1020,305],"Rừng Thanh Việt":[1035,250],"Hồ Minh Đàm":[1060,330],"Hồ Slowpoke":[1120,235],"Thị trấn Aiyi":[1140,310],"Thung lũng Sao Thưa":[1190,200],"Thị trấn Luyện Chiến":[1230,250],"Công viên Chiến đấu":[1280,335],"Nhà thi đấu Long Cung":[1300,500],"Viện Hải dương học Pokémon":[1440,505],"Trung tâm Pokémon Đèo Mây":[1395,655],"Rừng Đan Thu":[1300,650],"Hồ Thủy Triều":[1280,715],"Bãi Cỏ Thưa":[1340,770],"Đền Ho-Oh":[1530,730],"Làng Hateno":[262,810],"Thị trấn Shina":[166,959],"Thành phố Miki":[72,1013],"Thành phố Oki":[52,967],"Thành phố Kako":[60,1181],"Thành phố Kasado":[178,1170],"Thị trấn Gạc Hươu":[885,755],"Khu Biệt thự Hồ Ngọc":[780,745],"Thảo nguyên Gió Nhẹ":[770,935],"Làng Mareep":[700,1005],"Đạo quán Pokémon Muramasa":[665,1035],"Hang Đá Lửa Đỏ":[645,1060],"Thị trấn Lửa Trong":[505,975],"Hang Onix":[590,925],"Rừng Thẳm":[615,895],"Thung lũng Đá Vỡ":[660,835],"Hồ Sóng Vỗ":[650,800],"Thị trấn Quan Triệu":[520,820],"Sông Sudowoodo":[535,660],"Đạo quán Pokémon Genzo":[570,540],"Thung lũng Khe Nham":[760,515],"Thị trấn Ánh Đêm":[835,450],"Thị trấn Mô Hình":[560,430],"Suối Hàm":[520,430],"Học viện Nhẫn thuật Pokémon":[485,470],"Thị trấn Lăng Không":[440,485],"Thị trấn Thanh Vu":[398,466],"Trang trại Moomoo":[500,755],"Rừng Lướt Sáng":[350,365],"Thung lũng Đá Lửa":[430,560],"Bãi Cỏ Nghỉ":[290,640],"Lối Mòn Đá Tầng":[430,625],"Thị trấn Suối Trong":[395,850],"Đồng cỏ Thanh Vu":[380,995],"Đồng Gió Dài":[285,935],"Hồ Sóng Xanh":[272,865],"Tàu Leviathan II":[355,800],"Làng Diglett":[72,1100],"Trung tâm Pokémon Lâm Tê":[855,290],"Lối Mòn Cành Lạnh":[790,200],"Thị trấn Minh Dịch":[1085,280],"Bãi Cỏ Rộng":[1135,362],"Tuyến đường 26":[1515.0,997.882],"Tuyến đường 27":[1275.0,1040.0],"Tuyến đường 28":[1515.0,722.262],"Tuyến đường 29":[985.675,902.567],"Tuyến đường 30":[800.0,680.0],"Tuyến đường 31":[868.745,744.686],"Tuyến đường 32":[821.004,829.812],"Tuyến đường 33":[693.17,1010.854],"Tuyến đường 34":[460.0,1045.2],"Tuyến đường 35":[465.0,760.0],"Tuyến đường 36":[610.99,680.0],"Tuyến đường 37":[650.0,450.0],"Tuyến đường 38":[350.0,400.0],"Tuyến đường 39":[230.0,525.0],"Tuyến biển 40":[195.0,664.0],"Tuyến biển 41":[135.0,709.0],"Tuyến đường 42":[685.0,400.0],"Tuyến đường 43":[900.0,270.0],"Tuyến đường 44":[1045.0,400.0],"Tuyến đường 45":[1190.0,575.0],"Tuyến đường 46":[1130.0,920.0],"Tuyến đường 47":[55.0,740.0],"Tuyến đường 48":[40.0,672.929],"Viện nghiên cứu Giáo sư Elm":[1100,1040],"Nhà thi đấu Violet":[750,700],"Nhà thi đấu Azalea":[630,1070],"Nhà thi đấu Goldenrod":[460,840],"Nhà thi đấu Ecruteak":[470,400],"Nhà thi đấu Olivine":[230,650],"Nhà thi đấu Cianwood":[110,740],"Nhà thi đấu Mahogany":[900,400],"Nhà thi đấu Blackthorn":[1190,400],"Cửa hang Núi":[1460,560],"Thánh đường & Bảo tàng":[1485,355],"Trang trại & Đường làng":[700,1005],"Đồng cỏ Trang trại":[500,755]},"hoenn":{"Thị trấn Littleroot":[530,982],"Thị trấn Oldale":[530,865],"Thành phố Petalburg":[362,865],"Rừng Petalburg":[326,780],"Vùng trũng Seviper":[392,741],"Rừng Treecko":[308,709],"Công viên Rừng":[374,678],"Thị trấn Rinshin":[428,647],"Nhà thi đấu của Anthony":[278,639],"Khu Bảo tồn Pokémon Hoenn":[350,608],"Tiệm hoa Cánh Hoa Đẹp":[416,577],"Trung tâm Rustboro":[362,542],"Vách đá Tơ Mảnh":[416,507],"Thành phố Rustboro":[314,491],"Đảo Sharpedo":[146,959],"Đảo Dewford":[360,1099],"Hang Granite":[215,1159],"Bãi biển Tập luyện Dewford":[478,1147],"Sông Carvanha":[412,1187],"Đầm lầy Mudkip":[308,1193],"Rừng rậm Đảo Dewford":[250,1241],"Căn cứ Bí mật của Keita":[442,1247],"Mỏ vàng Bỏ hoang":[338,1273],"Hang Tu luyện của Brawly":[576,1141],"Khoang Tàu Đắm":[698,1162],"Thành phố Slateport":[770,967],"Cây Cổ thụ Xanh":[803,881],"Làng Sương Mù":[755,811],"Thị trấn Ảo Khu":[803,733],"Thành phố Mauville":[770,608],"Ruộng Dưa Hấu":[824,538],"Hồ Viễn Dao":[758,491],"Vách Đá Gõ Trời":[842,460],"Vương quốc Ảo Ảnh (Mirage)":[890,382],"Dinh thự Gia tộc Winstrate":[794,390],"Biệt thự Xanh":[848,312],"Bãi Seviper-Zangoose":[794,249],"Suối Bọt Đôi":[734,187],"Thị trấn Fallarbor":[470,171],"Căn cứ Đội Cổ vũ":[524,241],"Trang trại Numel":[596,226],"Núi Chimney":[662,296],"Thị trấn Lavaridge":[590,397],"Chân núi Spinda":[542,468],"Thung lũng Thép":[674,472],"Forina":[674,542],"Thị trấn Song Diệp":[668,608],"Thị trấn Verdanturf":[542,608],"Rừng Linh Thiêng":[530,686],"Hồ Vũ Trừng":[614,702],"Thị trấn Cam Thương":[578,772],"Rừng Loạn Âm":[530,764],"Rừng Vận Lạc":[482,741],"Bắc Thành phố Petalburg":[440,811],"Bãi Song Hợp":[452,900],"Rừng Cấm":[668,780],"Thị trấn Phương Phố":[686,709],"Vực Câu Đá":[728,666],"Núi Sương Mù":[980,616],"Thị trấn Trường Thọ":[1058,624],"Bãi Lễ Hội":[1106,546],"Thị trấn Hoành Hộ":[1040,491],"Biệt thự Shuppet":[1100,429],"Rừng Shroomish":[1034,374],"Viện Thời tiết":[974,304],"Thành phố Fortree":[1010,187],"Làng Đăng Dã":[1112,234],"Thị trấn Khê Cốc":[1202,187],"Vườn chuối Slakoth":[1268,265],"Nhà Ẩn Cư":[1286,366],"Thành phố Lilycove":[1370,366],"Thành phố LaRousse":[1688,682],"Đảo Bomba":[1508,312],"Đảo Refler":[1550,421],"Đảo Wazuwa":[1604,319],"Quần đảo Iroha":[1658,429],"Đảo Ganga":[1718,335],"Đảo Musu":[1628,530],"Thành phố Mossdeep":[1754,553],"Bến tàu Thương Cơ":[1826,647],"Đảo Wales":[1820,748],"Thành phố Purika":[1776,811],"Thung lũng Hủy Diệt":[1772,895],"Lối Mòn Dẫn Hoa":[1714,825],"Mê cung Trapinch":[1702,917],"Làng Liado":[1646,955],"Hang Tuyết":[1614,847],"Thị trấn Seros":[1554,907],"Thành phố Sootopolis":[1454,877],"Lối Rừng Thẳng":[1388,807],"Đảo Ảo Ảnh":[1331,862],"Đảo Dondon":[1379,920],"Thị trấn Pacifidlog":[1322,975],"Đảo Quả Mọng":[1208,990],"Bãi Thép Đấu":[1088,967],"Tàu S.S. Blossom":[956,1002],"Đảo Wailmer":[1550,1068],"Thành phố Ever Grande":[1904,998],"Thác Sao Băng":[335,261],"Đường hầm Rusturf":[497,557],"Lối mòn Rực Lửa":[710,261],"New Mauville":[848,682],"Khu Bảo tồn Safari":[1208,331],"Núi Pyre":[1268,518],"Tháp Bầu Trời":[1256,834],"Đường Chiến Thắng":[1904,936],"Tuyến đường 101":[530.0,923.5],"Tuyến đường 102":[446.152,878.09],"Tuyến đường 103":[632.02,806.713],"Tuyến đường 104":[282.854,688.22],"Tuyến biển 105":[191.844,942.938],"Tuyến biển 106":[271.333,1034.363],"Tuyến biển 107":[575.0,1140.0],"Tuyến biển 108":[671.573,1154.292],"Tuyến biển 109":[765.274,1116.513],"Tuyến đường 110":[777.569,790.027],"Tuyến đường 111":[795.781,410.78],"Tuyến đường 112":[693.293,411.086],"Tuyến đường 113":[636.637,157.837],"Tuyến đường 114":[401.643,182.479],"Tuyến đường 115":[299.585,356.84],"Tuyến đường 116":[395.043,509.62],"Tuyến đường 117":[656.0,608.0],"Tuyến đường 118":[875.053,615.571],"Tuyến đường 119":[990.092,403.189],"Tuyến đường 120":[1084.009,267.28],"Tuyến đường 121":[1252.448,375.32],"Tuyến biển 122":[1301.372,513.424],"Tuyến đường 123":[1126.801,633.556],"Tuyến biển 124":[1629.88,373.855],"Tuyến biển 125":[1846.765,548.84],"Tuyến biển 126":[1531.546,713.53],"Tuyến biển 127":[1928.296,691.371],"Tuyến biển 128":[1924.371,851.168],"Tuyến biển 129":[1775.0,1041.0],"Tuyến biển 130":[1664.0,1025.5],"Tuyến biển 131":[1462.612,994.25],"Tuyến biển 132":[1246.326,1039.032],"Tuyến biển 133":[1085.0,1049.0],"Tuyến biển 134":[934.605,1053.0],"Viện nghiên cứu Giáo sư Birch":[530,982],"Nhà thi đấu Petalburg":[362,865],"Nhà kính Nhà thi đấu":[362,865],"Nhà thi đấu Không chính thức":[278,639],"Hội trường Contest Rustboro":[362,542],"Nhà thi đấu Rustboro":[314,491],"Cảng Cũ Rustboro":[314,491],"Nhà thi đấu Dewford":[360,1099],"Hội trường Contest Slateport":[770,967],"Bảo tàng Hải dương":[770,967],"Nhà thi đấu Mauville":[770,608],"Hội trường Lễ hội Togepi":[890,382],"Hội trường Contest Fallarbor":[470,171],"Nhà gỗ Trang trại":[596,226],"Nhà thi đấu Lavaridge":[590,397],"Lễ hội Sao Chổi Ngàn Năm":[674,542],"Hội trường Contest Verdanturf":[542,608],"Hội trường Contest Trường Thọ":[1058,624],"Nhà thi đấu Fortree":[1010,187],"Hội trường Contest Lilycove":[1370,366],"Viện nghiên cứu Giáo sư Lund":[1688,682],"Nhà kính Viện nghiên cứu":[1688,682],"Viện nghiên cứu Ven biển":[1550,421],"Nhà thi đấu Mossdeep":[1754,553],"Viện nghiên cứu Giáo sư Moroboshi":[1820,748],"Hội trường Contest Purika":[1776,811],"Cửa hang Hoang nguyên":[1702,917],"Nhà thi đấu Sootopolis":[1454,877],"Hội trường Contest Pacifidlog":[1322,975],"Vực Sâu Thương Cơ":[1826,647]}};
@@ -760,10 +760,10 @@ function namedAt(text,region=''){
 function hourAt(time){
  if(typeof time==='object'&&time!==null){if(time.hasTime===false&&time.h==null)return null;const h=Number(time.h??time.hour);return Number.isFinite(h)&&h>=0&&h<24?h:null;}
  const t=String(time||''),m=t.match(/(?:T|\s|__vi__|^)(\d{1,2})\s*[:：__vi__]/);if(m)return Number(m[1]);
- if(/__vi__/.test(t))return 2;if(/__vi__|__vi__|__vi__/.test(t))return 6;if(/__vi__|__vi__|__vi__/.test(t))return 18;if(/__vi__|__vi__|__vi__|__vi__/.test(t))return 22;if(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__/.test(t))return 12;return null;
+ if(/rạng sáng|nửa đêm|khuya|midnight|late night/i.test(t))return 2;if(/sáng sớm|bình minh|sáng|morning|dawn/i.test(t))return 6;if(/hoàng hôn|chiều tà|chạng vạng|dusk|sunset|evening/i.test(t))return 18;if(/ban đêm|đêm|tối|night/i.test(t))return 22;if(/ban ngày|trưa|buổi chiều|chiều|noon|day|afternoon/i.test(t))return 12;return null;
 }
 function periodAt(time){const h=hourAt(time);return h==null?'unknown':h>=5&&h<8?'dawn':h>=8&&h<17?'day':h>=17&&h<20?'dusk':'night';}
-function weatherAt(value){const s=String(value||'');return /vi/.test(s)?'snowstorm':/__vi__|__vi__|__vi__|storm/i.test(s)?'storm':/__vi__|__vi__|__vi__|__vi__|snow/i.test(s)?'snow':/__vi__|__vi__|__vi__|__vi__|rain/i.test(s)?'rain':/__vi__|sun|clear/i.test(s)?'clear':/__vi__|fog/i.test(s)?'fog':/__vi__|__vi__|__vi__|__vi__/.test(s)?'wind':'';}
+function weatherAt(value){const s=String(value||'');return /bão tuyết|blizzard|snowstorm/i.test(s)?'snowstorm':/giông bão|bão lớn|mưa bão|sấm sét|storm|thunder/i.test(s)?'storm':/tuyết|mưa đá|snow|hail/i.test(s)?'snow':/mưa|rain/i.test(s)?'rain':/sương mù|mù sương|fog|mist/i.test(s)?'fog':/bão cát|cát bay|sand/i.test(s)?'sand':/nắng|quang đãng|trong lành|sun|clear/i.test(s)?'sun':'';}
 function activeConditions(options,location){
  const v=options.conditions,explicit=Array.isArray(v)?v.join(' '):v&&typeof v==='object'?Object.keys(v).filter(k=>v[k]===true).join(' '):String(v||'');
  const text=String(location||'')+' '+explicit+' '+String(options.weather||'');const set=new Set();
@@ -1043,7 +1043,7 @@ const FLINCH_PATCH='20261118-flinch-expiry-v1';
 const MOBILE_SCROLL_PATCH='20261118-mobile-scroll-v1';
 const STORY_BUILD='20261118-adjusted-story-v2';
 if(K.VERSION!=='1.3.66-comprehensive-v6'||globalThis.PKMNormalAbility?.version!=='20261115-normal-ability-random-v2'||globalThis.PKMGender?.version!==EXPECTED_BUILD||globalThis.PKMPlotGuard?.version!==EXPECTED_BUILD||globalThis.PKMPlotGuard?.worldbookStoryPolicy!=='queue-chain-fastforward-v1'||globalThis.PKMPlotGuard?.storyVersion!==STORY_BUILD||globalThis.PKMPatchGuard?.version!==REPAIR_BUILD||globalThis.PKMBondSync?.version!==REPAIR_BUILD||globalThis.PKMGearResolve?.version!==EXPECTED_BUILD||globalThis.PKMBattleGear?.fixVersion!==EXPECTED_BUILD)
-  throw new Error('Xác nhận。');
+  throw new Error('Phiên bản module không khớp, vui lòng tải lại trang (Ctrl+F5).');
 const VERSION = K.VERSION;
 const W = window;
 const P = (() => { let p=window; try { while(p.parent!==p && p.parent.document) p=p.parent; } catch (_) {} return p; })();
@@ -1899,7 +1899,7 @@ function journeyNumber(value){
   return Number.isFinite(n)?n:null;
 }
 function journeyCount(v){
-  if(v&&typeof v==='object')v=v.count??v.quantity??v.num??v.vi;
+  if(v&&typeof v==='object')v=v.count??v.quantity??v.num??v.amount;
   if(v===true)return 1;
   return journeyNumber(v);
 }
@@ -1920,7 +1920,7 @@ function journeyBag(input){
     for(const row of input){
       if(typeof row==='string')put(row,1);
       else if(Array.isArray(row))put(row[0],row[1]??1);
-      else if(row)put(row.name??row.vi,journeyCount(row)??1);
+      else if(row)put(row.name??row.item,journeyCount(row)??1);
     }
   }else if(input&&typeof input==='object')for(const [key,v] of Object.entries(input))put(key,v);
   return {...bag};
@@ -2070,22 +2070,22 @@ const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 function orangeBadgeNames(){return ['Coral-Eye Badge','Sea Ruby Badge','Spike Shell Badge','Jade Star Badge'];}
 function hoennBadgeNames(){return ['Stone Badge','Knuckle Badge','Dynamo Badge','Heat Badge','Balance Badge','Feather Badge','Mind Badge','Rain Badge'];}
 const BADGE_CANONICAL_MAP={
-  'boulderbadge':'Boulder Badge','boulder':'Boulder Badge','Huy hiệu':'Boulder Badge','':'Boulder Badge','Huy hiệu':'Boulder Badge','huyhiệuđá':'Boulder Badge','huyhieuda':'Boulder Badge',
-  'cascadebadge':'Cascade Badge','cascade':'Cascade Badge','Huy hiệu':'Cascade Badge','':'Cascade Badge','Huy hiệu':'Cascade Badge','huyhiệuthácnước':'Cascade Badge','huyhieuthacnuoc':'Cascade Badge',
-  'thunderbadge':'Thunder Badge','thunder':'Thunder Badge','Huy hiệu':'Thunder Badge','':'Thunder Badge','Huy hiệu':'Thunder Badge','Huy hiệu':'Thunder Badge','huyhiệusấmsét':'Thunder Badge','huyhieusamset':'Thunder Badge',
-  'rainbowbadge':'Rainbow Badge','rainbow':'Rainbow Badge','Huy hiệu':'Rainbow Badge','':'Rainbow Badge','Huy hiệu':'Rainbow Badge','huyhiệucầuvồng':'Rainbow Badge','huyhieucauvong':'Rainbow Badge',
-  'soulbadge':'Soul Badge','soul':'Soul Badge','Huy hiệu':'Soul Badge','Huy hiệu':'Soul Badge','Huy hiệu':'Soul Badge','Huy hiệu':'Soul Badge','huyhiệulinhhồn':'Soul Badge','huyhieulinhhon':'Soul Badge',
-  'marshbadge':'Marsh Badge','marsh':'Marsh Badge','Huy hiệu':'Marsh Badge','Huy hiệu':'Marsh Badge','Huy hiệu':'Marsh Badge','huyhiệuđầmlầy':'Marsh Badge','huyhieudamlay':'Marsh Badge',
-  'volcanobadge':'Volcano Badge','volcano':'Volcano Badge','Huy hiệu':'Volcano Badge','Huy hiệu':'Volcano Badge','Huy hiệu':'Volcano Badge','huyhiệunúilửa':'Volcano Badge','huyhieunuilua':'Volcano Badge',
-  'earthbadge':'Earth Badge','earth':'Earth Badge','Huy hiệu':'Earth Badge','Huy hiệu':'Earth Badge','Huy hiệu':'Earth Badge','huyhiệuđất':'Earth Badge','huyhieudat':'Earth Badge',
-  'zephyrbadge':'Zephyr Badge','zephyr':'Zephyr Badge','Huy hiệu':'Zephyr Badge','':'Zephyr Badge','Huy hiệu':'Zephyr Badge','huyhiệugiónhẹ':'Zephyr Badge','huyhiệucánhgió':'Zephyr Badge',
-  'hivebadge':'Hive Badge','hive':'Hive Badge','Huy hiệu':'Hive Badge','':'Hive Badge','Huy hiệu':'Hive Badge','huyhiệutổong':'Hive Badge','huyhiệucôntrùng':'Hive Badge',
-  'plainbadge':'Plain Badge','plain':'Plain Badge','Huy hiệu':'Plain Badge','':'Plain Badge','Huy hiệu':'Plain Badge','Huy hiệu':'Plain Badge','huyhiệuđồngbằng':'Plain Badge',
-  'fogbadge':'Fog Badge','fog':'Fog Badge','Huy hiệu':'Fog Badge','':'Fog Badge','Huy hiệu':'Fog Badge','huyhiệusươngmù':'Fog Badge','huyhiệuảoảnh':'Fog Badge',
-  'stormbadge':'Storm Badge','storm':'Storm Badge','Huy hiệu':'Storm Badge','':'Storm Badge','Huy hiệu':'Storm Badge','huyhiệubãotố':'Storm Badge',
-  'mineralbadge':'Mineral Badge','mineral':'Mineral Badge','Huy hiệu':'Mineral Badge','':'Mineral Badge','Huy hiệu':'Mineral Badge','huyhiệukhoángthạch':'Mineral Badge',
-  'glacierbadge':'Glacier Badge','glacier':'Glacier Badge','Huy hiệu':'Glacier Badge','':'Glacier Badge','Huy hiệu':'Glacier Badge','Huy hiệu':'Glacier Badge','huyhiệubănghà':'Glacier Badge',
-  'risingbadge':'Rising Badge','rising':'Rising Badge','Huy hiệu':'Rising Badge','':'Rising Badge','Huy hiệu':'Rising Badge','huyhiệuthănglong':'Rising Badge',
+  'boulderbadge':'Boulder Badge','boulder':'Boulder Badge','huyhiệuđá':'Boulder Badge','huyhieuda':'Boulder Badge',
+  'cascadebadge':'Cascade Badge','cascade':'Cascade Badge','huyhiệuthácnước':'Cascade Badge','huyhieuthacnuoc':'Cascade Badge',
+  'thunderbadge':'Thunder Badge','thunder':'Thunder Badge','huyhiệusấmsét':'Thunder Badge','huyhieusamset':'Thunder Badge',
+  'rainbowbadge':'Rainbow Badge','rainbow':'Rainbow Badge','huyhiệucầuvồng':'Rainbow Badge','huyhieucauvong':'Rainbow Badge',
+  'soulbadge':'Soul Badge','soul':'Soul Badge','huyhiệulinhhồn':'Soul Badge','huyhieulinhhon':'Soul Badge',
+  'marshbadge':'Marsh Badge','marsh':'Marsh Badge','huyhiệuđầmlầy':'Marsh Badge','huyhieudamlay':'Marsh Badge',
+  'volcanobadge':'Volcano Badge','volcano':'Volcano Badge','huyhiệunúilửa':'Volcano Badge','huyhieunuilua':'Volcano Badge',
+  'earthbadge':'Earth Badge','earth':'Earth Badge','huyhiệuđất':'Earth Badge','huyhieudat':'Earth Badge',
+  'zephyrbadge':'Zephyr Badge','zephyr':'Zephyr Badge','huyhiệugiónhẹ':'Zephyr Badge','huyhiệucánhgió':'Zephyr Badge',
+  'hivebadge':'Hive Badge','hive':'Hive Badge','huyhiệutổong':'Hive Badge','huyhiệucôntrùng':'Hive Badge',
+  'plainbadge':'Plain Badge','plain':'Plain Badge','huyhiệuđồngbằng':'Plain Badge',
+  'fogbadge':'Fog Badge','fog':'Fog Badge','huyhiệusươngmù':'Fog Badge','huyhiệuảoảnh':'Fog Badge',
+  'stormbadge':'Storm Badge','storm':'Storm Badge','huyhiệubãotố':'Storm Badge',
+  'mineralbadge':'Mineral Badge','mineral':'Mineral Badge','huyhiệukhoángthạch':'Mineral Badge',
+  'glacierbadge':'Glacier Badge','glacier':'Glacier Badge','huyhiệubănghà':'Glacier Badge',
+  'risingbadge':'Rising Badge','rising':'Rising Badge','huyhiệuthănglong':'Rising Badge',
   'coraleyebadge':'Coral-Eye Badge','coraleye':'Coral-Eye Badge','Huy hiệu':'Coral-Eye Badge','Huy hiệu':'Coral-Eye Badge','Huy hiệu':'Coral-Eye Badge','Huy hiệu':'Coral-Eye Badge','huyhiệumắtsanhô':'Coral-Eye Badge',
   'searubybadge':'Sea Ruby Badge','searuby':'Sea Ruby Badge','Huy hiệu':'Sea Ruby Badge','Huy hiệu':'Sea Ruby Badge','Huy hiệu':'Sea Ruby Badge','huyhiệuhồngngọcbiển':'Sea Ruby Badge',
   'spikeshellbadge':'Spike Shell Badge','spikeshell':'Spike Shell Badge','Huy hiệu':'Spike Shell Badge','Huy hiệu':'Spike Shell Badge','Huy hiệu':'Spike Shell Badge','Huy hiệu':'Spike Shell Badge','huyhiệuvỏgai':'Spike Shell Badge',
@@ -2231,17 +2231,17 @@ function normalize(pkm) {
   return pkm;
 }
 const hasMon = s => !!(s && (s.species || s.name));
-const TRAINER_ITEM_ZH_TO_ID={'':'xattack','':'xdefense','':'xspatk','':'xspdef','':'xspeed','':'xaccuracy','':'guardspec','':'direhit','Pokémon':'pokemondoll'};
-const REPEL_STEPS={'':100,'':200};
-const GOLDEN_REPEL='';
+const TRAINER_ITEM_ZH_TO_ID={'X Attack':'xattack','X Defense':'xdefense','X Sp. Atk':'xspatk','X Sp. Def':'xspdef','X Speed':'xspeed','X Accuracy':'xaccuracy','Guard Spec.':'guardspec','Dire Hit':'direhit','Poké Doll':'pokemondoll','Poke Doll':'pokemondoll'};
+const REPEL_STEPS={'Repel':100,'Super Repel':200};
+const GOLDEN_REPEL='Max Repel';
 
 
 function repelKindOf(name){
   const raw=String(name||'').normalize('NFKC').replace(/\s+/g,'').replace(/[（(][^）)]*[）)]/g,'').replace(/[×xX*]\d+$/,'');
-  if(!raw||!/__vi__|__vi__/.test(raw))return'';
-  if(/__vi__|__vi__|max/i.test(raw))return GOLDEN_REPEL;
-  if(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|super/i.test(raw))return'';
-  return '';
+  if(!raw||!/repel|xịt xua|bình xua|thuốc xua/i.test(raw))return'';
+  if(/max|hoàng kim|vàng/i.test(raw))return GOLDEN_REPEL;
+  if(/super|siêu|bạc/i.test(raw))return'Super Repel';
+  return 'Repel';
 }
 function isRepelItem(name){return !!repelKindOf(name);}
 function repelKind(repel){return isObj(repel)?(repel.kind||repelKindOf(repel.item)):'';}
@@ -2300,7 +2300,7 @@ function revalidateRepel(pkm,st){
   return true;
 }
 function expireRepel(pkm,st){return revalidateRepel(pkm,st);}
-const CAVE_LOC_RE=/(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)/;
+const CAVE_LOC_RE=/(?:hang động|động|hang|hầm|đường hầm|mỏ|núi mặt trăng|mt\.?\s*moon|rock tunnel|diglett|victory road|seafoam|cerulean cave|union cave|slowpoke well|dark cave|ice path|meteor falls|granite cave|shoal cave|cave|tunnel|cavern)/i;
 function worldItemUsable(name){return isRepelItem(name)||['','',''].includes(name)||name==='（30mL）';}
 function battleItemStock(pkm){return Object.fromEntries(Object.entries(TRAINER_ITEM_ZH_TO_ID).map(([zh,id])=>[id,Math.max(0,Math.floor(Number(pkm.player?.bag?.[zh])||0))]));}
 function repelBlocks(repel,wildLevel,pkm){return !!(isObj(repel)&&repelKind(repel)!==GOLDEN_REPEL&&!repelExpired(repel,pkm)&&Number(repel.remaining)>0&&Number(wildLevel)<Number(repel.minLevel));}
@@ -2442,7 +2442,7 @@ function premierBallBonus(counts){return (Number(counts?.['Poké Ball'])||0)>=10
 
 const CASH_STORES=new Set(['mart','department','bicycle','perfume','specialties']);
 const CASH_PRICES=Object.freeze(Object.assign({},...[...CASH_STORES].map(store=>SHOP_PRICE[store])));
-const UNIQUE_RODS=new Set(['','','']);
+const UNIQUE_RODS=new Set(['Old Rod','Good Rod','Super Rod','Cần câu cũ','Cần câu tốt','Siêu cần câu']);
 function purchaseItems(store,rows,context){
   const key=String(store||''),source=String(context?.store||'').trim();
   const city=String(context?.city||'').trim(),shop=String(context?.shop||'').trim();
@@ -3180,7 +3180,7 @@ function healParty(pkm,plan={all:true,targets:[]}){
 function applyCenterHealing(pkm,mesid){
  const msg=chat()[mesid];
  if(!msg||msg.is_user||msg.is_system||mesid!==lastAiId()||PD.getElementById('pkm-kanto-modal'))return false;
- const loc=messageState(msg)?.vi||pkm.world.location;
+ const loc=messageState(msg)?.location||pkm.world.location;
  const plan=completedTreatment({text:msg.mes,location:loc,party:pkm.party.slots,playerName:pkm.player.name||userName()});
  if(!plan)return false;
  const key='center:'+mesid+':'+(msg.swipe_id??0);
@@ -4946,13 +4946,13 @@ async function submitSetup() {
       // wizard was open. In particular do not send the stale wizard's mode or
       // starter after another writer has registered a different profile.
       if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
-      if(setupStatus(pkm)!=='unregistered')throw new Error('Xác nhận；Đội hình。');
+      if(setupStatus(pkm)!=='unregistered')throw new Error('Hồ sơ đã được đăng ký trước đó.');
       // New registrations only; never top up an existing player's inventory.
       pkm.player.money=10000;
-      pkm.player.bag.vi=Math.max(10,Number(pkm.player.bag.vi)||0);
-      pkm.player.bag.vi=20;
-      pkm.player.bag.vi=5;
-      pkm.player.bag['PP']=5;
+      pkm.player.bag['Poké Ball']=Math.max(10,Number(pkm.player.bag['Poké Ball'])||0);
+      pkm.player.bag['Potion']=20;
+      pkm.player.bag['Revive']=5;
+      pkm.player.bag['Ether']=5;
       
       for(const item of plan.dexItems)pkm.player.bag[item]=Math.max(1,Number(pkm.player.bag[item])||0);
       if(plan.activeDex)pkm.integration.activeRegionalDex=plan.activeDex;
@@ -10559,11 +10559,11 @@ const RULE_TYPES = ['gym', 'league'];
 function parseFormat(v) {
   if (v == null || v === '' || typeof v === 'boolean' || typeof v === 'object') return null;
   const t = String(v).trim();
-  let m = t.match(/^([1-6__vi__])\s*__vi__?$/);
+  let m = t.match(/^([1-6])\s*(?:con|vs)?$/i);
   if (m) { const n = fmtN(m[1]); return n ? { p: n, e: n } : null; }
-  m = t.match(/([1-6__vi__])\s*(?:v|vs|__vi__|__vi__|:|：|x|×)\s*([1-6__vi__])/i);
+  m = t.match(/([1-6])\s*(?:v|vs|đấu|:|：|x|×)\s*([1-6])/i);
   if (m) { const a = fmtN(m[1]), b = fmtN(m[2]); return a && b ? { p: a, e: b } : null; }
-  m = t.match(/__vi__\s*([1-6__vi__])\s*__vi__/);
+  m = t.match(/(?:mỗi bên|tối đa)\s*([1-6])\s*(?:con|pok)/i);
   if (m) { const n = fmtN(m[1]); return n ? { p: n, e: n } : null; }
   return null;
 }
@@ -10780,10 +10780,10 @@ function engineConfig(spec, pkm, tag) {
   const explicitDouble = cfg.double === true || cfg.doubles === true || cfg.rules?.double === true || cfg.rules?.doubles === true || modeHints.some(v => /^(double|doubles|doublebattle|double-battle|vi)$/.test(v));
   const explicitSingle = cfg.single === true || cfg.rules?.single === true || cfg.double === false || cfg.doubles === false || cfg.rules?.double === false || cfg.rules?.doubles === false || modeHints.some(v => /^(single|singles|singlebattle|single-battle|vi)$/.test(v));
   const ruleText = [cfg.rule, cfg.rules?.rule, cfg.rules?.text, cfg.rules?.description, cfg.rules?.battleRule, cfg.battleRule, cfg.formatDescription, cfg.description, cfg.intro, cfg.title, cfg.rules?.tag, cfg.rules?.label].filter(v => typeof v === 'string').join(' ');
-  const deniedDouble = /(?:__vi__|__vi__|__vi__|__vi__|__vi__)\s*(?:__vi__|double)/i.test(ruleText);
-  const deniedSingle = /(?:__vi__|__vi__|__vi__|__vi__|__vi__)\s*(?:__vi__|single)/i.test(ruleText);
-  const naturalDouble = /__vi__|\bdoubles?\b|\bdouble\s*(?:battle|format)\b|(?:__vi__|__vi__|__vi__).{0,16}(?:__vi__|__vi__|2)__vi__.{0,16}(?:__vi__|__vi__|__vi__|__vi__)|(?:__vi__|__vi__|2)__vi__.{0,12}(?:__vi__|__vi__|__vi__)/i.test(ruleText);
-  const naturalSingle = /__vi__|\bsingles?\b|\bsingle\s*(?:battle|format)\b|\b1\s*(?:v|vs)\s*1\b|__vi__/i.test(ruleText);
+  const deniedDouble = /(?:không phải|không|phi|cấm|not|no)\s*(?:đấu đôi|double)/i.test(ruleText);
+  const deniedSingle = /(?:không phải|không|phi|cấm|not|no)\s*(?:đấu đơn|single)/i.test(ruleText);
+  const naturalDouble = /đấu đôi|trận đôi|\bdoubles?\b|\bdouble\s*(?:battle|format)\b|2\s*(?:v|vs|đấu)\s*2\s*(?:cùng lúc|đồng thời|đôi)/i.test(ruleText);
+  const naturalSingle = /đấu đơn|trận đơn|\bsingles?\b|\bsingle\s*(?:battle|format)\b|\b1\s*(?:v|vs|đấu)\s*1\b/i.test(ruleText);
   const doubleMode = !fmt.wild && (fmt.firstFaintLoses || explicitDouble || (!explicitSingle && !deniedDouble && naturalDouble));
   const singleMode = explicitSingle || (!explicitDouble && naturalSingle && !deniedSingle);
   const team = (Array.isArray(cfg.team) ? cfg.team : []).slice(0, fmt.enemyMax);
@@ -10914,7 +10914,7 @@ function storyPos(beforeId = Infinity) {
     const skipped = new Set();
     for (const [i,m] of chat().entries()) {
       if (i>beforeId || m?.is_user) continue;
-      const x = messageState(m)?.vi?.match(/([A-Z]{2,3}\d{2,3})\s*[｜|]\s*__vi__\s*\d+\s*[｜|]\s*__vi__/); if (x) skipped.add(x[1]);
+      const x = messageState(m)?.plot?.match(/([A-Z]{2,3}\d{2,3})\s*[｜|]\s*(?:Nút|Mốc|Node|节点)?\s*\d+\s*[｜|]\s*(?:Bỏ qua|Skipped|跳过)/i); if (x) skipped.add(x[1]);
     }
     const idx = id => (index[id] ?? -1);
     return pos.finished ? { index: idx, cur: list.length, node: 1, total: 1, finished: true, skipped, mode: pos.mode }
@@ -11359,7 +11359,7 @@ function levelEvolutionEligible(pkm,mon,e,level){
   const c=e.conditions||{},world=evolutionWorld(pkm),loc=world.location,id=speciesId(mon.species||mon.name);
   if(Number(e.level)>level)return false;
   if(c.side)return false;
-  if(/__vi__|everstone/i.test(String(mon.item||'')))return false;
+  if(/đá bất biến|everstone/i.test(String(mon.item||'')))return false;
   if(c.solar!=null){const band=evolutionTimeBand(world.time);if(!band||c.solar!==(band!=='Ban đêm'))return false;}
   if(c.time){const want=String(c.time);if(evolutionTimeBand(world.time)!==want)return false;}
   if(c.ability&&String(mon.ability||'')!==String(c.ability))return false;
@@ -11381,7 +11381,7 @@ function levelEvolutionEligible(pkm,mon,e,level){
     if(region){const formPresent=/alola|galar|hisui|paldea/i.test(id);if(!loc.includes(region)&&!(field==='form'&&formPresent))return false;}
     else if(/__vi__/.test(text)&&/(?:__vi__|__vi__|__vi__|__vi__)/.test(loc))return false;
   }
-  if(c.weather){const w=String(c.weather),actual=world.weather;if(!actual)return false;if(/__vi__/.test(w)&&!/(?:__vi__|rain)/i.test(actual))return false;}
+  if(c.weather){const w=String(c.weather),actual=world.weather;if(!actual)return false;if(/mưa|rain/i.test(w)&&!/(?:mưa|rain)/i.test(actual))return false;}
   if(c.location||c.loc){const required=String(c.location||c.loc).replace(/\[\[|\]\]/g,'');if(required&&!loc.includes(required))return false;}
   return true;
 }
@@ -11432,7 +11432,7 @@ function applyMoveLoadout(mon,selectedNames,pkm){
 const FRIENDSHIP_EVOLUTION_RULES={golbat:'crobat',pichu:'pikachu',cleffa:'clefairy',igglybuff:'jigglypuff',togepi:'togetic',azurill:'marill',chansey:'blissey',budew:{to:'roselia',time:'Ban ngày'},riolu:{to:'lucario',time:'Ban ngày'},buneary:'lopunny',chingling:{to:'chimecho',time:'Ban đêm'},munchlax:'snorlax',woobat:'swoobat',swadloon:'leavanny',typenull:'silvally',snom:{to:'frosmoth',time:'Ban đêm'},meowthalola:'persianalola'};
 const FRIENDLY_MOVE_IDS=new Set(['alluringvoice','aromaticmist','babydolleyes','charm','craftyshield','dazzlinggleam','decorate','disarmingvoice','drainingkiss','fairylock','fairywind','fleurcannon','floralhealing','flowershield','geomancy','gmaxfinale','gmaxsmite','guardianofalola','letssnuggleforever','lightofruin','magicaltorque','maxstarfall','mistyexplosion','mistyterrain','moonblast','moonlight','naturesmadness','playrough','sparklyswirl','spiritbreak','springtidestorm','strangesteam','sweetkiss','twinkletackle']);
 function friendshipEvolutionEdge(pkm,mon){
- if(friendshipValue(mon)<FRIENDSHIP_EVOLUTION_THRESHOLD||/__vi__|everstone/i.test(String(mon.item||'')))return null;
+ if(friendshipValue(mon)<FRIENDSHIP_EVOLUTION_THRESHOLD||/đá bất biến|everstone/i.test(String(mon.item||'')))return null;
  const id=speciesId(mon.species||mon.name),world=evolutionWorld(pkm),time=evolutionTimeBand(world.time);
  if(id==='eevee'){
   const hasFairyMove=(mon.moves||[]).some(m=>FRIENDLY_MOVE_IDS.has(moveIdOf(m)));
@@ -11470,14 +11470,14 @@ function applyLevelEvolutions(pkm,mon,fromLevel,toLevel,eventId,reservedSlots=0)
       records.push({from:sourceName,to:target,level,method:chosen.method||'Cấp độ'});
       
       const extra=(LEVEL_EVOLUTIONS[id]||[]).find(e=>e.conditions?.side&&Number(e.level)<=level);
-      const balls=Math.floor(Number(pkm.player?.bag?.vi)||0),freeSlots=pkm.party.slots.filter(s=>!hasMon(s)).length;
+      const balls=Math.floor(Number(pkm.player?.bag?.['Poké Ball'])||0),freeSlots=pkm.party.slots.filter(s=>!hasMon(s)).length;
       if(extra&&balls>0&&sideMons.length+Math.max(0,Number(reservedSlots)||0)<freeSlots){
-        const side=clone(mon),name=extra.toName||'';side.species=name;side.name=name;side.nickname=null;side.uid=uid();side.isLead=false;delete side.slot;
+        const side=clone(mon),name=extra.toName||'Shedinja';side.species=name;side.name=name;side.nickname=null;side.uid=uid();side.isLead=false;delete side.slot;
         // Shedinja is a newly created, genderless companion, not the parent's sex
         // or a previously repaired legacy individual.
         side.gender='N';delete side.genderRepair;
         side.ability=selectSpeciesAbility(name,null,stableAbilityRandom(side,name))||'';side.hp=1;side.maxHp=1;side.status=null;side.exp=Number.isFinite(Number(mon.exp))?Number(mon.exp):experienceThreshold(side,level);side.notes='Tiến hóa';sideMons.push(side);
-        if(balls>1)pkm.player.bag.vi=balls-1;else delete pkm.player.bag.vi;
+        if(balls>1)pkm.player.bag['Poké Ball']=balls-1;else delete pkm.player.bag['Poké Ball'];
         records.push({from:'',to:name,level,method:'Cấp độTiến hóa',ballUsed:'Poké Ball'});
       }
     }
@@ -12041,7 +12041,7 @@ function onChatEvent(recheck=false) {
 function syncStoryState() {
   try{
     const id=lastAiId();if(id<0||id===openingBadId())return; 
-    const g=String(parseState(chat()[id]?.mes)?.vi||'');if(!g)return;
+    const g=String(parseState(chat()[id]?.mes)?.plot||'');if(!g)return;
     return writePkm(pkm=>{
       if(!setStoryProgress(pkm,g))return SKIP_SAVE;
     }).catch(e=>LOG('Ghi tiến độ cốt truyện thất bại',e?.message||e));
@@ -12308,9 +12308,9 @@ function installOriginalFollowerMood(unit) {
     if (F.taps.length >= 6) { F.taps = []; F.sulk = now + 2500; anim('shake', 600); emo('<b style="color:#e3350d">！！</b>'); say(name + '……'); return; }
     const r = hpRatio(f), status = String(f.status || '');
     if (r < .3) { anim('nod', 650); burst(DROP, 2); say(escape(line) + '……（Trung tâm Pokémon）'); return; }
-    if (/__vi__/.test(status)) { anim('shake', 500); burst(BUBL, 3); say('（……）'); return; }
-    if (/__vi__/.test(status)) { anim('shake', 500); burst(STAR, 3, 'yl'); say('（……）'); return; }
-    if (/__vi__/.test(status)) { anim('shake', 500); burst(STAR, 3, 'rd'); say('（……）'); return; }
+    if (/trúng độc|độc|poison|psn|tox/i.test(status)) { anim('shake', 500); burst(BUBL, 3); say('(Đang trúng độc……)'); return; }
+    if (/tê liệt|paraly|par/i.test(status)) { anim('shake', 500); burst(STAR, 3, 'yl'); say('(Đang tê liệt……)'); return; }
+    if (/bỏng|burn|brn/i.test(status)) { anim('shake', 500); burst(STAR, 3, 'rd'); say('(Đang bị bỏng……)'); return; }
     const hi = hiBond(f), mid = midBond(f);
     const opts = [
       [3, () => { anim('jump', 560); say(escape(line)); }],
@@ -12548,40 +12548,40 @@ const CARE_ALIAS={
  'rare-candy':'Rare Candy','potion':'Potion','super-potion':'Super Potion','hyper-potion':'Hyper Potion','max-potion':'Max Potion','full-restore':'Full Restore','antidote':'Antidote','paralyze-heal':'Paralyze Heal','burn-heal':'Burn Heal','ice-heal':'Ice Heal','awakening':'Awakening','full-heal':'Full Heal','revive':'Revive','max-revive':'Max Revive','ether':'Ether','fresh-water':'Fresh Water','soda-pop':'Soda Pop','lemonade':'Lemonade','moomoo-milk':'Moomoo Milk','energy-powder':'Energy Powder','energy-root':'Energy Root','revival-herb':'Revival Herb','berry-juice':'Berry Juice','sweet-heart':'Sweet Heart','pecha-berry':'Pecha Berry','cheri-berry':'Cheri Berry','rawst-berry':'Rawst Berry','aspear-berry':'Aspear Berry','chesto-berry':'Chesto Berry','lum-berry':'Lum Berry','heal-powder':'Heal Powder','lava-cookie':'Lava Cookie','old-gateau':'Old Gateau','rage-candy-bar':'Rage Candy Bar','casteliacone':'Casteliacone','lumiose-galette':'Lumiose Galette','shalour-sable':'Shalour Sable','big-malasada':'Big Malasada','hp-up':'Hp Up','ＨＰ':'HP','protein':'Protein','iron':'Iron','calcium':'Calcium','zinc':'Zinc','carbos':'Carbos'
 };
 const SPECIAL_ITEM_EVOLUTIONS={
- poliwhirl:[{to:'politoed',item:'',conditions:{item:''}}],
- slowpoke:[{to:'slowking',item:'',conditions:{item:''}}],
- onix:[{to:'steelix',item:'',conditions:{item:''}}],
- scyther:[{to:'scizor',item:'',conditions:{item:''}}],
- seadra:[{to:'kingdra',item:'',conditions:{item:''}}],
- porygon:[{to:'porygon2',item:'',conditions:{item:''}}]
+ poliwhirl:[{to:'politoed',item:"King's Rock",conditions:{item:"King's Rock"}}],
+ slowpoke:[{to:'slowking',item:"King's Rock",conditions:{item:"King's Rock"}}],
+ onix:[{to:'steelix',item:'Metal Coat',conditions:{item:'Metal Coat'}}],
+ scyther:[{to:'scizor',item:'Metal Coat',conditions:{item:'Metal Coat'}}],
+ seadra:[{to:'kingdra',item:'Dragon Scale',conditions:{item:'Dragon Scale'}}],
+ porygon:[{to:'porygon2',item:'Up-Grade',conditions:{item:'Up-Grade'}}]
 };
 const CARE_HP={'Potion':20,'Super Potion':60,'Hyper Potion':120,'Max Potion':9999,'Full Restore':9999,'Oran Berry':10,'Fresh Water':30,'Soda Pop':50,'Lemonade':70,'Moomoo Milk':100,'Energy Powder':60,'Energy Root':120,'Berry Juice':20,'Sweet Heart':20};
 const CARE_STATUS={'Antidote':'poison','Paralyze Heal':'paralysis','Burn Heal':'burn','Ice Heal':'freeze','Awakening':'sleep','Full Heal':'all','Pecha Berry':'poison','Cheri Berry':'paralysis','Rawst Berry':'burn','Aspear Berry':'freeze','Chesto Berry':'sleep','Lum Berry':'all'};
-const CARE_ALL_STATUS=new Set(['','','','','','','','','','','','']);
-const CARE_FRIENDSHIP_PENALTY=new Set(['','','','']);
-const CARE_FULL_HP=new Set(['','']);
-const CARE_VITAMINS={'HP':'hp','':'atk','':'def','':'spa','':'spd','':'spe'};
-function careHasConfusion(mon){return mon?.confused===true||mon?.confusion===true||/__vi__/.test(String(mon?.status||''));}
+const CARE_ALL_STATUS=new Set(['Full Heal','Full Restore','Lum Berry','Lava Cookie','Old Gateau','Casteliacone','Lumiose Galette','Shalour Sable','Big Malasada','Pewter Crunchies','Rage Candy Bar','Heal Powder']);
+const CARE_FRIENDSHIP_PENALTY=new Set(['Energy Powder','Energy Root','Heal Powder','Revival Herb']);
+const CARE_FULL_HP=new Set(['Max Potion','Full Restore']);
+const CARE_VITAMINS={'HP Up':'hp','Protein':'atk','Iron':'def','Calcium':'spa','Zinc':'spd','Carbos':'spe'};
+function careHasConfusion(mon){return mon?.confused===true||mon?.confusion===true||/hỗn loạn|confus/i.test(String(mon?.status||''));}
 function careFriendshipLoss(mon,item){if(!CARE_FRIENDSHIP_PENALTY.has(item))return 0;const v=Number(mon?.friendship?.official);return(Number.isFinite(v)?Math.max(0,Math.min(255,v)):FRIENDSHIP_DEFAULT)<200?5:10;}
-const CARE_REVIVE_HALF=new Set(['']);
-const CARE_REVIVE_FULL=new Set(['','']);
+const CARE_REVIVE_HALF=new Set(['Revive']);
+const CARE_REVIVE_FULL=new Set(['Max Revive','Revival Herb']);
 function canonicalCareItem(name){const raw=String(name??'').trim();return Object.prototype.hasOwnProperty.call(CARE_ALIAS,raw)?CARE_ALIAS[raw]:raw;}
 const EVOLUTION_ITEMS=new Set([...Object.values(DIRECT_ITEM_EVOLUTIONS),...Object.values(SPECIAL_ITEM_EVOLUTIONS)].flat().map(e=>e.item));
 function hasItemEvolution(name){return EVOLUTION_ITEMS.has(canonicalCareItem(name));}
 function isCareItem(name){const n=canonicalCareItem(name);return Object.hasOwn(CARE_HP,n)||Object.hasOwn(CARE_STATUS,n)||CARE_ALL_STATUS.has(n)||CARE_FULL_HP.has(n)||CARE_REVIVE_HALF.has(n)||CARE_REVIVE_FULL.has(n)||Object.hasOwn(CARE_VITAMINS,n);}
-function isDirectUseItem(name){return isPPItem(name)||isCareItem(name)||canonicalCareItem(name)===''||hasItemEvolution(name);}
+function isDirectUseItem(name){return isPPItem(name)||isCareItem(name)||canonicalCareItem(name)==='Rare Candy'||hasItemEvolution(name);}
 function careStatusKey(value){const s=String(value??'').trim().toLowerCase();if(!s)return'';
  const code={brn:'burn',frz:'freeze',par:'paralysis',psn:'poison',tox:'poison',slp:'sleep',fnt:'faint'};
  if(Object.hasOwn(code,s))return code[s];
- if(/__vi__|__vi__|__vi__|faint/.test(s))return'faint';if(/__vi__|__vi__|poison|toxic/.test(s))return'poison';if(/__vi__|__vi__|paraly/.test(s))return'paralysis';if(/__vi__|__vi__|__vi__|burn/.test(s))return'burn';if(/__vi__|__vi__|__vi__|freeze|frozen/.test(s))return'freeze';if(/__vi__|__vi__|__vi__|sleep/.test(s))return'sleep';return'';}
+ if(/ngất|bất tỉnh|hết sức|faint/.test(s))return'faint';if(/trúng độc|kịch độc|độc|poison|toxic/.test(s))return'poison';if(/tê liệt|liệt|paraly/.test(s))return'paralysis';if(/bỏng|thiêu đốt|burn/.test(s))return'burn';if(/đóng băng|băng|freez|frost/.test(s))return'freeze';if(/ngủ|giấc ngủ|sleep/.test(s))return'sleep';return'';}
 function directItemEvolutionInfo(name,mon,pkm){
  const item=canonicalCareItem(name),id=speciesId(mon?.species||mon?.name),edges=[...(DIRECT_ITEM_EVOLUTIONS[id]||[]),...(SPECIAL_ITEM_EVOLUTIONS[id]||[])].filter(e=>e.item===item);
  if(!edges.length)return null;
- if(/__vi__|everstone/i.test(String(mon.item||'')))return{valid:false,reason:'Tiến hóa。'};
+ if(/đá bất biến|everstone/i.test(String(mon.item||'')))return{valid:false,reason:'Pokémon đang giữ Everstone nên không thể tiến hóa.'};
  const level=Math.max(1,Number(mon.lv)||1),eligible=[...new Map(edges.filter(e=>levelEvolutionEligible(pkm,mon,{level:1,conditions:e.conditions||{}},level)).map(e=>[e.to,e])).values()];
- if(eligible.length===1)return{valid:true,edge:eligible[0],target:zhSpecies(eligible[0].to)||eligible[0].to,reason:'PokémonTiến hóa'};
- if(eligible.length>1)return{valid:false,reason:'Tiến hóa；Tiến hóa。'};
- return{valid:false,reason:'Pokémon · Tiến hóa）。'};
+ if(eligible.length===1)return{valid:true,edge:eligible[0],target:zhSpecies(eligible[0].to)||eligible[0].to,reason:'Pokémon đủ điều kiện tiến hóa.'};
+ if(eligible.length>1)return{valid:false,reason:'Có nhiều nhánh tiến hóa phù hợp; hãy kiểm tra điều kiện.'};
+ return{valid:false,reason:'Pokémon hiện chưa đủ điều kiện tiến hóa bằng vật phẩm này.'};
 }
 function careInfo(name,mon,pkm){
  const h=panelHpInfo(mon),max=h.max||monStats(mon)?.hp||1,n=canonicalCareItem(name),status=careStatusKey(mon.status),faint=!!h.faint||status==='faint';
@@ -12739,7 +12739,7 @@ async function showMoveMachineShop(){
  const draw=()=>{const q=String(d.querySelector('[data-tm-search]')?.value||'').trim().toLowerCase(),pkm=readPkm(),bag=pkm.player?.bag||{},list=d.querySelector('[data-tm-list]');if(!list)return;const raw=q.replace(/^#/,'').replace(/^tm/,'');
   const filtered=rows.filter(x=>{if(!q)return true;if(x.name.toLowerCase().includes(q)||x.id.includes(q))return true;if(!raw)return false;const nums=x.numbers||{};return Object.values(nums).some(n=>String(n)===raw);});
   list.innerHTML=filtered.map(x=>{const sku=MOVE_MACHINE_PREFIX+x.name,owned=Number(bag[sku])>0,tag=tmNumbersOf(x.id);return `<div style="border:1px solid #d8deea;border-radius:9px;padding:7px;display:flex;align-items:center;justify-content:space-between;gap:6px"><span><b>${esc(x.name)}</b><small style="display:block;opacity:.7">${tag?esc(tag)+' · ':''}${esc(x.id)}</small></span><button type="button" class="${owned?'ghost':'blue'}" data-tm-buy="${esc(x.id)}" ${owned?'disabled':''}>${owned?'Mua':'1000 Điểm danh vọng'}</button></div>`;}).join('')||'<div class="pk-note">Chiêu thức。</div>';const balance=d.querySelector('[data-tm-balance]');if(balance)balance.textContent=`Điểm danh vọng ${pkm.player.reputationPoints.toLocaleString('zh-CN')}`};
- d.addEventListener('input',e=>{if(e.target.matches('[data-tm-search]'))draw();});d.addEventListener('click',async e=>{if(e.target.closest('[data-tm-close]')||e.target===d){d.remove();return;}const b=e.target.closest('[data-tm-buy]');if(!b)return;const row=rows.find(x=>x.id===b.dataset.tmBuy);if(!row)return;let result='';try{await writePkm(pkm=>{const tx=purchaseMoveMachine(pkm,row.name);result=tx.ok?'ok':tx.reason;return tx;});}catch(err){toast('Muathất bại：'+(err?.message||err),'warning');return;}draw();if(result==='ok')toast(`${row.name} 1000 Điểm danh vọng。`);else if(result==='funds')toast('Điểm danh vọng 1000 Điểm danh vọng。','warning');else toast('Mua。','info');});draw();
+ d.addEventListener('input',e=>{if(e.target.matches('[data-tm-search]'))draw();});d.addEventListener('click',async e=>{if(e.target.closest('[data-tm-close]')||e.target===d){d.remove();return;}const b=e.target.closest('[data-tm-buy]');if(!b)return;const row=rows.find(x=>x.id===b.dataset.tmBuy);if(!row)return;let result='';try{await writePkm(pkm=>{const tx=purchaseMoveMachine(pkm,row.name);result=tx.ok?'ok':tx.reason;return tx;});}catch(err){toast('Mua thất bại: '+(err?.message||err),'warning');return;}draw();if(result==='ok')toast(`${row.name} 1000 Điểm danh vọng。`);else if(result==='funds')toast('Cần đạt 1000 Điểm danh vọng để mở khóa.','warning');else toast('Mua。','info');});draw();
 }
 let MOVE_CARD_DATA=null,MOVE_CARD_READY=null;
 function loadMoveCardData(){
@@ -12786,13 +12786,13 @@ async function showMoveAdjust(id){
  };
  let tab='all';
  const filter=()=>{const q=String(d.querySelector('[data-move-search]')?.value||'').trim().toLowerCase();let shown=0;d.querySelectorAll('.mv-row').forEach(r=>{const ok=(tab==='all'||r.dataset.src===tab)&&(!q||String(r.dataset.name).toLowerCase().includes(q));r.hidden=!ok;if(ok)shown++;});const none=d.querySelector('[data-move-none]');if(none)none.hidden=shown>0||!info.length;};
- d.addEventListener('change',e=>{const cb=e.target.closest?.('[data-move-pick]');if(!cb)return;if(cb.checked&&d.querySelectorAll('[data-move-pick]:checked').length>4){cb.checked=false;toast(' 4 Hủy · Chiêu thức。','warning');}update();});
+ d.addEventListener('change',e=>{const cb=e.target.closest?.('[data-move-pick]');if(!cb)return;if(cb.checked&&d.querySelectorAll('[data-move-pick]:checked').length>4){cb.checked=false;toast('Đã đủ 4 chiêu thức; hãy bỏ chọn 1 chiêu trước.','warning');}update();});
  d.addEventListener('input',e=>{if(e.target.matches?.('[data-move-search]'))filter();});
  d.addEventListener('click',async e=>{
   const t=e.target.closest?.('[data-move-tab]');if(t){tab=t.dataset.moveTab;d.querySelectorAll('[data-move-tab]').forEach(b=>b.classList.toggle('on',b===t));filter();return;}
   if(e.target===d||e.target.closest('[data-move-close]')){d.remove();return;}
   const saveBtn=e.target.closest('[data-move-save]');if(!saveBtn||saveBtn.disabled||!d.isConnected||!d.contains(saveBtn))return;
-  const ids=[...d.querySelectorAll('[data-move-pick]:checked')].map(x=>Number(x.dataset.movePick)),names=ids.map(i=>options[i]?.name).filter(Boolean);if(names.length>4){toast('。','warning');return;}let res=null;saveBtn.disabled=true;try{requireTarget(target);await writePkm(pkm=>{const m=findMonByUid(pkm,id);if(!m||JSON.stringify(m.moves)!==JSON.stringify(mon.moves)){res=null;return SKIP_SAVE;}res=applyMoveLoadout(m,names,pkm);return res;});}catch(err){saveBtn.disabled=false;toast('Chiêu thứcLưuthất bại：'+(err?.message||err),'warning');return;}if(!res?.ok){saveBtn.disabled=false;toast(res?.reason||'Đội hình。','warning');return;}d.remove();renderPanel();toast(`${monName(findMonByUid(readPkm(),id)||mon)}Chiêu thứcđã cập nhật：${res.moves.join('、')||'Chiêu thức'}。`);});
+  const ids=[...d.querySelectorAll('[data-move-pick]:checked')].map(x=>Number(x.dataset.movePick)),names=ids.map(i=>options[i]?.name).filter(Boolean);if(names.length>4){toast('。','warning');return;}let res=null;saveBtn.disabled=true;try{requireTarget(target);await writePkm(pkm=>{const m=findMonByUid(pkm,id);if(!m||JSON.stringify(m.moves)!==JSON.stringify(mon.moves)){res=null;return SKIP_SAVE;}res=applyMoveLoadout(m,names,pkm);return res;});}catch(err){saveBtn.disabled=false;toast('Lưu chiêu thức thất bại: '+(err?.message||err),'warning');return;}if(!res?.ok){saveBtn.disabled=false;toast(res?.reason||'Đội hình。','warning');return;}d.remove();renderPanel();toast(`${monName(findMonByUid(readPkm(),id)||mon)}Chiêu thứcđã cập nhật：${res.moves.join('、')||'Chiêu thức'}。`);});
  update();
 }
 function showPendingMovePrompt(id){
@@ -12802,7 +12802,7 @@ function showPendingMovePrompt(id){
  const target=captureTarget(),d=PD.createElement('div');d.id='pkm-move-learn-confirm';d.className='pkb';
  d.innerHTML=`<div class="care-card"><h3>Lên cấp học chiêu mới</h3><p><b>${esc(monName(mon))}</b> muốn học <b>${esc(moveName)}</b>, nhưng đã đủ 4 chiêu. Hãy chọn 1 chiêu để quên:</p><div style="display:grid;gap:7px;margin:12px 0">${moves.map((m,i)=>`<button type="button" class="ghost" data-learn="replace" data-slot="${i}">Thay chiêu #${i+1}: ${esc(canonicalMoveName(m)||m)}</button>`).join('')}</div><div class="acts"><button type="button" class="ghost" data-learn="later">Quyết định sau</button><button type="button" class="ghost" data-learn="skip">Không học chiêu này</button></div><small>Đội hìnhChiêu thức；Pokémon“Chiêu thức”。</small></div>`;
  PD.body.append(d);d.addEventListener('click',async e=>{if(e.target===d){d.remove();return;}const b=e.target.closest('[data-learn]');if(!b||!d.isConnected||d.dataset.saving||!d.contains(b))return;const action=b.dataset.learn;if(action==='later'){d.remove();return;}const slot=Number(b.dataset.slot);if(!['replace','skip'].includes(action))return;d.dataset.saving='1';let applied=false;
-  try{requireTarget(target);await writePkm(pkm=>{applied=false;const m=findMonByUid(pkm,id),first=m?.pendingMoves?.[0],current=typeof first==='string'?first:(first?.name||MOVE_ZH_BY_ID[first?.move]||first?.move),sameMove=(moveIdOf(current)||String(current||'').trim())===(moveIdOf(moveName)||String(moveName||'').trim());if(!m||!sameMove)return SKIP_SAVE;if(action==='replace'){const moves=Array.isArray(m.moves)?m.moves.slice(0,4):[];if(!Number.isInteger(slot)||slot<0||slot>=moves.length||!moves[slot]||moves[slot]!==mon.moves?.[slot])return SKIP_SAVE;const old=moves[slot];m.moveHistory=Array.isArray(m.moveHistory)?m.moveHistory:[];if(!m.moveHistory.some(x=>moveIdOf(typeof x==='string'?x:x?.name)===moveIdOf(old)))m.moveHistory.push(old);const oldId=moveIdOf(old)||String(old).toLowerCase(),oldPpKey=Object.keys(m.pp||{}).find(k=>(moveIdOf(k)||String(k).toLowerCase())===oldId),oldMax=maxPP(old),oldLeft=oldPpKey==null?oldMax:Number(m.pp[oldPpKey]);m.movePPArchive=isObj(m.movePPArchive)?m.movePPArchive:{};if(Number.isFinite(oldLeft)&&Number.isFinite(Number(oldMax))&&oldLeft<Number(oldMax))m.movePPArchive[oldId]=Math.max(0,Math.floor(oldLeft));moves[slot]=learnedMoveName;m.moves=moves;m.pp=isObj(m.pp)?{...m.pp}:{};for(const k of Object.keys(m.pp))if(moveIdOf(k)===moveIdOf(old))delete m.pp[k];const newId=moveIdOf(learnedMoveName)||String(learnedMoveName).toLowerCase();if(Object.hasOwn(m.movePPArchive,newId)){m.pp[learnedMoveName]=m.movePPArchive[newId];delete m.movePPArchive[newId];}else m.pp[learnedMoveName]=maxPP(learnedMoveName)||1;if(!Object.keys(m.pp).length)m.pp=null;if(!Object.keys(m.movePPArchive).length)delete m.movePPArchive;}if(!Array.isArray(m.pendingMoves))return SKIP_SAVE;m.pendingMoves.shift();applied=true;});}catch(err){d.remove();toast('Chiêu thức · thất bại：'+(err?.message||err),'warning');return;}
+  try{requireTarget(target);await writePkm(pkm=>{applied=false;const m=findMonByUid(pkm,id),first=m?.pendingMoves?.[0],current=typeof first==='string'?first:(first?.name||MOVE_ZH_BY_ID[first?.move]||first?.move),sameMove=(moveIdOf(current)||String(current||'').trim())===(moveIdOf(moveName)||String(moveName||'').trim());if(!m||!sameMove)return SKIP_SAVE;if(action==='replace'){const moves=Array.isArray(m.moves)?m.moves.slice(0,4):[];if(!Number.isInteger(slot)||slot<0||slot>=moves.length||!moves[slot]||moves[slot]!==mon.moves?.[slot])return SKIP_SAVE;const old=moves[slot];m.moveHistory=Array.isArray(m.moveHistory)?m.moveHistory:[];if(!m.moveHistory.some(x=>moveIdOf(typeof x==='string'?x:x?.name)===moveIdOf(old)))m.moveHistory.push(old);const oldId=moveIdOf(old)||String(old).toLowerCase(),oldPpKey=Object.keys(m.pp||{}).find(k=>(moveIdOf(k)||String(k).toLowerCase())===oldId),oldMax=maxPP(old),oldLeft=oldPpKey==null?oldMax:Number(m.pp[oldPpKey]);m.movePPArchive=isObj(m.movePPArchive)?m.movePPArchive:{};if(Number.isFinite(oldLeft)&&Number.isFinite(Number(oldMax))&&oldLeft<Number(oldMax))m.movePPArchive[oldId]=Math.max(0,Math.floor(oldLeft));moves[slot]=learnedMoveName;m.moves=moves;m.pp=isObj(m.pp)?{...m.pp}:{};for(const k of Object.keys(m.pp))if(moveIdOf(k)===moveIdOf(old))delete m.pp[k];const newId=moveIdOf(learnedMoveName)||String(learnedMoveName).toLowerCase();if(Object.hasOwn(m.movePPArchive,newId)){m.pp[learnedMoveName]=m.movePPArchive[newId];delete m.movePPArchive[newId];}else m.pp[learnedMoveName]=maxPP(learnedMoveName)||1;if(!Object.keys(m.pp).length)m.pp=null;if(!Object.keys(m.movePPArchive).length)delete m.movePPArchive;}if(!Array.isArray(m.pendingMoves))return SKIP_SAVE;m.pendingMoves.shift();applied=true;});}catch(err){d.remove();toast('Cập nhật chiêu thức thất bại: '+(err?.message||err),'warning');return;}
   d.remove();if(!applied){toast('Chiêu chờ học hoặc đội hình đã thay đổi, vui lòng mở lại bảng đội hình.','warning');return;}renderPanel();schedulePendingMovePrompt();
  });
 }

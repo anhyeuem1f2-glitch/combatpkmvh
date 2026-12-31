@@ -1,6 +1,7 @@
 /* Date-keyed worldbook scene scheduling plus non-blocking chronology helpers. */
 (function(root){'use strict';
-  const PLOT_RE = /([A-Z]{2,3}\d{2,3})\s*[｜|]\s*节点\s*(\d+)\s*[｜|]\s*(进行中|节点完成|完成|跳过)/;
+  const _viPlotSt=s=>{const x=String(s||'').trim().toLowerCase();if(['hoàn thành','xong','completed','done'].includes(x))return '完成';if(['bỏ qua','skip','skipped'].includes(x))return '跳过';if(['hoàn thành nút','xong nút','xong mốc','node done'].includes(x))return '节点完成';if(['đang tiến hành','đang diễn ra','in progress'].includes(x))return '进行中';return s;};
+  const PLOT_RE = /([A-Z]{2,3}\d{2,3})\s*[｜|]\s*(?:节点|Nút|Mốc|Node)?\s*(\d+)\s*[｜|]\s*(进行中|节点完成|完成|跳过|Đang tiến hành|Đang diễn ra|Hoàn thành nút|Xong nút|Xong mốc|Hoàn thành|Bỏ qua)/i;
   const FREE_RE = /自由\s*[｜|]\s*节点\s*0\s*[｜|]\s*进行中/;
   // The story has numbered fictional years, not a real-world epoch. To retain
   // the existing day arithmetic, numbered year 3 is the first leap year
@@ -89,7 +90,7 @@
       if(m&&index[m[1]]!==undefined)last={id:m[1],node:Number(m[2]),status:m[3]};
     }
     if(!last&&world?.event&&index[String(world.event)]!==undefined)
-      last={id:String(world.event),node:Number(world.node)||1,status:world.nodeStatus||'进行中'};
+      last={id:String(world.event),node:Number(world.node)||1,status:(s=>{const x=String(s||'').trim().toLowerCase();if(['hoàn thành','xong','completed','done'].includes(x))return '完成';if(['bỏ qua','skip','skipped'].includes(x))return '跳过';if(['hoàn thành nút','xong nút','xong mốc','node done'].includes(x))return '节点完成';if(['đang tiến hành','đang diễn ra','in progress'].includes(x))return '进行中';return s||'进行中';})(world.nodeStatus)};
     const totalOf=e=>Math.max(1,Array.isArray(e?.nodes)&&e.nodes.length?e.nodes.length:1);
     const sceneOf=(e,n)=>{const t=e.nodes?.[n-1];return t&&t!=='（全事件）'?t:e.content;};
     let i=0,node=1,active=false;
@@ -140,7 +141,7 @@
       if(!st)continue; latest=st;
       const g=String(st.剧情||''),m=g.match(PLOT_RE);
       if(m&&index[m[1]]!==undefined){
-        const skip=m[3]==='跳过',cur={id:m[1],node:skip?list[index[m[1]]].nodes.length:progressNode(list[index[m[1]]],m[2],m[3]),status:skip?'完成':m[3],bodyPresent:skip?true:st.__plotBodyPresent};
+        const skip=_viPlotSt(m[3])==='跳过',cur={id:m[1],node:skip?list[index[m[1]]].nodes.length:progressNode(list[index[m[1]]],m[2],_viPlotSt(m[3])),status:skip?'完成':_viPlotSt(m[3]),bodyPresent:skip?true:st.__plotBodyPresent};
         if(last&&!sequenceConflict){
           const a=index[last.id],b=index[cur.id],total=list[a].nodes.length;
           if(last.status==='跳过')sequenceConflict=`Bản ghi cũ đánh dấu ${last.id} là đã bỏ qua, không thể coi là đã xảy ra.`;
@@ -159,7 +160,7 @@
     }
     // A legacy snapshot is only used if the selected chat contains no explicit plot progress.
     if(!last&&world.event&&index[world.event]!==undefined){
-      last={id:world.event,node:progressNode(list[index[world.event]],Number(world.node)||1,world.nodeStatus||'进行中'),status:world.nodeStatus||'进行中'};
+      last={id:world.event,node:progressNode(list[index[world.event]],Number(world.node)||1,(s=>{const x=String(s||'').trim().toLowerCase();if(['hoàn thành','xong','completed','done'].includes(x))return '完成';if(['bỏ qua','skip','skipped'].includes(x))return '跳过';if(['hoàn thành nút','xong nút','xong mốc','node done'].includes(x))return '节点完成';if(['đang tiến hành','đang diễn ra','in progress'].includes(x))return '进行中';return s||'进行中';})(world.nodeStatus)),status:(s=>{const x=String(s||'').trim().toLowerCase();if(['hoàn thành','xong','completed','done'].includes(x))return '完成';if(['bỏ qua','skip','skipped'].includes(x))return '跳过';if(['hoàn thành nút','xong nút','xong mốc','node done'].includes(x))return '节点完成';if(['đang tiến hành','đang diễn ra','in progress'].includes(x))return '进行中';return s||'进行中';})(world.nodeStatus)};
       // The world snapshot is the save's authoritative record. Use it as the anchor
       // without requiring the visible chat to contain the full history from EP001;
       // old/compressed chats legitimately start mid-story.
@@ -364,7 +365,7 @@
         previousTime=t;continue;
       }
       if(!m||indexes[m[1]]===undefined)return 'Trạng thái cốt truyện của bản ghi cũ bị thiếu, sai định dạng hoặc sự kiện không có trong Worldbook hiện tại; không thể đối chiếu thứ tự mốc.';
-      const id=m[1],i=indexes[id],e=list[i],skip=m[3]==='跳过',node=skip?e.nodes.length:progressNode(e,m[2],m[3]),status=skip?'完成':m[3];
+      const id=m[1],i=indexes[id],e=list[i],skip=_viPlotSt(m[3])==='跳过',node=skip?e.nodes.length:progressNode(e,m[2],_viPlotSt(m[3])),status=skip?'完成':_viPlotSt(m[3]);
       const wrongStage=stageFailure(st,e);if(wrongStage)return 'Bản ghi cũ: '+wrongStage;
       if(!seenPlot){
         // An old or compressed chat may legitimately start mid-story. The first visible
