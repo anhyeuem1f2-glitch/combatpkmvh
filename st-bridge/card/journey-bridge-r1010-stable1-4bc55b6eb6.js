@@ -13,7 +13,7 @@ const [
   {resolveTrainerAI,resolveNpcTier,TIER_WIRING_BUILD,STORY_AI_PROMPT,STORY_MECHANIC_PROMPT,AI_BUILD},
   {applyRosterAuthority,rosterReportText,ROSTER_AUTHORITY_BUILD},
   {localSprite,shinySprite,installSpriteRecovery,recoverSprite},
-  K,
+  K_RAW,
   {isMoveMachineName,isCaptureBallName,applyRegionalDexSwitch,INVENTORY_PATCH_VERSION},
   {BATTLE_START_PRIORITY,BATTLE_START_POLICY_VERSION},
   {isCenterLocation, completedTreatment},
@@ -41,6 +41,95 @@ const [
   loadModule("../src/engine/held-sync.js?v=20261113-comprehensive-fix-v6"),
   loadModule("../src/engine/ability-choice.js?v=1.3.31")
 ]);
+const K = {
+  ...K_RAW,
+  BALL_ZH: {
+    pokeball: 'Poké Ball', greatball: 'Great Ball', ultraball: 'Ultra Ball', masterball: 'Master Ball',
+    premierball: 'Premier Ball', safariball: 'Safari Ball', netball: 'Net Ball', diveball: 'Dive Ball',
+    nestball: 'Nest Ball', repeatball: 'Repeat Ball', timerball: 'Timer Ball', luxuryball: 'Luxury Ball',
+    duskball: 'Dusk Ball', healball: 'Heal Ball', quickball: 'Quick Ball', fastball: 'Fast Ball',
+    levelball: 'Level Ball', lureball: 'Lure Ball', heavyball: 'Heavy Ball', loveball: 'Love Ball',
+    friendball: 'Friend Ball', moonball: 'Moon Ball', sportball: 'Sport Ball', cherishball: 'Cherish Ball',
+  },
+  ZH_BALL: {
+    'Poké Ball': 'pokeball', 'Great Ball': 'greatball', 'Ultra Ball': 'ultraball', 'Master Ball': 'masterball',
+    'Premier Ball': 'premierball', 'Safari Ball': 'safariball', 'Net Ball': 'netball', 'Dive Ball': 'diveball',
+    'Nest Ball': 'nestball', 'Repeat Ball': 'repeatball', 'Timer Ball': 'timerball', 'Luxury Ball': 'luxuryball',
+    'Dusk Ball': 'duskball', 'Heal Ball': 'healball', 'Quick Ball': 'quickball', 'Fast Ball': 'fastball',
+    'Level Ball': 'levelball', 'Lure Ball': 'lureball', 'Heavy Ball': 'heavyball', 'Love Ball': 'loveball',
+    'Friend Ball': 'friendball', 'Moon Ball': 'moonball', 'Sport Ball': 'sportball', 'Cherish Ball': 'cherishball',
+  },
+  NATURES: [
+    'Hardy','Lonely','Brave','Adamant','Naughty',
+    'Bold','Docile','Relaxed','Impish','Lax',
+    'Timid','Hasty','Serious','Jolly','Naive',
+    'Modest','Mild','Quiet','Bashful','Rash',
+    'Calm','Gentle','Sassy','Careful','Quirky',
+  ],
+  NATURE_EFFECT: {
+    Lonely:['atk','def'], Brave:['atk','spe'], Adamant:['atk','spa'], Naughty:['atk','spd'],
+    Bold:['def','atk'], Relaxed:['def','spe'], Impish:['def','spa'], Lax:['def','spd'],
+    Timid:['spe','atk'], Hasty:['spe','def'], Jolly:['spe','spa'], Naive:['spe','spd'],
+    Modest:['spa','atk'], Mild:['spa','def'], Quiet:['spa','spe'], Rash:['spa','spd'],
+    Calm:['spd','atk'], Gentle:['spd','def'], Sassy:['spd','spe'], Careful:['spd','spa'],
+  },
+  STAT_ZH: { hp: 'HP', atk: 'Công', def: 'Thủ', spa: 'Công ĐB', spd: 'Thủ ĐB', spe: 'Tốc' },
+  STATUS_TO_ZH: { par: 'Tê liệt', brn: 'Bỏng', psn: 'Trúng độc', tox: 'Kịch độc', slp: 'Ngủ', frz: 'Đóng băng' },
+  QUALITY_ZH: { low: 'Thấp', medium: 'Trung bình', high: 'Cao', perfect: 'Hoàn hảo' },
+  BADGES: [
+    'Boulder Badge','Cascade Badge','Thunder Badge','Rainbow Badge',
+    'Soul Badge','Marsh Badge','Volcano Badge','Earth Badge',
+    'Zephyr Badge','Hive Badge','Plain Badge','Fog Badge',
+    'Storm Badge','Mineral Badge','Glacier Badge','Rising Badge',
+  ],
+  JOHTO_BADGES: [
+    'Zephyr Badge','Hive Badge','Plain Badge','Fog Badge',
+    'Storm Badge','Mineral Badge','Glacier Badge','Rising Badge',
+  ],
+  BADGE_GYM: {
+    'Boulder Badge':'Nhà thi đấu Pewter','Cascade Badge':'Nhà thi đấu Cerulean','Thunder Badge':'Nhà thi đấu Vermilion','Rainbow Badge':'Nhà thi đấu Celadon',
+    'Soul Badge':'Nhà thi đấu Fuchsia','Marsh Badge':'Nhà thi đấu Saffron','Volcano Badge':'Nhà thi đấu Cinnabar','Earth Badge':'Nhà thi đấu Viridian',
+    'Zephyr Badge':'Nhà thi đấu Violet','Hive Badge':'Nhà thi đấu Azalea','Plain Badge':'Nhà thi đấu Goldenrod','Fog Badge':'Nhà thi đấu Ecruteak',
+    'Storm Badge':'Nhà thi đấu Cianwood','Mineral Badge':'Nhà thi đấu Olivine','Glacier Badge':'Nhà thi đấu Mahogany','Rising Badge':'Nhà thi đấu Blackthorn',
+  },
+  BADGE_COLORS: {
+    'Boulder Badge':'#8a8578','Cascade Badge':'#3a86e8','Thunder Badge':'#e6b400','Rainbow Badge':'#3fa65a',
+    'Soul Badge':'#9b4fc0','Marsh Badge':'#e8558a','Volcano Badge':'#ef6a2a','Earth Badge':'#b8893a',
+    'Zephyr Badge':'#7f8ff0','Hive Badge':'#8fa81f','Plain Badge':'#b8b09a','Fog Badge':'#6b56a0',
+    'Storm Badge':'#c2452f','Mineral Badge':'#8e8ea8','Glacier Badge':'#4fb8c8','Rising Badge':'#5a45e0',
+  },
+  JOHTO_BADGE_ALIASES: {
+    boulder:'Boulder Badge', cascade:'Cascade Badge', thunder:'Thunder Badge', rainbow:'Rainbow Badge',
+    soul:'Soul Badge', marsh:'Marsh Badge', volcano:'Volcano Badge', earth:'Earth Badge',
+    zephyr:'Zephyr Badge', hive:'Hive Badge', plain:'Plain Badge', fog:'Fog Badge',
+    storm:'Storm Badge', mineral:'Mineral Badge', glacier:'Glacier Badge', rising:'Rising Badge',
+  },
+  BATTLE_LABEL: {
+    wild: 'Chạm trán hoang dã', trainer: 'Đấu Huấn luyện viên', gym: 'Đấu Nhà thi đấu',
+    rival: 'Đấu Kình địch', league: 'Đấu Liên minh', rocket: 'Đấu Đội Rocket',
+    boss: 'Trận đấu Thủ lĩnh', double: 'Đấu đôi', exhibition: 'Giao hữu',
+  },
+  TYPE_LABEL: {
+    wild: 'Hoang dã', trainer: 'Huấn luyện viên', gym: 'Nhà thi đấu',
+    rival: 'Kình địch', league: 'Liên minh', rocket: 'Đội Rocket', boss: 'Thủ lĩnh',
+  },
+  MODE_INFO: {
+    'Chế độ Đồng hành': { greeting: 0 },
+    'Chế độ Satoshi': { greeting: 1 },
+    'Chế độ Sandbox': { greeting: 2 },
+  },
+  GYM_RULES: [
+    ...(K_RAW.GYM_RULES || []),
+    { re: /brock|takeshi|pewter/i, playerMax: 2, enemyMax: 2, label: 'Nhà thi đấu Pewter (2v2)' },
+    { re: /misty|kasumi|cerulean/i, playerMax: 2, enemyMax: 2, label: 'Nhà thi đấu Cerulean (2v2)' },
+    { re: /surge|matis|vermilion/i, playerMax: 1, enemyMax: 1, label: 'Nhà thi đấu Vermilion (1v1)' },
+    { re: /erika|celadon/i, playerMax: 3, enemyMax: 3, label: 'Nhà thi đấu Celadon (3v3)' },
+    { re: /koga|fuchsia/i, playerMax: 2, enemyMax: 2, label: 'Nhà thi đấu Fuchsia (2v2)' },
+    { re: /sabrina|natsume|saffron/i, playerMax: 1, enemyMax: 1, label: 'Nhà thi đấu Saffron (1v1)' },
+    { re: /blaine|katsura|cinnabar/i, playerMax: 3, enemyMax: 3, label: 'Nhà thi đấu Cinnabar (3v3)' },
+    { re: /giovanni|sakaki|viridian/i, playerMax: 3, enemyMax: 3, label: 'Nhà thi đấu Viridian (3v3)' },
+  ],
+};
 const OPENING = (()=>{
 
 
@@ -1632,11 +1721,34 @@ function lastVisibleState(text){
   for(const match of source.matchAll(/<pkm_state>((?:(?!<pkm_state>)[\s\S])*?)<\/pkm_state>/gi))last=match;
   return last;
 }
+const STATE_KEY_MAP = {
+  'địa điểm':'location','vị trí':'location','vị trí hiện tại':'location','location':'location','地点':'location','位置':'location','当前位置':'location','所在地点':'location','当前地点':'location',
+  'thời gian':'time','time':'time','时间':'time',
+  'chế độ':'mode','mode':'mode','模式':'mode',
+  'giai đoạn':'stage','stage':'stage','阶段':'stage',
+  'cốt truyện':'plot','cốt truyện hiện tại':'plot','sự kiện':'plot','plot':'plot','剧情':'plot','当前剧情':'plot',
+  'có mặt':'present','nhân vật có mặt':'present','present':'present','在场':'present',
+  'thời tiết':'weather','weather':'weather','天气':'weather',
+  'vùng':'region','khu vực':'region','region':'region','地区':'region',
+  'môi trường':'habitat','hệ sinh thái':'habitat','habitat':'habitat','环境':'habitat',
+  'vi môi trường':'microhabitat','microhabitat':'microhabitat','子环境':'microhabitat',
+  'điều kiện sinh thái':'conditions','conditions':'conditions','生态条件':'conditions',
+  'cách thám hiểm':'method','method':'method','探索方式':'method',
+  'địa điểm lân cận':'near','lân cận':'near','near':'near','附近地点':'near','邻近地点':'near',
+  'số bước':'steps','bước':'steps','steps':'steps','步数':'steps','行走步数':'steps',
+};
 function parseState(text) {
   const m=lastVisibleState(text);
   if (!m) return null;
   const out = {};
-  for (const line of m[1].split(/\n/)) { const kv = line.match(/^\s*([^：:\n]{1,6})[：:]\s*(.*?)\s*$/); if (kv) out[kv[1].trim()] = kv[2]; }
+  for (const line of m[1].split(/\n/)) {
+    const kv = line.match(/^\s*([^：:\n]{1,24})[：:]\s*(.*?)\s*$/);
+    if (!kv) continue;
+    const rawK = kv[1].trim(), val = kv[2].trim();
+    out[rawK] = val;
+    const canon = STATE_KEY_MAP[rawK.toLowerCase()];
+    if (canon && !out[canon]) out[canon] = val;
+  }
   return out;
 }
 
@@ -1704,14 +1816,14 @@ function latestState(beforeId = Infinity) {
     const cached=messageState(c[i]);if(!cached)continue;
     const st={...cached};
     
-    if (i === openingBadId() && openingBadCache.start) { const fixed = { ...st, vi: openingBadCache.start.time, vi: openingBadCache.start.location, __openingBad: true }; delete fixed.vi; delete fixed.vi; return { id: i, state: fixed }; }
-    if(!st.vi&&!st.vi&&/^(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)/.test(st.vi||'')){
+    if (i === openingBadId() && openingBadCache.start) { const fixed = { ...st, time: openingBadCache.start.time, location: openingBadCache.start.location, __openingBad: true }; delete fixed.plot; delete fixed.stage; return { id: i, state: fixed }; }
+    if(!st.near&&/^(?:cửa hang|trong hang|hang động|đường núi|sườn cỏ|chân núi|cave|mountain)/i.test(st.location||'')){
       for(let prev=i-1;prev>=Math.max(0,i-12);prev--){
         if(c[prev]?.is_user||c[prev]?.is_system)continue;
-        const prior=messageState(c[prev]);if(!prior?.vi)continue;
-        if(st.vi&&prior.vi&&st.vi!==prior.vi)break;
-        if(/__vi__[__vi__]__vi__/.test(prior.vi)&&!/(__vi__|__vi__|__vi__|__vi__|__vi__)/.test(prior.vi.split(/__vi__[__vi__]__vi__/).at(-1))){st.vi='';break;}
-        if(!/^(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)/.test(prior.vi))break;
+        const prior=messageState(c[prev]);if(!prior?.location)continue;
+        if(st.region&&prior.region&&st.region!==prior.region)break;
+        if(/núi mặt trăng|mt\.?\s*moon/i.test(prior.location)&&!/(tuyến đường|thành phố|thị trấn|làng|đảo|city|town|route)/i.test(prior.location.split(/núi mặt trăng|mt\.?\s*moon/i).at(-1))){st.near='Núi Mặt Trăng';break;}
+        if(!/^(?:cửa hang|trong hang|hang động|đường núi|sườn cỏ|chân núi|cave|mountain)/i.test(prior.location))break;
       }
     }
     const priorMap=recentMapAnchor(c,i,st);if(priorMap)Object.defineProperty(st,'__priorMap',{value:priorMap});
@@ -1909,7 +2021,7 @@ function cardEntries() { const c = ctx(); const ch = c?.characters?.[c?.characte
 function initialTemplate() {
   if (!initvarCache) {
     const e = cardEntries().find(x => /\[initvar\]/i.test(x.comment || ''));
-    try { initvarCache = JSON.parse(e.content).pkm; if(!isObj(initvarCache)) throw Error(''); } catch (_) { initvarCache = { player: { name: '{{user}}', money: 10000, badges: [], bag: { vi: 10, vi: 20, vi: 5, 'PP': 5 }, reputation: 0, reputationPoints: 0 }, party: { slots: [], box: [], follow: null }, dex: { seen: {}, caught: [], shiny: {} }, world: { location: 'Viện nghiên cứu', time: '1997 522 07:00', mode: 'Chế độ Đồng hành' }, npcs: { records: {} }, battle: { count: 0, wins: 0, lastResult: null, done: [] } }; }
+    try { initvarCache = JSON.parse(e.content).pkm; if(!isObj(initvarCache)) throw Error(''); } catch (_) { initvarCache = { player: { name: '{{user}}', money: 10000, badges: [], bag: { 'Poké Ball': 10, 'Potion': 20, 'Revive': 5, 'Ether': 5 }, reputation: 0, reputationPoints: 0 }, party: { slots: [], box: [], follow: null }, dex: { seen: {}, caught: [], shiny: {} }, world: { location: 'Thị trấn Pallet · Viện nghiên cứu Okido', time: '22/05/1997 07:00', mode: 'Chế độ Đồng hành' }, npcs: { records: {} }, battle: { count: 0, wins: 0, lastResult: null, done: [] } }; }
   }
   return initvarCache;
 }
@@ -2216,7 +2328,7 @@ function advanceRepel(pkm,st,oldLoc,newLoc){
   if(repelKind(repel)===GOLDEN_REPEL){revalidateRepel(pkm,st);return 0;}
   if(Number(repel.remaining)<=0){revalidateRepel(pkm,st);return 0;}
   let spent=0;
-  const raw=st?.vi??st?.vi??st?.steps,stepN=travelStepValue(raw);
+  const raw=st?.steps,stepN=travelStepValue(raw);
   if(raw!=null&&Number.isFinite(stepN)){const prev=Number(pkm.world.travelSteps);if(Number.isFinite(prev)&&stepN>prev)spent=stepN-prev;pkm.world.travelSteps=stepN;}
   else if(newLoc&&oldLoc&&newLoc!==oldLoc)spent=1;
   if(spent>0){repel.remaining=Math.max(0,Number(repel.remaining)-spent);if(repel.remaining<=0)revalidateRepel(pkm,st);}
@@ -2401,18 +2513,18 @@ function writePkm(mutator,beforeSave){
 
  
 const dispSpecies = n => { if (!n) return ''; try { const id = OFFICIAL_NAMES?.resolve('species', n); return (id && OFFICIAL_NAMES?.name('species', id)) || n; } catch (_) { return n; } };
-const TYPE_VI = {vi:'Thường',vi:'Lửa',vi:'Nước',vi:'Điện',vi:'Cỏ',vi:'Băng',vi:'Giác đấu',vi:'Độc',vi:'Đất',vi:'Bay',vi:'Tâm linh',vi:'Côn trùng',vi:'Đá',vi:'Ma',vi:'Rồng',vi:'Bóng tối',vi:'Thép',vi:'Tiên'};
+const TYPE_VI = {Normal:'Thường',Fire:'Lửa',Water:'Nước',Electric:'Điện',Grass:'Cỏ',Ice:'Băng',Fighting:'Giác đấu',Poison:'Độc',Ground:'Đất',Flying:'Bay',Psychic:'Tâm linh',Bug:'Côn trùng',Rock:'Đá',Ghost:'Ma',Dragon:'Rồng',Dark:'Bóng tối',Steel:'Thép',Fairy:'Tiên'};
 const dispType = t => TYPE_VI[t] || t;
-const REGION_VI = {vi:'Kanto',vi:'Johto',vi:'Hoenn'};
-const MODE_VI = {vi:'Chế độ Đồng hành',vi:'Chế độ Ash',vi:'Chế độ Tự do'};
+const REGION_VI = {Kanto:'Kanto',Johto:'Johto',Hoenn:'Hoenn'};
+const MODE_VI = {'Chế độ Đồng hành':'Chế độ Đồng hành','Chế độ Satoshi':'Chế độ Satoshi','Chế độ Sandbox':'Chế độ Sandbox'};
 const dispRegion = r => REGION_VI[r] || r;
 const dispMode = m => MODE_VI[m] || m;
 const TOWN_VI = {'Thị trấn Pallet':'Thị trấn Pallet','':'Thành phố Viridian','':'Thành phố Pewter','':'Thành phố Cerulean','':'Thành phố Vermilion','':'Thành phố Celadon','':'Thành phố Saffron','':'Thị trấn Lavender','':'Thành phố Fuchsia','':'Đảo Cinnabar','':'Thị trấn New Bark','':'Thành phố Cherrygrove','':'Thành phố Violet','':'Thị trấn Azalea','':'Thành phố Goldenrod','':'Thành phố Ecruteak','':'Thành phố Olivine','':'Thành phố Cianwood','':'Thị trấn Mahogany','':'Thành phố Blackthorn','':'Thị trấn Littleroot','':'Thị trấn Oldale','':'Thành phố Petalburg','':'Thành phố Rustboro','':'Thị trấn Dewford','':'Thành phố Slateport','':'Thành phố Mauville','':'Thị trấn Lavaridge','':'Thành phố Fortree','':'Thành phố Lilycove'};
 const dispTown = t => TOWN_VI[t] || t;
 const monName = s => s?.nickname || dispSpecies(s?.name || s?.species) || '？';
 const genderMark = g => PKMGender.symbol(g);
-function dateText(pkm) { const st = latestState()?.state; return parseDate(st?.vi || pkm.world.time)?.text || String(pkm.world.time || '').split(' ').slice(0, 2).join(' '); }
-function placeText(pkm) { return pkm.world?.escapePending?.to || latestState()?.state?.vi || pkm.world.location || 'Kanto'; }
+function dateText(pkm) { const st = latestState()?.state; return parseDate(st?.time || pkm.world.time)?.text || String(pkm.world.time || '').split(' ').slice(0, 2).join(' '); }
+function placeText(pkm) { return pkm.world?.escapePending?.to || latestState()?.state?.location || pkm.world.location || 'Kanto'; }
 function addSeen(pkm, name, eventId) {
   if (!name || pkm.dex.seen[name]) return false;
   pkm.dex.seen[name] = [eventId || '', placeText(pkm), dateText(pkm)];
@@ -2742,13 +2854,13 @@ function buildInjection() {
     if(msg&&!msg.is_user&&!msg.is_system&&msg.mes&&!/^\s*(?:\.\.\.|\[\[PKM_SETUP\]\])/.test(msg.mes))openAiIds.push(i);
   }
   let plotMessages=c,openFix='';
-  if(openStart&&!openAiIds.length)st=st||{vi:openStart.time,vi:openStart.location};
+  if(openStart&&!openAiIds.length)st=st||{time:openStart.time,location:openStart.location};
   else if(openStart){
     
     const badId=openingBadId(),bad=badId>=0?openingBadCache.bad:[];
     if(badId>=0)plotMessages=c.filter((_,i)=>i!==badId);
     if(badId>=0&&openAiIds.length===1&&openAiIds[0]===badId){
-      st={...(parseState(c[badId]?.mes)||{}),vi:openStart.time,vi:openStart.location};delete st.vi;delete st.vi;
+      st={...(parseState(c[badId]?.mes)||{}),time:openStart.time,location:openStart.location};delete st.plot;delete st.stage;
       openFix=`【】（${bad.join('；')}）。Thời gian、Địa điểm · Cốt truyện：${openStart.time} · ${openStart.location}；“”：${OPENING.firstStateLine(openStart,pkm.world.mode||openProfile.mode)}`;
     }
   }
@@ -2757,7 +2869,7 @@ function buildInjection() {
   
   const openHead=openStart?`【】：${openStart.region}（${openStart.town}·${openStart.lab}）｜：${openStart.time} · ${openStart.location}${openStart.event?'｜：'+openStart.event:''}。${openStart.region==='Kanto'||(openProfile?.way==='Tự chọn'&&openStart.location?.includes('Thị trấn Pallet'))?'':'Viện nghiên cứu；“1997 522／EP001”Kanto。'}${openAiIds.length?'':'【】。'}`:'';
   const parts = ['【Pokémon】', ...(openHead?[openHead]:[]), ...(openFix?[openFix]:[]), STORY_AI_PROMPT, '【】Pokémon、Chiêu thức、 evs PokémonCấp độ、 · Huấn luyện viên；Cấp độ · Pokémon · Huấn luyện viên evs Cấp độ · 、IV · Đội hình。', STORY_MECHANIC_PROMPT, BATTLE_START_PRIORITY];
-  parts.push(`Chế độ ${st?.vi || pkm.world.mode || '—'}｜Thời gian ${st?.vi || pkm.world.time || '—'}｜Địa điểm ${st?.vi || pkm.world.location || '—'}`);
+  parts.push(`Chế độ ${st?.mode || pkm.world.mode || '—'}｜Thời gian ${st?.time || pkm.world.time || '—'}｜Địa điểm ${st?.location || pkm.world.location || '—'}`);
   parts.push(localEcologyPrompt(pkm,st||{}));
   if(plotPrompt)parts.push(plotPrompt);
   {const roster=companionRosterPrompt(pkm,st,injectionCutoff);if(roster)parts.push(roster);}
@@ -2979,7 +3091,7 @@ function regenClock(pkm){
  pkm.integration.hpRegenCalendar=PKMPlotGuard.CALENDAR;
  return pkm.integration.hpRegenGameMinute;
 }
-function setHpRegenBaseline(pkm,mon,timeValue){const t=gameMinute(timeValue??latestState()?.state?.vi??pkm.world?.time),clocks=regenClock(pkm);if(t==null||!hasMon(mon)||!clocks)return;let i=pkm.party.slots.indexOf(mon),scope='party';if(i<0){const b=(pkm.party.box||[]).indexOf(mon);if(b>=0){i=b;scope='box';}else i=0;}clocks[regenKey(mon,i,scope)]=t;}
+function setHpRegenBaseline(pkm,mon,timeValue){const t=gameMinute(timeValue??latestState()?.state?.time??pkm.world?.time),clocks=regenClock(pkm);if(t==null||!hasMon(mon)||!clocks)return;let i=pkm.party.slots.indexOf(mon),scope='party';if(i<0){const b=(pkm.party.box||[]).indexOf(mon);if(b>=0){i=b;scope='box';}else i=0;}clocks[regenKey(mon,i,scope)]=t;}
 function regenRestoreCare(mon){let changed=false;if(mon.status!=null){mon.status=null;changed=true;}if(mon.pp!=null){mon.pp=null;changed=true;}if(isObj(mon.movePPArchive)){delete mon.movePPArchive;changed=true;}return changed;}
 function applyPassiveRegen(pkm,timeValue){
  const now=gameMinute(timeValue);if(now==null)return false;
@@ -3010,7 +3122,7 @@ function applyPassiveRegen(pkm,timeValue){
  return changed;
 }
 // Center recovery writes explicit numeric full HP and clears status/PP, so the stored roster cannot keep a stale fainted flag.
-function centerLocation(pkm){return latestState()?.state?.vi||pkm.world.location||'';}
+function centerLocation(pkm){return latestState()?.state?.location||pkm.world.location||'';}
 
 function mapCenterLocation(pkm){const mp=mapPointOf(pkm);if(!mp||!storyInCity(storyPlace(pkm),mp.city))return '';return mapPointText(pkm);}
 function canHealAtCenter(pkm){return isCenterLocation(centerLocation(pkm))||isCenterLocation(mapCenterLocation(pkm));}
@@ -3265,21 +3377,21 @@ function applySync(pkm, mesid, opts = {}) {
   }else{
   const set = (obj, k, v) => { if (v != null && v !== '' && obj[k] !== v) { obj[k] = v; changed = true; } };
   const openBad=openingGuard(pkm,mesid,st);
-  if(!openBad&&st.vi&&mesid!==openingBadId())changed=setStoryProgress(pkm,st.vi)||changed;
+  if(!openBad&&st.plot&&mesid!==openingBadId())changed=setStoryProgress(pkm,st.plot)||changed;
   if(!openBad){
   const beforeSteps=pkm.world.travelSteps;
-  const oldLoc=String(pkm.world.location||''),newLoc=String(st.vi||'');
+  const oldLoc=String(pkm.world.location||''),newLoc=String(st.location||'');
   if(newLoc&&newLoc!==oldLoc&&CAVE_LOC_RE.test(newLoc)&&!CAVE_LOC_RE.test(oldLoc)){pkm.world.lastSafeLocation=oldLoc;changed=true;}
   if(expireRepel(pkm,st))changed=true;
   if(advanceRepel(pkm,st,oldLoc,newLoc)>0)changed=true;
   if(pkm.world.escapePending&&newLoc&&newLoc!==pkm.world.escapePending.from){delete pkm.world.escapePending;changed=true;}
   if(beforeSteps!==pkm.world.travelSteps)changed=true;
   }
-  if(!openBad){set(pkm.world, 'location', st.vi); set(pkm.world, 'time', st.vi);}
-  if(st.vi&&!openBad)changed=applyPassiveRegen(pkm,st.vi)||changed;
-  if (!pkm.integration?.profile?.mode && pkm.world.mode!=='Chế độ Sandbox' && /__vi__|__vi__|__vi__/.test(st.vi || '')) set(pkm.world, 'mode', (st.vi.match(/(__vi__|__vi__|__vi__)__vi__/) || [])[0]);
+  if(!openBad){set(pkm.world, 'location', st.location); set(pkm.world, 'time', st.time);}
+  if(st.time&&!openBad)changed=applyPassiveRegen(pkm,st.time)||changed;
+  if (!pkm.integration?.profile?.mode && pkm.world.mode!=='Chế độ Sandbox' && /Đồng hành|Satoshi|Sandbox/i.test(st.mode || '')) set(pkm.world, 'mode', st.mode);
   changed=journeyMode(pkm)||changed;
-  const names = String(st.vi || '').split(/[、，,／/；;\s]+/).map(s => s.replace(/[（(].*?[)）]/g, '').trim()).filter(Boolean);
+  const names = String(st.present || '').split(/[、，,／/；;\s]+/).map(s => s.replace(/[（(].*?[)）]/g, '').trim()).filter(Boolean);
   if (names.length) for (const [key, r] of Object.entries(pkm.npcs.records)) {
     if (!isObj(r)) continue;
     const alias = new Set([r.name, String(r.name || '').replace(/__vi__$|__vi__$/, ''), ...(K.NPC_ALIASES[key] || [])].filter(Boolean));
@@ -4992,7 +5104,7 @@ function renderDex(m) {
   catch (e) { inner = `<div class="empty">Lỗi hiển thị trang này: ${esc(e.message)}</div>`; }
   if(!(m.tab==='near'&&m.nearMode==='fishing'))stopFishingGame(m);
   m.root.innerHTML = `<div class="pkb pkdex ${m.tab === 'near' && m.nearMode === 'fishing' ? 'pkdex-fishing' : ''}"><div class="pkdex-top"><span class="pkdex-lens"></span><span class="pkdex-dots"><i></i><i></i><i></i></span><span class="pkdex-title">Pokédex</span>
-    <span class="pkdex-state">${esc(st.vi || pkm.world.time || '')}<br>${esc(st.vi || pkm.world.location || '')}</span></div>
+    <span class="pkdex-state">${esc(st.time || pkm.world.time || '')}<br>${esc(st.location || pkm.world.location || '')}</span></div>
     <div class="pkdex-screen">${inner}</div>
     <div class="pkdex-tabs">${TABS.map(([k, n]) => `<button class="${m.tab === k ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}</div></div>`;
   if(m.raf)m.win.cancelAnimationFrame(m.raf);
@@ -5016,9 +5128,9 @@ function dexTrainer(pkm, st) {
   const pl = pkm.player;
   const title = journeyTitle(pl);
   const party = pkm.party.slots.filter(hasMon);
-  return `<div class="st-grid"><div><b>HLV</b>${esc(pl.name || userName())}${pl.gender ? '（' + esc(pl.gender) + '）' : ''}</div><div><b>Chế độ</b>${esc(st.vi || pkm.world.mode || '—')}</div>
-    <div><b>Danh hiệu</b>${esc(title)}</div><div><b>Danh vọng</b>${esc(pl.reputation)}</div><div><b>Điểm danh vọng</b>${esc(pl.reputationPoints)}</div><div><b>Tiền</b>₽ ${esc(pl.money)}</div><div><b>Giai đoạn</b>${esc(st.vi || '—')}</div>
-    <div style="grid-column:1/-1"><b>Cốt truyện</b>${esc(st.vi || '—')}</div>${st.vi ? `<div style="grid-column:1/-1"><b>Có mặt</b>${esc(st.vi)}</div>` : ''}</div>
+  return `<div class="st-grid"><div><b>HLV</b>${esc(pl.name || userName())}${pl.gender ? '（' + esc(pl.gender) + '）' : ''}</div><div><b>Chế độ</b>${esc(st.mode || pkm.world.mode || '—')}</div>
+    <div><b>Danh hiệu</b>${esc(title)}</div><div><b>Danh vọng</b>${esc(pl.reputation)}</div><div><b>Điểm danh vọng</b>${esc(pl.reputationPoints)}</div><div><b>Tiền</b>₽ ${esc(pl.money)}</div><div><b>Giai đoạn</b>${esc(st.stage || '—')}</div>
+    <div style="grid-column:1/-1"><b>Cốt truyện</b>${esc(st.plot || '—')}</div>${st.present ? `<div style="grid-column:1/-1"><b>Có mặt</b>${esc(st.present)}</div>` : ''}</div>
     <div class="badges">${K.BADGES.map(b => `<span class="badge ${pl.badges.includes(b) ? 'on' : ''}" title="${esc(b)} · ${esc(K.BADGE_GYM[b])}" style="background:${K.BADGE_COLORS[b]}">${esc(b[0])}</span>`).join('')}<span class="muted" style="align-self:center;font-size:12px">Kanto ${pl.badges.filter(b=>K.BADGES.slice(0,8).includes(b)).length}/8 · Johto ${pl.badges.filter(b=>K.JOHTO_BADGES.includes(b)).length}/8${extraBadgeCountText(pl.badges,' · ')}</span></div>
     ${party.length ? party.map(s => `<div class="mon-row">${spriteImg(s.species || s.name, { shiny: s.shiny })}<div class="grow">${monLine(s, pkm)}<small>${esc((s.moves || []).filter(Boolean).join(' / ') || '—')}${s.hp != null && s.maxHp ? ` · HP ${s.hp}/${s.maxHp}` : ''}</small>${hpBar(s)}</div></div>`).join('') : '<div class="empty">Chưa có Pokémon nào.</div>'}
     ${canHealAtCenter(pkm)?'<div class="pk-note"><button type="button" class="blue" data-center-heal="1">Trung tâm Pokémon · Hồi đầy toàn đội</button> Hồi đầy HP, trạng thái & PP, không tốn vật phẩm.</div>':''}<div class="pk-note">Quản lý đội hình, đổi tiên phong, đi theo: bấm vào quả Poké Ball ở góc dưới bên phải.</div>`;
@@ -5042,7 +5154,7 @@ function dexLove(pkm, st, m) {
   return `<div style="display:flex;align-items:center;margin-bottom:4px"><b>Nhân vật đã quen</b><span class="muted" style="margin-left:6px;font-size:12px">${list.length}/${total}</span><button class="tog ghost" data-love-all="1">${m.loveAll ? 'Chỉ xem nhân vật nữ' : 'Hiện tất cả'}</button></div>
     ${list.length ? list.map(([, r]) => { const v = Math.max(-100, Math.min(100, Number(r.love) || 0)); return `<div class="love-row"><div style="width:84px"><b>${esc(r.name)}</b><br><span class="muted" style="font-size:11px">${esc(r.role || '')}</span></div><div class="love-bar"><i class="${v < 0 ? 'neg' : ''}" style="${v >= 0 ? `left:50%;width:${v / 2}%` : `left:${50 + v / 2}%;width:${-v / 2}%`}"></i></div><div style="width:70px;text-align:right"><b>${v}</b>${r.last ? `<span class="muted" style="font-size:11px"> ${r.last > 0 ? '+' : ''}${esc(r.last)}</span>` : ''}<br><span class="muted" style="font-size:11px">${esc(r.why || '')}</span></div></div>`; }).join('') : `<div class="empty">${total ? 'Chưa quen nhân vật nữ nào, có thể bấm “Hiện tất cả”.' : 'Chưa quen biết ai.'}</div>`}`;
 }
-function locationRegionHint(st,pkm) { const text=[st?.vi,st?.vi,pkm?.world?.stage,pkm?.world?.event].filter(Boolean).join(' ');const m=text.match(/EP(\d{3})/i),n=m?Number(m[1]):0;return /(?:S1[1-8]|vi|vi)/i.test(text)||(n>=118&&n<=275)?'johto':''; }
+function locationRegionHint(st,pkm) { const text=[st?.stage,st?.plot,pkm?.world?.stage,pkm?.world?.event].filter(Boolean).join(' ');const m=text.match(/EP(\d{3})/i),n=m?Number(m[1]):0;return /(?:S1[1-8]|vi|vi)/i.test(text)||(n>=118&&n<=275)?'johto':''; }
 function locateNode(loc, hint='') {
   const s=String(loc||'').replace(/(^|[^\d])(19|20|21|40|41)\s*__vi__\s*(?:__vi__|__vi__)/g,(_,prefix,n)=>prefix+n+''), candidates=[];
   const position=name=>{let p=s.lastIndexOf(name);while(p>0&&/^\d/.test(name)&&/\d/.test(s[p-1]))p=s.lastIndexOf(name,p-1);return p;};
@@ -5055,7 +5167,7 @@ function locateNode(loc, hint='') {
   return maximal[0]||null;
 }
 function dexMap(pkm, st) {
-  const loc = st.vi || pkm.world.location || '';
+  const loc = st.location || pkm.world.location || '';
   const here = locateNode(loc,locationRegionHint(st,pkm));
   const N = Object.fromEntries(K.MAP_NODES.map(n => [n.id, n]));
   const region=N[here?.id]?.region||'kanto',shown=K.MAP_NODES.filter(n=>(n.region||'kanto')===region&&(!n.noDraw||n.id===here?.id)),shownIds=new Set(shown.map(n=>n.id));
@@ -5076,11 +5188,11 @@ function currentNearbyState(m,fallback={}){
 function localEcologyAt(pkm,st={}){
  const w=pkm.world||{};
  return resolveLocalEcology(w.escapePending?.to||st['Địa điểm']||st.location||st.place||w.location||'',{
-  time:st.vi||w.time||'',weather:st.vi||w.weather||'',
-  region:st.vi||w.region||locationRegionHint(st,pkm)||(/__vi__|__vi__|EP(?:27[6-9]|2[89]\d|3\d\d|40[0-5])/.test([st.vi,st.vi,w.stage,w.event].join(' '))?'hoenn':''),
-  habitat:st.vi||'',microhabitat:st.vi||'',
+  time:st.time||w.time||'',weather:st.weather||w.weather||'',
+  region:st.region||w.region||locationRegionHint(st,pkm)||(/hoenn|EP(?:27[6-9]|2[89]\d|3\d\d|40[0-5])/i.test([st.plot,st.stage,w.stage,w.event].join(' '))?'hoenn':''),
+  habitat:st.habitat||'',microhabitat:st.microhabitat||'',
   nearbyLocation:st['Địa điểm lân cận']||'',previousLocation:st.__priorMap||w.ecologyNearby||w.location||'',
-  conditions:st.vi||w.ecologyConditions||'',method:st.vi||''
+  conditions:st.conditions||w.ecologyConditions||'',method:st.method||''
  });
 }
 function localEcologyPrompt(pkm,st){
@@ -5092,7 +5204,7 @@ function localEcologyPrompt(pkm,st){
 function nearbyList(pkm,st={}){
  const ecology=localEcologyAt(pkm,st),loc=ecology.loc,habitat=ecology.habitat,table=ecology.entries;
  const waterTable=ecology.waterTable,used=pkm.wild?.used||{};
- const d=parseDate(st.vi||pkm.world?.time);
+ const d=parseDate(st.time||pkm.world?.time);
  // Retain the established calendar salt and four-hour cadence. A dedicated
  // ecology namespace prevents a pre-patch generic roll being mistaken for a
  // new local one, while all existing used/pending records remain untouched.
@@ -10410,7 +10522,7 @@ function playerEntries(pkm, { includeFainted = false } = {}) {
   });
 }
  
-const CN_NUM = { vi: 1, vi: 2, vi: 2, vi: 3, vi: 4, vi: 5, vi: 6 };
+const CN_NUM = { '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, một: 1, hai: 2, ba: 3, bốn: 4, năm: 5, sáu: 6 };
 const fmtN = x => { const n = CN_NUM[x] || Number(x); return Number.isInteger(n) && n >= 1 && n <= 6 ? n : null; };
 const RULE_TYPES = ['gym', 'league']; 
 
@@ -10536,7 +10648,7 @@ function rosterStage(){
 async function snapshotNpcTier(cfg,read=null){
  if(String(cfg?.type||'').toLowerCase()==='wild')return null;
  const {sources,warnings}=read||await readNpcTierSources();
- const pos=storyPos(),mode=pos?.mode||latestState()?.state?.vi||readPkm().world?.mode||'';
+ const pos=storyPos(),mode=pos?.mode||latestState()?.state?.mode||readPkm().world?.mode||'';
  // Unknown progress, skipped events and sandbox mode do not establish a future
  // EP promotion. Never use cfg.event/title or the highest written tier as proof.
  const progress=pos?{...pos,mode:sandboxActive()?'sandbox':mode}:null;
@@ -10683,7 +10795,7 @@ function engineConfig(spec, pkm, tag) {
   const balls = Object.fromEntries(Object.entries(K.BALL_ZH).map(([id, zh]) => [id, Math.max(0, Math.floor(Number(pkm.player.bag[zh]) || 0))]));
   const captureLocation=String(pkm.world?.location||cfg.location||''),captureTime=String(pkm.world?.time||'');
   const hourMatch=captureTime.match(/(?:^|\s)(\d{1,2})[:：]\d{2}/),hour=hourMatch?Number(hourMatch[1]):null;
-  const captureContext={location:captureLocation,time:captureTime,darkArea:/(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)/.test(captureLocation)||(hour!=null&&(hour>=20||hour<4)),waterArea:/(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)/.test(captureLocation)||/__vi__|water|surf/i.test(String(cfg.environment?.terrain||cfg.environment||'')),caughtSpecies:(Array.isArray(pkm.dex?.caught)?pkm.dex.caught:[]).map(speciesId).filter(Boolean)};
+  const captureContext={location:captureLocation,time:captureTime,darkArea:/(?:hang động|động|hầm|đường hầm|đêm|tối|cave|tunnel|dark|night)/i.test(captureLocation)||(hour!=null&&(hour>=20||hour<4)),waterArea:/(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)/.test(captureLocation)||/__vi__|water|surf/i.test(String(cfg.environment?.terrain||cfg.environment||'')),caughtSpecies:(Array.isArray(pkm.dex?.caught)?pkm.dex.caught:[]).map(speciesId).filter(Boolean)};
   const rules = { teamSize: Math.max(fmt.playerMax, fmt.enemyMax), playerLimit: fmt.playerMax, enemyLimit: fmt.enemyMax, tag: tx.tag, label: fmt.label, rule: fmt.rule,
       typeLabel: tx.typeLabel, opponent: tx.opp, sideLabel: tx.sideLabel };
   if (doubleMode || singleMode) rules.battleMode = doubleMode ? 'double' : 'single';
@@ -10783,7 +10895,7 @@ const zhName = n => zhSpecies(speciesId(n)) || n;
 function npcCompletion(cfg) {
   if (!cfg || String(cfg.type || '').toLowerCase() === 'wild') return { team: Array.isArray(cfg?.team) ? cfg.team : [], added: [], who: null };
   const pos = storyPos();
-  return completeTeam(cfg, { rosters: K.NPC_ROSTERS, pos, mode: pos?.mode || latestState()?.state?.vi || readPkm().world.mode, zh: zhName });
+  return completeTeam(cfg, { rosters: K.NPC_ROSTERS, pos, mode: pos?.mode || latestState()?.state?.mode || readPkm().world.mode, zh: zhName });
 }
 
 
@@ -11210,7 +11322,7 @@ function verdictText(outcome, fmt, pTeam, eTeam, escapeReason = null) {
   }
   return 'Trận đấu bị hủy, không tính thắng thua';
 }
-function evolutionWorld(pkm){const st=latestState()?.state||{};return {time:String(st.vi||pkm?.world?.time||''),location:String(st.vi||pkm?.world?.location||''),weather:String(st.vi||st.weather||pkm?.world?.weather||'')};}
+function evolutionWorld(pkm){const st=latestState()?.state||{};return {time:String(st.time||pkm?.world?.time||''),location:String(st.location||pkm?.world?.location||''),weather:String(st.weather||pkm?.world?.weather||'')};}
 function evolutionTimeBand(raw){const m=String(raw||'').match(/(?:^|\s)(\d{1,2}):(\d{2})(?:\s|$)/);if(!m)return '';const mins=Number(m[1])*60+Number(m[2]);if(mins>=17*60&&mins<18*60)return 'Hoàng hôn';if(mins>=6*60&&mins<17*60)return 'Ban ngày';return 'Ban đêm';}
 function stableEvolutionRoll(mon,edges){const key=String(mon?.uid||mon?.species||mon?.name||'evolution');let h=2166136261;for(const c of key)h=Math.imul(h^c.charCodeAt(0),16777619);if(edges.length===2&&edges.some(edge=>edge.to==='maushold')&&edges.some(edge=>edge.to==='mausholdfour'))return edges.findIndex(edge=>edge.to===((h>>>0)%100===0?'maushold':'mausholdfour'));return (h>>>0)%Math.max(1,edges.length);}
 function levelEvolutionEligible(pkm,mon,e,level){
@@ -11848,7 +11960,7 @@ async function claimReservedStarter(){
     where=placeMon(pkm,mon);
     if(where.startsWith('Đội hình')){pkm.party.follow=mon.uid;pkm.party.following=[mon.uid];}
     addSeen(pkm,mon.species,'EP001');if(!pkm.dex.caught.includes(mon.species))pkm.dex.caught.push(mon.species);
-    pkm.integration.starterReceipt={uid:mon.uid,messageId:latestState()?.id??null,time:latestState()?.state?.vi||pkm.world.time};
+    pkm.integration.starterReceipt={uid:mon.uid,messageId:latestState()?.id??null,time:latestState()?.state?.time||pkm.world.time};
     delete pkm.integration.pendingStarter;
   });
   toast('Bạn đã xác nhận nhận Pikachu: '+where+'.');
@@ -12413,8 +12525,8 @@ const SPECIAL_ITEM_EVOLUTIONS={
  seadra:[{to:'kingdra',item:'',conditions:{item:''}}],
  porygon:[{to:'porygon2',item:'',conditions:{item:''}}]
 };
-const CARE_HP={vi:20,vi:60,vi:120,vi:10,vi:30,vi:50,vi:70,vi:100,vi:60,vi:120,vi:20,vi:20};
-const CARE_STATUS={vi:'poison',vi:'paralysis',vi:'burn',vi:'freeze',vi:'sleep',vi:'poison',vi:'paralysis',vi:'burn',vi:'freeze',vi:'sleep'};
+const CARE_HP={'Potion':20,'Super Potion':60,'Hyper Potion':120,'Max Potion':9999,'Full Restore':9999,'Oran Berry':10,'Fresh Water':30,'Soda Pop':50,'Lemonade':70,'Moomoo Milk':100,'Energy Powder':60,'Energy Root':120,'Berry Juice':20,'Sweet Heart':20};
+const CARE_STATUS={'Antidote':'poison','Paralyze Heal':'paralysis','Burn Heal':'burn','Ice Heal':'freeze','Awakening':'sleep','Full Heal':'all','Pecha Berry':'poison','Cheri Berry':'paralysis','Rawst Berry':'burn','Aspear Berry':'freeze','Chesto Berry':'sleep','Lum Berry':'all'};
 const CARE_ALL_STATUS=new Set(['','','','','','','','','','','','']);
 const CARE_FRIENDSHIP_PENALTY=new Set(['','','','']);
 const CARE_FULL_HP=new Set(['','']);
@@ -12605,7 +12717,7 @@ function loadMoveCardData(){
  if(!MOVE_CARD_READY)MOVE_CARD_READY=fetch(BASE+'st-bridge/move-card-data.json?v=move-card-v1').then(r=>r.ok?r.json():null).then(j=>{MOVE_CARD_DATA=j?.m||null;if(!MOVE_CARD_DATA)MOVE_CARD_READY=null;return MOVE_CARD_DATA;}).catch(()=>{MOVE_CARD_READY=null;return null;});
  return MOVE_CARD_READY;
 }
-const MV_TYPE_COLOR={vi:'#9a9c8f',vi:'#e8562a',vi:'#3d7ee6',vi:'#3e9e3a',vi:'#e0a800',vi:'#3bbbd8',vi:'#d2691e',vi:'#9147c4',vi:'#a8742c',vi:'#6d8fe0',vi:'#e8467e',vi:'#8a9c1a',vi:'#a89a5c',vi:'#6b4f9a',vi:'#5462d8',vi:'#5b4b48',vi:'#5c96ad',vi:'#e06ad6',vi:'#5a8ee0'};
+const MV_TYPE_COLOR={Normal:'#9a9c8f',Fire:'#e8562a',Water:'#3d7ee6',Grass:'#3e9e3a',Electric:'#e0a800',Ice:'#3bbbd8',Fighting:'#d2691e',Poison:'#9147c4',Ground:'#a8742c',Flying:'#6d8fe0',Psychic:'#e8467e',Bug:'#8a9c1a',Rock:'#a89a5c',Ghost:'#6b4f9a',Dragon:'#5462d8',Dark:'#5b4b48',Steel:'#5c96ad',Fairy:'#e06ad6',Stellar:'#5a8ee0','Thường':'#9a9c8f','Lửa':'#e8562a','Nước':'#3d7ee6','Cỏ':'#3e9e3a','Điện':'#e0a800','Băng':'#3bbbd8','Giác đấu':'#d2691e','Độc':'#9147c4','Đất':'#a8742c','Bay':'#6d8fe0','Tâm linh':'#e8467e','Côn trùng':'#8a9c1a','Đá':'#a89a5c','Ma':'#6b4f9a','Rồng':'#5462d8','Bóng tối':'#5b4b48','Thép':'#5c96ad','Tiên':'#e06ad6'};
 const MV_TYPE_EN={Normal:'',Fire:'',Water:'',Grass:'',Electric:'',Ice:'',Fighting:'',Poison:'',Ground:'',Flying:'',Psychic:'',Bug:'',Rock:'',Ghost:'',Dragon:'',Dark:'',Steel:'',Fairy:''};
 const MV_TARGET={normal:'Đơn mục tiêu',any:'Đơn mục tiêu (tầm xa)',adjacentFoe:'Đơn mục tiêu',randomNormal:'Địch ngẫu nhiên',allAdjacentFoes:'Toàn bộ đối thủ',allAdjacent:'Xung quanh (gồm đồng đội)',self:'Bản thân',adjacentAllyOrSelf:'Bản thân hoặc đồng đội',adjacentAlly:'Đồng đội',allies:'Toàn bộ phe mình',allyTeam:'Toàn đội mình',allySide:'Sân phe mình',foeSide:'Sân đối thủ',all:'Toàn bộ sân',scripted:'Tùy tình huống'};
 function moveSourceTag(source){const s=String(source||'');if(s.startsWith(''))return['cur','Chiêu hiện tại'];if(s.startsWith(''))return['old','Từng học'];if(s.startsWith('Cấp độ'))return['lv','Nhớ lại theo cấp'];if(s.startsWith(''))return['tm',s.replace(/（.*?）/,'').trim()||'Máy học (TM)'];return['other',s||''];}
@@ -12791,7 +12903,7 @@ function showWorldItem(name,mount,targetMon=null){
  let outcome='';
  try{requireTarget(target);await writePkm(p=>{
    outcome='';
-   const n=Number(p.player.bag[item])||0;if(n<1)return SKIP_SAVE;if(isRepelItem(item)){let anchor=targetUid?p.party.slots.find(x=>x.uid===targetUid):null;if(targetUid&&!anchor)return SKIP_SAVE;if(kind&&!anchor)anchor=lead?.uid?p.party.slots.find(x=>x.uid===lead.uid):p.party.slots.find(x=>hasMon(x)&&x.isLead)||p.party.slots.find(hasMon);if(!anchor)return SKIP_SAVE;const st=latestState()?.state||{},step=travelStepValue(st.vi??st.vi??st.steps);if(!activateRepel(p,item,anchor,step))return SKIP_SAVE;outcome=kind===GOLDEN_REPEL?`${item}${monName(anchor)} Lv${Math.floor(Number(anchor.lv)||1)}Gần đâyPokémonCấp độ Lv${Math.floor(Number(anchor.lv)||1)}，； 24 ；Thời gian。`:`${item}（${repelStepsOf(item)} Lv${Math.floor(Number(anchor.lv)||1)} ）`;}
+   const n=Number(p.player.bag[item])||0;if(n<1)return SKIP_SAVE;if(isRepelItem(item)){let anchor=targetUid?p.party.slots.find(x=>x.uid===targetUid):null;if(targetUid&&!anchor)return SKIP_SAVE;if(kind&&!anchor)anchor=lead?.uid?p.party.slots.find(x=>x.uid===lead.uid):p.party.slots.find(x=>hasMon(x)&&x.isLead)||p.party.slots.find(hasMon);if(!anchor)return SKIP_SAVE;const st=latestState()?.state||{},step=travelStepValue(st.steps);if(!activateRepel(p,item,anchor,step))return SKIP_SAVE;outcome=kind===GOLDEN_REPEL?`${item}${monName(anchor)} Lv${Math.floor(Number(anchor.lv)||1)}Gần đâyPokémonCấp độ Lv${Math.floor(Number(anchor.lv)||1)}，； 24 ；Thời gian。`:`${item}（${repelStepsOf(item)} Lv${Math.floor(Number(anchor.lv)||1)} ）`;}
  else if(item===''){p.world.bicycleActive=!p.world.bicycleActive;outcome=p.world.bicycleActive?'':'';}
  else{const from=placeText(p),to=String(p.world.lastSafeLocation||'');if(!CAVE_LOC_RE.test(from)||!to)return SKIP_SAVE;p.world.escapePending={from,to,at:Date.now()};p.world.location=to;p.player.bag[item]=n-1;if(!p.player.bag[item])delete p.player.bag[item];outcome=`Quay lại${to}`;}});}catch(err){d.remove();toast('Dùng vật phẩm thất bại: '+(err?.message||err),'warning');return;}d.remove();if(outcome){toast(outcome);if(mount?.root?.isConnected){if(isRepelItem(item)){mount.tab='near';mount.nearMode='list';}renderDex(mount);}for(const nearMount of dexMounts)if(nearMount!==mount&&nearMount.tab==='near'&&nearMount.nearMode==='list')renderDex(nearMount);}else toast('。','warning');});
 }
