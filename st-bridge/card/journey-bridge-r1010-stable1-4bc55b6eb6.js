@@ -664,20 +664,20 @@ function sceneAt(location,options,primary){
  const text=String(location||''),detail=String(options.habitat||'')+' '+String(options.microhabitat||'')+' '+text;
  const features=featuresAt(text,options),signals=[];
  const add=(hab,re)=>{for(const m of detail.matchAll(new RegExp(re,'g')))signals.push({hab,pos:m.index,end:m.index+m[0].length});};
- add('cave','|Hang động||||||||||||||');
- add('ruin','|||Pokémon(?:)?|PokémonTháp|Tháp||||||');
- add('tower','Tháp|Tháp');
- add('river','|||||Dòng sông||||||||||||||||||||');
- add('lake','||Hồ nước|||||||||||||||||||');
- add('sea','|||||||||||||Cảng biển|Bến tàu|||');
- add('estuary','||');
- add('shore','|Bãi biển|');
- add('forest','||Rừng||||||||||||||||||||');
- add('garden','||Vườn hoa|Công viên');
- add('grass','|Bãi cỏ|||||||||');
- add('rock','||||||||||||||||||||');
- add('snow','|||||||||');
- add('wetland','|||||');
+ add('cave','Hang động|Động|Hầm mỏ|Đường hầm|Cave|Tunnel|Cavern');
+ add('ruin','Di tích|Tàn tích|Đền cổ|Tháp Pokémon|Ruin|Temple|Shrine');
+ add('tower','Tháp|Tower');
+ add('river','Dòng sông|Sông|Suối|Kênh|River|Stream|Creek');
+ add('lake','Hồ nước|Hồ|Ao|Đầm|Lake|Pond');
+ add('sea','Biển|Đại dương|Vịnh|Cảng biển|Bến tàu|Đảo|Sea|Ocean|Harbor|Port|Bay');
+ add('estuary','Cửa sông|Bãi bồi|Estuary');
+ add('shore','Bãi biển|Bờ biển|Bờ cát|Beach|Shore|Coast');
+ add('forest','Rừng|Khu rừng|Rừng rậm|Rừng sâu|Forest|Woods|Jungle');
+ add('garden','Vườn hoa|Công viên|Vườn|Garden|Park');
+ add('grass','Bãi cỏ|Thảo nguyên|Đồng cỏ|Cánh đồng|Grass|Meadow|Field|Plain');
+ add('rock','Núi đá|Vách đá|Đồi đá|Hẻm núi|Núi|Rock|Cliff|Mountain|Canyon');
+ add('snow','Núi tuyết|Băng giá|Tuyết|Snow|Ice|Glacier');
+ add('wetland','Đầm lầy|Vùng ngập nước|Swamp|Marsh|Wetland');
  // A known site supplies its default only; its name is not a blanket grant
  // for every habitat named in a compound suffix. The rightmost subscene wins.
  const n=normalize(text),p=primary,site=p?.site;
@@ -4333,15 +4333,24 @@ const OIMG = n => IMG(n + '.webp');
 const OPEN_MODES = OPENING.OPEN_MODES;
 const TYPE_COLOR = OPENING.TYPE_COLOR;
 const OPEN_STEPS = ['Vùng khởi hành', 'Chế độ chơi', 'Hồ sơ HLV', 'Bạn đồng hành', 'Xác nhận'];
-const EGG_FORM_DATA={"）":{"id":"basculinwhitestriped","abilities":["","",""],"learn":[[1,""],[1,""],[1,""],[3,""],[5,""]],"front":"https://play.pokemonshowdown.com/sprites/ani/basculin-whitestriped.gif"},"）":{"id":"farfetchdgalar","abilities":["",""],"learn":[[1,""],[1,""],[5,""]],"front":"https://play.pokemonshowdown.com/sprites/ani/farfetchd-galar.gif"}};
+const EGG_FORM_DATA={"Basculin (White-Striped)":{"id":"basculinwhitestriped","abilities":["Rattled","Adaptability","Mold Breaker"],"learn":[[1,"Tackle"],[1,"Tail Whip"],[1,"Water Gun"],[3,"Uproar"],[5,"Aqua Jet"]],"front":"https://play.pokemonshowdown.com/sprites/ani/basculin-whitestriped.gif"},"Farfetch'd (Galar)":{"id":"farfetchdgalar","abilities":["Steadfast","Scrappy"],"learn":[[1,"Peck"],[1,"Sand Attack"],[5,"Leer"],[10,"Fury Cutter"],[15,"Rock Smash"]],"front":"https://play.pokemonshowdown.com/sprites/ani/farfetchd-galar.gif"}};
 function eggData(name){return SPECIES[name]||EGG_FORM_DATA[name];}
 // Separate the searched species (eggTarget) from the actual hatchling (egg).
 // Derived from the matching local Pokédex prevo links, including babies and regional forms.
 const EGG_ROOTS={"bulbasaur":"bulbasaur","ivysaur":"bulbasaur","venusaur":"bulbasaur","charmander":"charmander","charmeleon":"charmander","charizard":"charmander","squirtle":"squirtle","wartortle":"squirtle","blastoise":"squirtle","caterpie":"caterpie","metapod":"caterpie","butterfree":"caterpie","weedle":"weedle","kakuna":"weedle","beedrill":"weedle","pidgey":"pidgey","pidgeotto":"pidgey","pidgeot":"pidgey","rattata":"rattata","rattataalola":"rattataalola","raticate":"rattata","raticatealola":"rattataalola","spearow":"spearow","fearow":"spearow","ekans":"ekans","arbok":"ekans","pikachu":"pichu","raichu":"pichu","raichualola":"pichu","sandshrew":"sandshrew","sandshrewalola":"sandshrewalola","sandslash":"sandshrew","sandslashalola":"sandshrewalola","nidoranf":"nidoranf","nidorina":"nidoranf","nidoqueen":"nidoranf","nidoranm":"nidoranm","nidorino":"nidoranm","nidoking":"nidoranm","clefairy":"cleffa","clefable":"cleffa","vulpix":"vulpix","vulpixalola":"vulpixalola","ninetales":"vulpix","ninetalesalola":"vulpixalola","jigglypuff":"igglybuff","wigglytuff":"igglybuff","zubat":"zubat","golbat":"zubat","oddish":"oddish","gloom":"oddish","vileplume":"oddish","paras":"paras","parasect":"paras","venonat":"venonat","venomoth":"venonat","diglett":"diglett","diglettalola":"diglettalola","dugtrio":"diglett","dugtrioalola":"diglettalola","meowth":"meowth","meowthalola":"meowthalola","meowthgalar":"meowthgalar","persian":"meowth","persianalola":"meowthalola","psyduck":"psyduck","golduck":"psyduck","mankey":"mankey","primeape":"mankey","growlithe":"growlithe","growlithehisui":"growlithehisui","arcanine":"growlithe","arcaninehisui":"growlithehisui","poliwag":"poliwag","poliwhirl":"poliwag","poliwrath":"poliwag","abra":"abra","kadabra":"abra","alakazam":"abra","machop":"machop","machoke":"machop","machamp":"machop","bellsprout":"bellsprout","weepinbell":"bellsprout","victreebel":"bellsprout","tentacool":"tentacool","tentacruel":"tentacool","geodude":"geodude","geodudealola":"geodudealola","graveler":"geodude","graveleralola":"geodudealola","golem":"geodude","golemalola":"geodudealola","ponyta":"ponyta","ponytagalar":"ponytagalar","rapidash":"ponyta","rapidashgalar":"ponytagalar","slowpoke":"slowpoke","slowpokegalar":"slowpokegalar","slowbro":"slowpoke","slowbrogalar":"slowpokegalar","magnemite":"magnemite","magneton":"magnemite","farfetchd":"farfetchd","doduo":"doduo","dodrio":"doduo","seel":"seel","dewgong":"seel","grimer":"grimer","grimeralola":"grimeralola","muk":"grimer","mukalola":"grimeralola","shellder":"shellder","cloyster":"shellder","gastly":"gastly","haunter":"gastly","gengar":"gastly","onix":"onix","drowzee":"drowzee","hypno":"drowzee","krabby":"krabby","kingler":"krabby","voltorb":"voltorb","voltorbhisui":"voltorbhisui","electrode":"voltorb","electrodehisui":"voltorbhisui","exeggcute":"exeggcute","exeggutor":"exeggcute","exeggutoralola":"exeggcute","cubone":"cubone","marowak":"cubone","marowakalola":"cubone","hitmonlee":"tyrogue","hitmonchan":"tyrogue","lickitung":"lickitung","koffing":"koffing","weezing":"koffing","weezinggalar":"koffing","rhyhorn":"rhyhorn","rhydon":"rhyhorn","chansey":"happiny","tangela":"tangela","kangaskhan":"kangaskhan","horsea":"horsea","seadra":"horsea","goldeen":"goldeen","seaking":"goldeen","staryu":"staryu","starmie":"staryu","mrmime":"mimejr","scyther":"scyther","jynx":"smoochum","electabuzz":"elekid","magmar":"magby","pinsir":"pinsir","tauros":"tauros","magikarp":"magikarp","gyarados":"magikarp","lapras":"lapras","ditto":"ditto","eevee":"eevee","vaporeon":"eevee","jolteon":"eevee","flareon":"eevee","porygon":"porygon","omanyte":"omanyte","omastar":"omanyte","kabuto":"kabuto","kabutops":"kabuto","aerodactyl":"aerodactyl","snorlax":"munchlax","dratini":"dratini","dragonair":"dratini","dragonite":"dratini","chikorita":"chikorita","bayleef":"chikorita","meganium":"chikorita","cyndaquil":"cyndaquil","quilava":"cyndaquil","typhlosion":"cyndaquil","typhlosionhisui":"cyndaquil","totodile":"totodile","croconaw":"totodile","feraligatr":"totodile","sentret":"sentret","furret":"sentret","hoothoot":"hoothoot","noctowl":"hoothoot","ledyba":"ledyba","ledian":"ledyba","spinarak":"spinarak","ariados":"spinarak","crobat":"zubat","chinchou":"chinchou","lanturn":"chinchou","pichu":"pichu","cleffa":"cleffa","igglybuff":"igglybuff","togepi":"togepi","togetic":"togepi","natu":"natu","xatu":"natu","mareep":"mareep","flaaffy":"mareep","ampharos":"mareep","bellossom":"oddish","marill":"azurill","azumarill":"azurill","sudowoodo":"bonsly","politoed":"poliwag","hoppip":"hoppip","skiploom":"hoppip","jumpluff":"hoppip","aipom":"aipom","sunkern":"sunkern","sunflora":"sunkern","yanma":"yanma","wooper":"wooper","wooperpaldea":"wooperpaldea","quagsire":"wooper","espeon":"eevee","umbreon":"eevee","murkrow":"murkrow","slowking":"slowpoke","slowkinggalar":"slowpokegalar","misdreavus":"misdreavus","unown":"unown","wobbuffet":"wynaut","girafarig":"girafarig","pineco":"pineco","forretress":"pineco","dunsparce":"dunsparce","gligar":"gligar","steelix":"onix","snubbull":"snubbull","granbull":"snubbull","qwilfish":"qwilfish","qwilfishhisui":"qwilfishhisui","scizor":"scyther","shuckle":"shuckle","heracross":"heracross","sneasel":"sneasel","sneaselhisui":"sneaselhisui","teddiursa":"teddiursa","ursaring":"teddiursa","slugma":"slugma","magcargo":"slugma","swinub":"swinub","piloswine":"swinub","corsola":"corsola","corsolagalar":"corsolagalar","remoraid":"remoraid","octillery":"remoraid","delibird":"delibird","mantine":"mantyke","skarmory":"skarmory","houndour":"houndour","houndoom":"houndour","kingdra":"horsea","phanpy":"phanpy","donphan":"phanpy","porygon2":"porygon","stantler":"stantler","smeargle":"smeargle","tyrogue":"tyrogue","hitmontop":"tyrogue","smoochum":"smoochum","elekid":"elekid","magby":"magby","miltank":"miltank","blissey":"happiny","larvitar":"larvitar","pupitar":"larvitar","tyranitar":"larvitar","treecko":"treecko","grovyle":"treecko","sceptile":"treecko","torchic":"torchic","combusken":"torchic","blaziken":"torchic","mudkip":"mudkip","marshtomp":"mudkip","swampert":"mudkip","poochyena":"poochyena","mightyena":"poochyena","zigzagoon":"zigzagoon","zigzagoongalar":"zigzagoongalar","linoone":"zigzagoon","linoonegalar":"zigzagoongalar","wurmple":"wurmple","silcoon":"wurmple","beautifly":"wurmple","cascoon":"wurmple","dustox":"wurmple","lotad":"lotad","lombre":"lotad","ludicolo":"lotad","seedot":"seedot","nuzleaf":"seedot","shiftry":"seedot","taillow":"taillow","swellow":"taillow","wingull":"wingull","pelipper":"wingull","ralts":"ralts","kirlia":"ralts","gardevoir":"ralts","surskit":"surskit","masquerain":"surskit","shroomish":"shroomish","breloom":"shroomish","slakoth":"slakoth","vigoroth":"slakoth","slaking":"slakoth","nincada":"nincada","ninjask":"nincada","shedinja":"nincada","whismur":"whismur","loudred":"whismur","exploud":"whismur","makuhita":"makuhita","hariyama":"makuhita","azurill":"azurill","nosepass":"nosepass","skitty":"skitty","delcatty":"skitty","sableye":"sableye","mawile":"mawile","aron":"aron","lairon":"aron","aggron":"aron","meditite":"meditite","medicham":"meditite","electrike":"electrike","manectric":"electrike","plusle":"plusle","minun":"minun","volbeat":"volbeat","illumise":"illumise","roselia":"budew","gulpin":"gulpin","swalot":"gulpin","carvanha":"carvanha","sharpedo":"carvanha","wailmer":"wailmer","wailord":"wailmer","numel":"numel","camerupt":"numel","torkoal":"torkoal","spoink":"spoink","grumpig":"spoink","spinda":"spinda","trapinch":"trapinch","vibrava":"trapinch","flygon":"trapinch","cacnea":"cacnea","cacturne":"cacnea","swablu":"swablu","altaria":"swablu","zangoose":"zangoose","seviper":"seviper","lunatone":"lunatone","solrock":"solrock","barboach":"barboach","whiscash":"barboach","corphish":"corphish","crawdaunt":"corphish","baltoy":"baltoy","claydol":"baltoy","lileep":"lileep","cradily":"lileep","anorith":"anorith","armaldo":"anorith","feebas":"feebas","milotic":"feebas","castform":"castform","kecleon":"kecleon","shuppet":"shuppet","banette":"shuppet","duskull":"duskull","dusclops":"duskull","tropius":"tropius","chimecho":"chingling","absol":"absol","wynaut":"wynaut","snorunt":"snorunt","glalie":"snorunt","spheal":"spheal","sealeo":"spheal","walrein":"spheal","clamperl":"clamperl","huntail":"clamperl","gorebyss":"clamperl","relicanth":"relicanth","luvdisc":"luvdisc","bagon":"bagon","shelgon":"bagon","salamence":"bagon","beldum":"beldum","metang":"beldum","metagross":"beldum","turtwig":"turtwig","grotle":"turtwig","torterra":"turtwig","chimchar":"chimchar","monferno":"chimchar","infernape":"chimchar","piplup":"piplup","prinplup":"piplup","empoleon":"piplup","starly":"starly","staravia":"starly","staraptor":"starly","bidoof":"bidoof","bibarel":"bidoof","kricketot":"kricketot","kricketune":"kricketot","shinx":"shinx","luxio":"shinx","luxray":"shinx","budew":"budew","roserade":"budew","cranidos":"cranidos","rampardos":"cranidos","shieldon":"shieldon","bastiodon":"shieldon","burmy":"burmy","wormadam":"burmy","mothim":"burmy","combee":"combee","vespiquen":"combee","pachirisu":"pachirisu","buizel":"buizel","floatzel":"buizel","cherubi":"cherubi","cherrim":"cherubi","shellos":"shellos","gastrodon":"shellos","ambipom":"aipom","drifloon":"drifloon","drifblim":"drifloon","buneary":"buneary","lopunny":"buneary","mismagius":"misdreavus","honchkrow":"murkrow","glameow":"glameow","purugly":"glameow","chingling":"chingling","stunky":"stunky","skuntank":"stunky","bronzor":"bronzor","bronzong":"bronzor","bonsly":"bonsly","mimejr":"mimejr","happiny":"happiny","chatot":"chatot","spiritomb":"spiritomb","gible":"gible","gabite":"gible","garchomp":"gible","munchlax":"munchlax","riolu":"riolu","lucario":"riolu","hippopotas":"hippopotas","hippowdon":"hippopotas","skorupi":"skorupi","drapion":"skorupi","croagunk":"croagunk","toxicroak":"croagunk","carnivine":"carnivine","finneon":"finneon","lumineon":"finneon","mantyke":"mantyke","snover":"snover","abomasnow":"snover","weavile":"sneasel","magnezone":"magnemite","lickilicky":"lickitung","rhyperior":"rhyhorn","tangrowth":"tangela","electivire":"elekid","magmortar":"magby","togekiss":"togepi","yanmega":"yanma","leafeon":"eevee","glaceon":"eevee","gliscor":"gligar","mamoswine":"swinub","porygonz":"porygon","gallade":"ralts","probopass":"nosepass","dusknoir":"duskull","froslass":"snorunt","rotom":"rotom","snivy":"snivy","servine":"snivy","serperior":"snivy","tepig":"tepig","pignite":"tepig","emboar":"tepig","oshawott":"oshawott","dewott":"oshawott","samurott":"oshawott","samurotthisui":"oshawott","patrat":"patrat","watchog":"patrat","lillipup":"lillipup","herdier":"lillipup","stoutland":"lillipup","purrloin":"purrloin","liepard":"purrloin","pansage":"pansage","simisage":"pansage","pansear":"pansear","simisear":"pansear","panpour":"panpour","simipour":"panpour","munna":"munna","musharna":"munna","pidove":"pidove","tranquill":"pidove","unfezant":"pidove","blitzle":"blitzle","zebstrika":"blitzle","roggenrola":"roggenrola","boldore":"roggenrola","gigalith":"roggenrola","woobat":"woobat","swoobat":"woobat","drilbur":"drilbur","excadrill":"drilbur","audino":"audino","timburr":"timburr","gurdurr":"timburr","conkeldurr":"timburr","tympole":"tympole","palpitoad":"tympole","seismitoad":"tympole","throh":"throh","sawk":"sawk","sewaddle":"sewaddle","swadloon":"sewaddle","leavanny":"sewaddle","venipede":"venipede","whirlipede":"venipede","scolipede":"venipede","cottonee":"cottonee","whimsicott":"cottonee","petilil":"petilil","lilligant":"petilil","lilliganthisui":"petilil","basculin":"basculin","sandile":"sandile","krokorok":"sandile","krookodile":"sandile","darumaka":"darumaka","darumakagalar":"darumakagalar","darmanitan":"darumaka","darmanitangalar":"darumakagalar","maractus":"maractus","dwebble":"dwebble","crustle":"dwebble","scraggy":"scraggy","scrafty":"scraggy","sigilyph":"sigilyph","yamask":"yamask","yamaskgalar":"yamaskgalar","cofagrigus":"yamask","tirtouga":"tirtouga","carracosta":"tirtouga","archen":"archen","archeops":"archen","trubbish":"trubbish","garbodor":"trubbish","zorua":"zorua","zoruahisui":"zoruahisui","zoroark":"zorua","zoroarkhisui":"zoruahisui","minccino":"minccino","cinccino":"minccino","gothita":"gothita","gothorita":"gothita","gothitelle":"gothita","solosis":"solosis","duosion":"solosis","reuniclus":"solosis","ducklett":"ducklett","swanna":"ducklett","vanillite":"vanillite","vanillish":"vanillite","vanilluxe":"vanillite","deerling":"deerling","sawsbuck":"deerling","emolga":"emolga","karrablast":"karrablast","escavalier":"karrablast","foongus":"foongus","amoonguss":"foongus","frillish":"frillish","jellicent":"frillish","alomomola":"alomomola","joltik":"joltik","galvantula":"joltik","ferroseed":"ferroseed","ferrothorn":"ferroseed","klink":"klink","klang":"klink","klinklang":"klink","tynamo":"tynamo","eelektrik":"tynamo","eelektross":"tynamo","elgyem":"elgyem","beheeyem":"elgyem","litwick":"litwick","lampent":"litwick","chandelure":"litwick","axew":"axew","fraxure":"axew","haxorus":"axew","cubchoo":"cubchoo","beartic":"cubchoo","cryogonal":"cryogonal","shelmet":"shelmet","accelgor":"shelmet","stunfisk":"stunfisk","stunfiskgalar":"stunfiskgalar","mienfoo":"mienfoo","mienshao":"mienfoo","druddigon":"druddigon","golett":"golett","golurk":"golett","pawniard":"pawniard","bisharp":"pawniard","bouffalant":"bouffalant","rufflet":"rufflet","braviary":"rufflet","braviaryhisui":"rufflet","vullaby":"vullaby","mandibuzz":"vullaby","heatmor":"heatmor","durant":"durant","deino":"deino","zweilous":"deino","hydreigon":"deino","larvesta":"larvesta","volcarona":"larvesta","chespin":"chespin","quilladin":"chespin","chesnaught":"chespin","fennekin":"fennekin","braixen":"fennekin","delphox":"fennekin","froakie":"froakie","frogadier":"froakie","greninja":"froakie","bunnelby":"bunnelby","diggersby":"bunnelby","fletchling":"fletchling","fletchinder":"fletchling","talonflame":"fletchling","scatterbug":"scatterbug","spewpa":"scatterbug","vivillon":"scatterbug","litleo":"litleo","pyroar":"litleo","flabebe":"flabebe","floette":"flabebe","florges":"flabebe","skiddo":"skiddo","gogoat":"skiddo","pancham":"pancham","pangoro":"pancham","furfrou":"furfrou","espurr":"espurr","meowstic":"espurr","honedge":"honedge","doublade":"honedge","aegislash":"honedge","spritzee":"spritzee","aromatisse":"spritzee","swirlix":"swirlix","slurpuff":"swirlix","inkay":"inkay","malamar":"inkay","binacle":"binacle","barbaracle":"binacle","skrelp":"skrelp","dragalge":"skrelp","clauncher":"clauncher","clawitzer":"clauncher","helioptile":"helioptile","heliolisk":"helioptile","tyrunt":"tyrunt","tyrantrum":"tyrunt","amaura":"amaura","aurorus":"amaura","sylveon":"eevee","hawlucha":"hawlucha","dedenne":"dedenne","carbink":"carbink","goomy":"goomy","sliggoo":"goomy","sliggoohisui":"goomy","goodra":"goomy","goodrahisui":"goomy","klefki":"klefki","phantump":"phantump","trevenant":"phantump","pumpkaboo":"pumpkaboo","gourgeist":"pumpkaboo","bergmite":"bergmite","avalugg":"bergmite","avalugghisui":"bergmite","noibat":"noibat","noivern":"noibat","rowlet":"rowlet","dartrix":"rowlet","decidueye":"rowlet","decidueyehisui":"rowlet","litten":"litten","torracat":"litten","incineroar":"litten","popplio":"popplio","brionne":"popplio","primarina":"popplio","pikipek":"pikipek","trumbeak":"pikipek","toucannon":"pikipek","yungoos":"yungoos","gumshoos":"yungoos","grubbin":"grubbin","charjabug":"grubbin","vikavolt":"grubbin","crabrawler":"crabrawler","crabominable":"crabrawler","oricorio":"oricorio","cutiefly":"cutiefly","ribombee":"cutiefly","rockruff":"rockruff","lycanroc":"rockruff","wishiwashi":"wishiwashi","mareanie":"mareanie","toxapex":"mareanie","mudbray":"mudbray","mudsdale":"mudbray","dewpider":"dewpider","araquanid":"dewpider","fomantis":"fomantis","lurantis":"fomantis","morelull":"morelull","shiinotic":"morelull","salandit":"salandit","salazzle":"salandit","stufful":"stufful","bewear":"stufful","bounsweet":"bounsweet","steenee":"bounsweet","tsareena":"bounsweet","comfey":"comfey","oranguru":"oranguru","passimian":"passimian","wimpod":"wimpod","golisopod":"wimpod","sandygast":"sandygast","palossand":"sandygast","pyukumuku":"pyukumuku","minior":"minior","komala":"komala","turtonator":"turtonator","togedemaru":"togedemaru","mimikyu":"mimikyu","bruxish":"bruxish","drampa":"drampa","dhelmise":"dhelmise","jangmoo":"jangmoo","hakamoo":"jangmoo","kommoo":"jangmoo","grookey":"grookey","thwackey":"grookey","rillaboom":"grookey","scorbunny":"scorbunny","raboot":"scorbunny","cinderace":"scorbunny","sobble":"sobble","drizzile":"sobble","inteleon":"sobble","skwovet":"skwovet","greedent":"skwovet","rookidee":"rookidee","corvisquire":"rookidee","corviknight":"rookidee","blipbug":"blipbug","dottler":"blipbug","orbeetle":"blipbug","nickit":"nickit","thievul":"nickit","gossifleur":"gossifleur","eldegoss":"gossifleur","wooloo":"wooloo","dubwool":"wooloo","chewtle":"chewtle","drednaw":"chewtle","yamper":"yamper","boltund":"yamper","rolycoly":"rolycoly","carkol":"rolycoly","coalossal":"rolycoly","applin":"applin","flapple":"applin","appletun":"applin","silicobra":"silicobra","sandaconda":"silicobra","cramorant":"cramorant","arrokuda":"arrokuda","barraskewda":"arrokuda","toxel":"toxel","toxtricity":"toxel","sizzlipede":"sizzlipede","centiskorch":"sizzlipede","clobbopus":"clobbopus","grapploct":"clobbopus","sinistea":"sinistea","polteageist":"sinistea","hatenna":"hatenna","hattrem":"hatenna","hatterene":"hatenna","impidimp":"impidimp","morgrem":"impidimp","grimmsnarl":"impidimp","obstagoon":"zigzagoongalar","perrserker":"meowthgalar","cursola":"corsolagalar","sirfetchd":"farfetchdgalar","mrrime":"mimejr","runerigus":"yamaskgalar","milcery":"milcery","alcremie":"milcery","falinks":"falinks","pincurchin":"pincurchin","snom":"snom","frosmoth":"snom","stonjourner":"stonjourner","eiscue":"eiscue","indeedee":"indeedee","morpeko":"morpeko","cufant":"cufant","copperajah":"cufant","dracozolt":"dracozolt","arctozolt":"arctozolt","dracovish":"dracovish","arctovish":"arctovish","duraludon":"duraludon","dreepy":"dreepy","drakloak":"dreepy","dragapult":"dreepy","wyrdeer":"stantler","kleavor":"scyther","ursaluna":"teddiursa","basculegion":"basculinwhitestriped","sneasler":"sneaselhisui","overqwil":"qwilfishhisui","sprigatito":"sprigatito","floragato":"sprigatito","meowscarada":"sprigatito","fuecoco":"fuecoco","crocalor":"fuecoco","skeledirge":"fuecoco","quaxly":"quaxly","quaxwell":"quaxly","quaquaval":"quaxly","lechonk":"lechonk","oinkologne":"lechonk","tarountula":"tarountula","spidops":"tarountula","nymble":"nymble","lokix":"nymble","pawmi":"pawmi","pawmo":"pawmi","pawmot":"pawmi","tandemaus":"tandemaus","maushold":"tandemaus","fidough":"fidough","dachsbun":"fidough","smoliv":"smoliv","dolliv":"smoliv","arboliva":"smoliv","squawkabilly":"squawkabilly","nacli":"nacli","naclstack":"nacli","garganacl":"nacli","charcadet":"charcadet","armarouge":"charcadet","ceruledge":"charcadet","tadbulb":"tadbulb","bellibolt":"tadbulb","wattrel":"wattrel","kilowattrel":"wattrel","maschiff":"maschiff","mabosstiff":"maschiff","shroodle":"shroodle","grafaiai":"shroodle","bramblin":"bramblin","brambleghast":"bramblin","toedscool":"toedscool","toedscruel":"toedscool","klawf":"klawf","capsakid":"capsakid","scovillain":"capsakid","rellor":"rellor","rabsca":"rellor","flittle":"flittle","espathra":"flittle","tinkatink":"tinkatink","tinkatuff":"tinkatink","tinkaton":"tinkatink","wiglett":"wiglett","wugtrio":"wiglett","bombirdier":"bombirdier","finizen":"finizen","palafin":"finizen","varoom":"varoom","revavroom":"varoom","cyclizar":"cyclizar","orthworm":"orthworm","glimmet":"glimmet","glimmora":"glimmet","greavard":"greavard","houndstone":"greavard","flamigo":"flamigo","cetoddle":"cetoddle","cetitan":"cetoddle","veluza":"veluza","dondozo":"dondozo","tatsugiri":"tatsugiri","annihilape":"mankey","clodsire":"wooperpaldea","farigiraf":"girafarig","dudunsparce":"dunsparce","kingambit":"pawniard","frigibax":"frigibax","arctibax":"frigibax","baxcalibur":"frigibax","gimmighoul":"gimmighoul","gholdengo":"gimmighoul","dipplin":"applin","poltchageist":"poltchageist","sinistcha":"poltchageist","archaludon":"duraludon","hydrapple":"applin","gougingfire":"gougingfire","ragingbolt":"ragingbolt","ironboulder":"ironboulder","ironcrown":"ironcrown","basculinwhitestriped":"basculinwhitestriped","farfetchdgalar":"farfetchdgalar"};
-const EGG_EXTRAS=[{"id":"basculinwhitestriped","n":"）","t":[""],"b":1,"no":550,"i":-1,"g":8},{"id":"farfetchdgalar","n":"）","t":[""],"b":1,"no":83,"i":-1,"g":8}];
+const EGG_EXTRAS=[{"id":"basculinwhitestriped","n":"Basculin (White-Striped)","t":["Nước"],"b":1,"no":550,"i":-1,"g":8},{"id":"farfetchdgalar","n":"Farfetch'd (Galar)","t":["Giác đấu"],"b":1,"no":83,"i":-1,"g":8}];
+const EGG_TYPE_NORM={"草":"Cỏ","毒":"Độc","火":"Lửa","水":"Nước","电":"Điện","一般":"Thường","飞行":"Bay","冰":"Băng","格斗":"Giác đấu","地面":"Đất","超能力":"Tâm linh","虫":"Côn trùng","岩石":"Đá","幽灵":"Ma","龙":"Rồng","恶":"Bóng tối","钢":"Thép","妖精":"Tiên","Grass":"Cỏ","Poison":"Độc","Fire":"Lửa","Water":"Nước","Electric":"Điện","Normal":"Thường","Flying":"Bay","Ice":"Băng","Fighting":"Giác đấu","Ground":"Đất","Psychic":"Tâm linh","Bug":"Côn trùng","Rock":"Đá","Ghost":"Ma","Dragon":"Rồng","Dark":"Bóng tối","Steel":"Thép","Fairy":"Tiên"};
 function indexEggs(data){
- const index=OPENING.pickIndex(data);
- for(const x of index.list)if(['gougingfire','ragingbolt','ironboulder','ironcrown'].includes(x.id))index.banned[x.n]='';
+ const byIdName={};
+ for(const [k,v] of Object.entries(SPECIES))if(v?.id&&!byIdName[v.id])byIdName[v.id]=k;
+ for(const [k,v] of Object.entries(EGG_FORM_DATA))if(v?.id&&!byIdName[v.id])byIdName[v.id]=k;
+ const normData=data?{
+   ...data,
+   ok:(data.ok||[]).map(a=>[byIdName[a[1]]||a[0],a[1],a[2],(a[3]||[]).map(t=>EGG_TYPE_NORM[t]||t),a[4],a[5],a[6]]),
+   banned:(data.banned||[]).map(b=>[byIdName[speciesId(b[0])]||b[0],b[1]])
+ }:data;
+ const index=OPENING.pickIndex(normData);
+ for(const x of index.list)if(['gougingfire','ragingbolt','ironboulder','ironcrown'].includes(x.id))index.banned[x.n]='paradox';
  const pool=new Map(index.list.map(x=>[x.id,x]));
  for(const x of EGG_EXTRAS){
    if(!pool.has(x.id)&&!Object.hasOwn(index.banned,x.n)){
@@ -4368,7 +4377,7 @@ function eggResult(index,name){
  if(!hatch||!hatch.b||hatch.id!==EGG_ROOTS[index.byName[name]?.id]||
     !OPENING.pickCheck(index,hatch.n).ok||index.byName[hatch.n]?.id!==hatch.id||
     eggData(hatch.n)?.id!==hatch.id||speciesId(hatch.n)!==hatch.id){
-   return {ok:false,reason:'Xác nhận · Pokémon · Nở trứng。'};
+   return {ok:false,reason:'Không xác nhận được dạng nở từ trứng của Pokémon này.'};
  }
  return {ok:true,hatch};
 }
@@ -4376,7 +4385,7 @@ function selectEgg(S,name){
  const result=eggResult(OPEN_PICK,name);
  if(!result.ok){toast(result.reason,'warning');return false;}
  const baby=result.hatch.n;
- if(S.egg!==baby)S.starterGender='';
+ if(S.egg!==baby)S.starterGender='Ngẫu nhiên theo tỷ lệ';
  S.eggTarget=name;
  S.egg=baby;
  return true;
@@ -4384,12 +4393,12 @@ function selectEgg(S,name){
 function checkedEgg(index,S){
  const result=eggResult(index,S.eggTarget||S.egg);
  if(!result.ok)throw new Error(result.reason);
- if(!S.egg||result.hatch.n!==S.egg)throw new Error('Nở trứng · Quay lại。');
+ if(!S.egg||result.hatch.n!==S.egg)throw new Error('Dạng nở khác với bản xem trước, hãy quay lại chọn lại.');
  return result.hatch.n;
 }
 function eggPartner(species,nickname){
  const nick=String(nickname||'').trim();
- return nick&&nick!==species?species+'（「'+nick+'」）':species;
+ return nick&&nick!==species?species+' (biệt danh "'+nick+'")':species;
 }
 
 let OPEN_PICK = null, OPEN_PICK_READY = null, OPEN_PICK_ERROR = '';
@@ -4397,7 +4406,7 @@ function loadOpenPick() {
   if (OPEN_PICK) return Promise.resolve(OPEN_PICK);
   if (!OPEN_PICK_READY) OPEN_PICK_READY = fetch(BASE + 'st-bridge/opening-species.json?v=' + OPENING.OPENING_BUILD)
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(d => { const idx = indexEggs(d); if (!idx.list.length) throw new Error(''); OPEN_PICK = idx; OPEN_PICK_ERROR = ''; return idx; })
+    .then(d => { const idx = indexEggs(d); if (!idx.list.length) throw new Error('Danh sách trống'); OPEN_PICK = idx; OPEN_PICK_ERROR = ''; return idx; })
     .catch(e => { OPEN_PICK = null; OPEN_PICK_READY = null; OPEN_PICK_ERROR = String(e?.message || e); return null; });
   return OPEN_PICK_READY;
 }
@@ -4414,7 +4423,7 @@ function openArt(n, cls = '') {
   return `<span class="pko-art ${cls}"><i class="pko-ico" style="${openIcoStyle(x)}"></i>${u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onload="this.previousElementSibling.style.visibility='hidden'" onerror="this.remove()">` : ''}</span>`;
 }
 const openEgg = () => OPENING.isEggStart(setupState.mode, setupState.way);
-const openGenderOptions = () => openEgg() ? ['', ...(setupState.egg ? setupGenderChoices(setupState.egg) : [])] : ['', '', ...setupGenderChoices(setupState.starter)];
+const openGenderOptions = () => openEgg() ? ['Ngẫu nhiên theo tỷ lệ', ...(setupState.egg ? setupGenderChoices(setupState.egg) : [])] : ['Mặc định', 'Ngẫu nhiên theo tỷ lệ', ...setupGenderChoices(setupState.starter)];
 const GENDER_CHOICE_LABELS={M:'Đực (♂)',F:'Cái (♀)',N:'Vô tính'};
 function setupGenderChoices(name){return PKMGender.options(speciesId(name)).map(g=>GENDER_CHOICE_LABELS[g]);}
 function setupIsEditing(el){return !!el?.closest('.mes')?.querySelector('#curEditTextarea, textarea.edit_textarea');}
@@ -4531,9 +4540,9 @@ function renderSetup(el) {
     foot = `<button class="pko-outline" data-act="back">← Quay lại</button><button class="pko-go" data-act="next">Tiếp theo · Pokémon khởi đầu →</button>`;
   } else if (S.step === 4) {
     const waysBar = ways ? `<div class="pko-ways">
-        <button class="pko-way ${S.way === 'Starter' ? 'on' : ''}" data-act="way" data-v=""><span class="pko-way-art" style="background-image:url('${OIMG(r.img)}')"></span>
+        <button class="pko-way ${S.way === 'Starter' ? 'on' : ''}" data-act="way" data-v="Starter"><span class="pko-way-art" style="background-image:url('${OIMG(r.img)}')"></span>
           <span class="pko-way-txt"><i>${ash ? 'AS IN THE ANIME' : 'FROM THE PROFESSOR'}</i><b>🧪 ${ash ? 'Khởi đầu nguyên tác' : 'Khởi đầu Starter'}</b><em>${ash ? esc(OPENING.modeInfo(S.region, 'Chế độ Satoshi').loc) : esc(r.town==='Thị trấn Pallet'?'Thị trấn Pallet · Viện Okido':r.town===''?'Thị trấn New Bark · Viện Elm':'Thị trấn Littleroot · Viện Birch')}</em><span>${ash ? (S.region === 'Kanto' ? 'Theo nguyên tác: 3 Starter đã được nhận hết, Giáo sư Oak giao cho bạn Pikachu.' : `Theo nguyên tác: mang Pikachu tới ${esc(dispRegion(S.region))}, không nhận thêm Starter.`) : `Tới viện nghiên cứu nhận 1 trong 3 Starter: ${r.trio.map(dispSpecies).join(', ')}.`}</span></span><span class="pko-check">✓</span></button>
-        <button class="pko-way ${S.way === 'Tự chọn' ? 'on' : ''}" data-act="way" data-v=""><span class="pko-way-art" style="background-image:url('${OIMG('start-egg')}')"></span>
+        <button class="pko-way ${S.way === 'Tự chọn' ? 'on' : ''}" data-act="way" data-v="Tự chọn"><span class="pko-way-art" style="background-image:url('${OIMG('start-egg')}')"></span>
           <span class="pko-way-txt"><i>FROM YOUR EGG</i><b>🥚 Tự chọn từ trứng</b><em>${esc(OPENING.eggPlace({ region: S.region, mode: S.mode, hometown: S.hometown }).replace('·', ' · '))} · Sáng sớm</em><span>Quả trứng Pokémon bạn chăm sóc đã nở sáng nay. Ai nở ra là do bạn chọn.</span></span><span class="pko-check">✓</span></button>
       </div>` : '';
     const genderSelect = `<select class="pko-in" data-f="starterGender">${openGenderOptions().map(v => `<option ${S.starterGender === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
@@ -4541,7 +4550,7 @@ function renderSetup(el) {
       body = head('04', 'CHOOSE YOUR PARTNER', 'Bạn đồng hành nở ra từ quả trứng là ai?', 'Tự chọn một Pokémon bất kỳ làm bạn đồng hành đầu tiên. <b>Không chọn được Pokémon Huyền Thoại / Ảo Ảnh.</b>') + waysBar +
         `<div class="pko-egg"><div>
           <div class="pko-egg-tools"><input class="pko-in" type="text" data-q placeholder="Tìm theo tên hoặc số Pokédex, vd: Eevee / 133" value="${esc(S.q)}">
-            <select class="pko-in" data-type><option value="">Tất cả hệ</option>${Object.keys(TYPE_COLOR).map(t => `<option value="${t}" ${S.type === t ? 'selected' : ''}>${dispType(t)}</option>`).join('')}</select>
+            <select class="pko-in" data-type><option value="">Tất cả hệ</option>${['Cỏ','Độc','Lửa','Nước','Điện','Thường','Bay','Băng','Giác đấu','Đất','Tâm linh','Côn trùng','Đá','Ma','Rồng','Bóng tối','Thép','Tiên'].map(t => `<option value="${t}" ${S.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
             <button class="pko-dice" data-act="dice" title="Chọn ngẫu nhiên 1 Pokémon trong danh sách đang lọc">🎲 Ngẫu nhiên</button></div>
           <div class="pko-chips"><button class="pko-chip ${S.gen === 0 ? 'on' : ''}" data-act="gen" data-v="0">Tất cả</button>${OPENING.GEN_ZH.slice(1).map((g, i) => `<button class="pko-chip ${S.gen === i + 1 ? 'on' : ''}" data-act="gen" data-v="${i + 1}">${g}</button>`).join('')}<button class="pko-chip sw ${S.baseOnly ? 'on' : ''}" data-act="base">${S.baseOnly ? '✓ ' : ''}Chỉ xem chưa tiến hóa</button></div>
           <div data-grid-wrap></div>
@@ -4635,8 +4644,8 @@ function bindSetup(el) {
     else if (act === 'goto') S.step = Math.max(1, Math.min(S.step, +v || 1));
     else if (act === 'about') S.about = !S.about;
     else if (act === 'region') { if (S.region !== v && OPENING.REGIONS[v]) { S.region = v; S.starter = ''; S.hometown = ''; S.gen = OPENING.REGIONS[v].gen; } }
-    else if (act === 'mode') { if(S.mode==='Chế độ Satoshi'&&v!==S.mode&&S.protagonist!==''){S.name=userName();S.protagonist='';} S.mode = v; S.starter = ''; S.starterGender = ''; S.way = OPENING.normalizeWay(v, S.way); if (openEgg()) S.starterGender = ''; }
-    else if (act === 'way') { if (S.way !== v) { S.way = OPENING.normalizeWay(S.mode, v); S.starterGender = S.way === 'Tự chọn' ? '' : ''; S.nickname = ''; } }
+    else if (act === 'mode') { if(S.mode==='Chế độ Satoshi'&&v!==S.mode&&S.protagonist!==''){S.name=userName();S.protagonist='';} S.mode = v; S.starter = ''; S.starterGender = 'Mặc định'; S.way = OPENING.normalizeWay(v, S.way); if (openEgg()) S.starterGender = ''; }
+    else if (act === 'way') { if (S.way !== v) { S.way = OPENING.normalizeWay(S.mode, v); S.starterGender = S.way === 'Tự chọn' ? 'Ngẫu nhiên theo tỷ lệ' : 'Mặc định'; S.nickname = ''; } }
     else if (act === 'gender') S.gender = v;
     else if (act === 'ashnpc') S.ashNpc = v;
     else if (act === 'protagonist') { S.protagonist = v; if (S.protagonist === 'Satoshi') { S.name = 'Satoshi'; S.gender = 'Nam'; } else if (S.protagonist === 'Satoko') { S.name = 'Satoko'; S.gender = 'Nữ'; } }
@@ -4685,16 +4694,16 @@ function makeCustomSetupMon(p, index, box = false) {
  
 function openingMoves(species, lv) {
   const id = speciesId(species), rows = LEVEL_UP_LEARNSETS?.learnsets?.[id];
-  const damaging = MOVE_CARD_DATA ? mid => { const r = MOVE_CARD_DATA[mid]; return !!r && !!r[1] && r[1] !== ''; } : null;
+  const damaging = MOVE_CARD_DATA ? mid => { const r = MOVE_CARD_DATA[mid]; return !!r && !!r[1] && r[1] !== 'Trạng thái' && r[1] !== 'Status' && r[1] !== '变化'; } : null;
   let moves = Array.isArray(rows) ? OPENING.movesAtLevel(rows.map(r => ({ level: r.level, move: r.move, name: ZH?.moves?.[r.move] || MOVE_ZH_BY_ID[r.move] || r.name })), lv, damaging) : [];
   if (!moves.length) moves = [...new Set((eggData(species)?.learn || []).filter(([l]) => l <= lv).map(([, m]) => m))].slice(-4);
   if (!moves.length && K.STARTERS[species]) moves = K.STARTERS[species].moves.filter(Boolean);
   return moves;
 }
-function makeOpeningMon(species, { lv = 5, nickname = '', genderChoice = '', met = '', notes = '', box = false } = {}) {
+function makeOpeningMon(species, { lv = 5, nickname = '', genderChoice = 'Ngẫu nhiên theo tỷ lệ', met = '', notes = '', box = false } = {}) {
   const data = eggData(species), id = speciesId(species);
   if (!data || !id) throw new Error('Pokémon không xác định: ' + species);
-  const rolled = genderChoice == null || genderChoice === '' || genderChoice === '';
+  const rolled = genderChoice == null || genderChoice === '' || genderChoice === 'Ngẫu nhiên theo tỷ lệ' || genderChoice === 'Mặc định';
   const sex = rolled ? PKMGender.roll(id) : PKMGender.normalize(genderChoice);
   if ((sex !== null && !PKMGender.allowed(id, sex)) || (sex === null && !rolled)) throw new Error(species + ' có giới tính không hợp lệ với loài, hãy chọn lại.');
   const moves = openingMoves(species, lv);
@@ -4717,13 +4726,13 @@ async function submitSetup() {
   // Freeze the originating conversation before any asynchronous data load;
   // never register in a newly selected chat when a pending wizard resumes.
   const originChat=chat(),originId=originChat.length-1,originMessage=originChat[originId],originSwipe=originMessage?.swipe_id??0,originText=originMessage?.mes,originChatId=ctx()?.chatId??null;
-  if(!originMessage)throw new Error('Xác nhận。');
+  if(!originMessage)throw new Error('Không tìm thấy tin nhắn mở đầu hiện tại, hãy kiểm tra lại chat rồi thử lại.');
   const isOrigin=()=>S===setupState&&chat()===originChat&&originChat.length-1===originId&&originChat[originId]===originMessage&&(originMessage.swipe_id??0)===originSwipe&&setupOpeningText(originMessage.mes)===setupOpeningText(originText)&&(ctx()?.chatId??null)===originChatId;
   let committed=false;
   S.busy=true;S.error='';rerenderSetups(true);
   try {
     await Promise.all([abilityDexReady,zhReady]);
-    if(!isOrigin())throw new Error('。');
+    if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
     if (!ZH || !ABILITY_DEX) throw new Error('Dữ liệu Pokémon chưa tải xong, hãy kiểm tra mạng rồi thử lại.');
     const ash=S.mode==='Chế độ Satoshi', custom=S.mode==='Chế độ Sandbox' && S.customEnabled;
     
@@ -4735,23 +4744,23 @@ async function submitSetup() {
     const hometown=plan.hometown;
     const background=ash?'':String(S.background||'').trim().slice(0,2000);
     const nick=String(S.nickname||'').trim().slice(0,12);
-    const PIKA_MET='1997 522Viện nghiên cứu，Giáo sư Okido',PIKA_NOTES='Giáo sư Okido · Pokémon · Poké Ball';
+    const PIKA_MET='22/05/1997 · Viện nghiên cứu Okido, Giáo sư Okido trao tặng',PIKA_NOTES='Pikachu từ Viện nghiên cứu Okido';
     let party=[],box=[],pendingMon=null,eggMon=null;
     if(custom){party=S.customParty.map((p,i)=>makeCustomSetupMon(p,i));box=S.customBox.map((p,i)=>makeCustomSetupMon(p,i,true));}
     else{
       if(plan.egg||plan.ashRoster){
         await LEVEL_UP_LEARNSET_READY;try{await loadMoveCardData();}catch(_){}
-        if(!isOrigin())throw new Error('。');
+        if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
       }
       if(plan.ashRoster){
         
-        party=plan.ashRoster.party.map(([sp,lv,g],i)=>makeOpeningMon(sp,{lv,nickname:i===0&&!plan.egg?nick:'',genderChoice:i===0&&!plan.egg&&S.starterGender!==''?S.starterGender:(g||''),met:sp==='Pikachu'?PIKA_MET:'Thu phục · Cốt truyện）',notes:sp==='Pikachu'?PIKA_NOTES:'Satoshi'}));
+        party=plan.ashRoster.party.map(([sp,lv,g],i)=>makeOpeningMon(sp,{lv,nickname:i===0&&!plan.egg?nick:'',genderChoice:i===0&&!plan.egg&&S.starterGender!=='Mặc định'?S.starterGender:(g||'Ngẫu nhiên theo tỷ lệ'),met:sp==='Pikachu'?PIKA_MET:'Thu phục · Cốt truyện）',notes:sp==='Pikachu'?PIKA_NOTES:'Satoshi'}));
         box=plan.ashRoster.box.map(([sp,lv,g])=>makeOpeningMon(sp,{lv,genderChoice:g||'',box:true,met:'Thu phục · Cốt truyện）',notes:'Viện nghiên cứu'}));
       }
       if(plan.egg){
         
         const baby=checkedEgg(await loadOpenPick(),S);
-        if(!isOrigin())throw new Error('。');
+        if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
         eggMon=makeOpeningMon(baby,{lv:5,nickname:nick,genderChoice:S.starterGender,met:plan.met,notes:plan.notes});
         party.push(eggMon);
         if(plan.pendingPikachu)pendingMon=makeStarter('Pikachu','',S.mode,'',{met:PIKA_MET,notes:PIKA_NOTES});
@@ -4775,7 +4784,7 @@ async function submitSetup() {
       // Never overwrite or re-announce a profile that appeared while this
       // wizard was open. In particular do not send the stale wizard's mode or
       // starter after another writer has registered a different profile.
-      if(!isOrigin())throw new Error('。');
+      if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
       if(setupStatus(pkm)!=='unregistered')throw new Error('Xác nhận；Đội hình。');
       // New registrations only; never top up an existing player's inventory.
       pkm.player.money=10000;
@@ -4810,7 +4819,7 @@ async function submitSetup() {
       pkm.integration.profile=profile;pkm.integration.version=VERSION;
     });
     committed=true;
-    if(!isOrigin())throw new Error('。');
+    if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
     const registered=readPkm().integration.profile;
     if(!registered||JSON.stringify(registered)!==JSON.stringify(profile))throw new Error('。');
     PD.getElementById('pkm-setup-warning')?.remove();
@@ -4852,7 +4861,7 @@ function prepareSetupMessage() {
 }
 async function sendUserMessage(text,isOrigin=()=>true) {
   const ta = PD.getElementById('send_textarea'), btn = PD.getElementById('send_but');
-  if(!isOrigin())throw new Error('。');
+  if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
   if (ta && btn) {
     if(ta.value.trim()&&ta.value!==text)throw new Error('。');
     if(btn.disabled||btn.getAttribute('aria-disabled')==='true')throw new Error('。');
@@ -4868,7 +4877,7 @@ async function sendUserMessage(text,isOrigin=()=>true) {
   if(ta?.value?.trim()&&ta.value!==text)throw new Error('。');
   if (typeof W.triggerSlash === 'function') {
     await W.triggerSlash('/send ' + text.replace(/\|/g, '\\|'));
-    if(!isOrigin())throw new Error('。');
+    if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
     await W.triggerSlash('/trigger'); return;
   }
   throw new Error('Không tìm thấy ô nhập chat hoặc nút gửi');
