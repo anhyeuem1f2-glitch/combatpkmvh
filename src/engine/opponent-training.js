@@ -21,7 +21,7 @@
   if(species==='shedinja')order=order.filter(k=>k!=='hp');return {role,order:[...new Set([...order,...KEYS.filter(k=>k!=='hp'||species!=='shedinja')])],mixed};}
  // Apportion effective four-EV blocks first. When a target stat is full its
  // share flows to the next uncapped target. Even small budgets reflect the role.
- function allocate(total,r){const out=empty(),order=r.order,weights=r.mixed?[42,26,32]:r.role.includes('Hỗ trợ')?[50,32,18]:r.role.includes('Khu vực địa điểm')?[58,32,10]:[64,36];let blocks=Math.floor(total/4);
+ function allocate(total,r){const out=empty(),order=r.order,weights=r.mixed?[42,26,32]:r.role.includes('Hỗ trợ')?[50,32,18]:r.role.includes('')?[58,32,10]:[64,36];let blocks=Math.floor(total/4);
   for(let n=0;n<blocks;n++){let best=-1,score=-Infinity;for(let i=0;i<weights.length;i++){const k=order[i];if(out[k]>=252)continue;const s=(n+1)*weights[i]-25*out[k];if(s>score){score=s;best=i;}}const k=best<0?order.find(k=>out[k]<252):order[best];out[k]+=4;}
   const rem=total%4;if(rem)out[order.find(k=>out[k]+rem<=252)]+=rem;if(sum(out)!==total)throw Error('Phân bổ EV không khớp ngân sách');return out;}
  function forSpec(spec={},species,moves=[],profile={},db={}){const a=amount(spec.level??spec.lv??50,profile.tier||'regular');if(spec.evs!==undefined&&spec.evs!==null){const evs=validateExplicit(spec.evs);return {evs,info:{version:VERSION,...a,source:'explicit',total:sum(evs),role:null}};}const r=roleFor(species,moves,db,profile.style,spec),evs=allocate(a.budget,r);return{evs,info:{version:VERSION,...a,source:a.tier==='wild'?'wild-zero':'tier-pokemon-default',role:r.role,total:sum(evs)}};}
