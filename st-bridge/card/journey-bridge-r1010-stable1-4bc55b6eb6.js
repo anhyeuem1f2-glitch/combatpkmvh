@@ -2549,7 +2549,7 @@ const REGION_VI = {Kanto:'Kanto',Johto:'Johto',Hoenn:'Hoenn'};
 const MODE_VI = {'Chế độ Đồng hành':'Chế độ Đồng hành','Chế độ Satoshi':'Chế độ Satoshi','Chế độ Sandbox':'Chế độ Sandbox'};
 const dispRegion = r => REGION_VI[r] || r;
 const dispMode = m => MODE_VI[m] || m;
-const TOWN_VI = {'Thị trấn Pallet':'Thị trấn Pallet','':'Thành phố Viridian','':'Thành phố Pewter','':'Thành phố Cerulean','':'Thành phố Vermilion','':'Thành phố Celadon','':'Thành phố Saffron','':'Thị trấn Lavender','':'Thành phố Fuchsia','':'Đảo Cinnabar','':'Thị trấn New Bark','':'Thành phố Cherrygrove','':'Thành phố Violet','':'Thị trấn Azalea','':'Thành phố Goldenrod','':'Thành phố Ecruteak','':'Thành phố Olivine','':'Thành phố Cianwood','':'Thị trấn Mahogany','':'Thành phố Blackthorn','':'Thị trấn Littleroot','':'Thị trấn Oldale','':'Thành phố Petalburg','':'Thành phố Rustboro','':'Thị trấn Dewford','':'Thành phố Slateport','':'Thành phố Mauville','':'Thị trấn Lavaridge','':'Thành phố Fortree','':'Thành phố Lilycove'};
+const TOWN_VI = {'Thị trấn Pallet':'Thị trấn Pallet'};
 const dispTown = t => TOWN_VI[t] || t;
 const monName = s => s?.nickname || dispSpecies(s?.name || s?.species) || '？';
 const genderMark = g => PKMGender.symbol(g);
@@ -3202,7 +3202,7 @@ async function healAtCenter(){
 }
 function repairCenterHealing(){
   const id=lastAiId();
-  if(id<0||id!==chat().length-1||!/(?:__vi__|__vi__|__vi__|__vi__)/.test(String(chat()[id]?.mes||'')))return;
+  if(id<0||id!==chat().length-1||!/(?:Trung tâm Pok[eé]mon|Pok[eé]mon Center|Y tá Joy|hồi phục|chữa trị|Chansey)/i.test(String(chat()[id]?.mes||'')))return;
   const probe=readPkm();
   if(applyCenterHealing(probe,id))writePkm(p=>applyCenterHealing(p,id)||SKIP_SAVE).catch(e=>LOG('Đồng bộ hồi phục tại Trung tâm Pokémon thất bại',e));
 }
@@ -4982,7 +4982,7 @@ async function submitSetup() {
     committed=true;
     if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
     const registered=readPkm().integration.profile;
-    if(!registered||JSON.stringify(registered)!==JSON.stringify(profile))throw new Error('。');
+    if(!registered||JSON.stringify(registered)!==JSON.stringify(profile))throw new Error('Xác minh hồ sơ sau khi lưu thất bại, vui lòng thử lại.');
     PD.getElementById('pkm-setup-warning')?.remove();
     await sendUserMessage(setupProfileMessage(registered),isOrigin);
   } catch(err) {
@@ -4990,7 +4990,7 @@ async function submitSetup() {
     if(!committed)throw err;
     // Registration and delivery are separate operations.  Keep the written
     // profile/party intact; never run the wizard again or blindly resend.
-    S.error='đã ghi · Xác nhận：'+(err?.message||err)+' 。';
+    S.error='Hồ sơ đã ghi nhưng gửi tin nhắn khởi đầu thất bại: '+(err?.message||err);
     toast(S.error,'warning');
   } finally {S.busy=false;if(S===setupState)rerenderSetups(true);}
 }
@@ -5000,16 +5000,16 @@ function setupProfileMessage(registered) {
   const region=registered.region||'',egg=OPENING.isEggStart(registered.mode,registered.way),kantoAsh=ash&&(!region||region==='Kanto');
   const openStart=OPENING.startOf(registered); // opening-fix-v2
   let identity='';
-  if(ash&&protagonist==='Satoko') identity='；Satoshi · Nữ《》），“”';
-  else if(ash) identity='；SatoshiChế độ';
-  else if(ashNpc==='Satoko') identity='；Satoshi · Nữ《》）Nữ';
-  const hatched=`${registered.starter}Đội hình`;
+  if(ash&&protagonist==='Satoko') identity=' Nhân vật chính là Satoko (phiên bản nữ của Satoshi).';
+  else if(ash) identity=' Chế độ nhập vai Satoshi.';
+  else if(ashNpc==='Satoko') identity=' Nhân vật đồng hành là Satoko (phiên bản nữ của Satoshi).';
+  const hatched=`Pokémon nở từ trứng (${registered.starter}) đã vào đội hình.`;
   const starter=kantoAsh
-    ? (egg?hatched+'；':'')+'；Xác nhận · Đội hình'
-    : ash ? 'Đội hình · Hộp PC）'+(egg?'，'+hatched:'，')
+    ? (egg?hatched+' ':'')+'Hãy xác nhận nhận Pokémon khởi đầu và bắt đầu hành trình.'
+    : ash ? 'Đội hình & Hộp PC đã đồng bộ theo cốt truyện'+(egg?'; '+hatched:'.')
     : egg ? hatched
-    : (registered.customSetup?'Đội hình':'')+'';
-  return `<pkm_profile>${JSON.stringify(registered)}</pkm_profile>\n（Huấn luyện viên，${starter}。${identity}。。${openStart?`：${openStart.time} · ${openStart.location}（${region}·${registered.mode}${egg?'·Sáng sớm':''}）。Thời gian · Địa điểm。`:`${registered.mode}。`}）`;
+    : (registered.customSetup?'Đội hình tùy chỉnh đã được đăng ký vào biến.':'Pokémon khởi đầu đã sẵn sàng vào đội hình.');
+  return `<pkm_profile>${JSON.stringify(registered)}</pkm_profile>\n(Hồ sơ Huấn luyện viên đã đăng ký. ${starter}${identity}${openStart?` Điểm khởi hành: ${openStart.time} · ${openStart.location} (${region} · ${registered.mode}).`:''})`;
 }
 function prepareSetupMessage() {
   const pkm=readPkm(),ta=PD.getElementById('send_textarea');
@@ -5024,18 +5024,18 @@ async function sendUserMessage(text,isOrigin=()=>true) {
   const ta = PD.getElementById('send_textarea'), btn = PD.getElementById('send_but');
   if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
   if (ta && btn) {
-    if(ta.value.trim()&&ta.value!==text)throw new Error('。');
-    if(btn.disabled||btn.getAttribute('aria-disabled')==='true')throw new Error('。');
+    if(ta.value.trim()&&ta.value!==text)throw new Error('Ô nhập chat đang có nội dung nháp, hãy xóa hoặc gửi trước.');
+    if(btn.disabled||btn.getAttribute('aria-disabled')==='true')throw new Error('Nút gửi đang bị khóa (AI có thể đang trả lời), hãy đợi xong rồi thử lại.');
     ta.value = text; ta.dispatchEvent(new Event('input', { bubbles: true }));
     await sleep(60);
     if(!isOrigin()){
       if(ta.value===text){ta.value='';ta.dispatchEvent(new Event('input',{bubbles:true}));}
-      throw new Error('。');
+      throw new Error('Chat đã thay đổi trước khi gửi tin nhắn.');
     }
-    if(!ta.isConnected||!btn.isConnected||btn.disabled||btn.getAttribute('aria-disabled')==='true'||ta.value!==text)throw new Error('。');
+    if(!ta.isConnected||!btn.isConnected||btn.disabled||btn.getAttribute('aria-disabled')==='true'||ta.value!==text)throw new Error('Ô nhập hoặc nút gửi đã thay đổi, không thể tự động gửi.');
     btn.click(); return;
   }
-  if(ta?.value?.trim()&&ta.value!==text)throw new Error('。');
+  if(ta?.value?.trim()&&ta.value!==text)throw new Error('Ô nhập chat đang có nội dung nháp, hãy xử lý trước.');
   if (typeof W.triggerSlash === 'function') {
     await W.triggerSlash('/send ' + text.replace(/\|/g, '\\|'));
     if(!isOrigin())throw new Error('Chat hoặc tin nhắn đã thay đổi trong lúc đăng ký, đã hủy để tránh ghi nhầm.');
@@ -12337,7 +12337,7 @@ function installOriginalFollowerMood(unit) {
     const f = follower(); if (!f || F.sleep || busy() || panelOpen() || unit.classList.contains('walk') || followerGesture?.el===unit || hpRatio(f) <= 0) return;
     const r = hpRatio(f);
     if (r < .3 && Math.random() < .6) { burst(DROP, 1); anim('nod', 650); return; }
-    if (/__vi__/.test(String(f.status || '')) && Math.random() < .5) { burst(BUBL, 2); anim('shake', 500); return; }
+    if (/trúng độc|độc|poison|psn|tox/i.test(String(f.status || '')) && Math.random() < .5) { burst(BUBL, 2); anim('shake', 500); return; }
     const hh = /(\d{1,2})\s*[:：]\s*(\d{2})/.exec(String(unit.pkmWorldTime || ''));
     const hour = hh ? Number(hh[1]) : 12, night = hour >= 21 || hour < 6, idleFor = Date.now() - F.last;
     const opts = [
@@ -12543,8 +12543,7 @@ function installFollowerGesture(el){
 }
 const DIRECT_ITEM_EVOLUTIONS={"pikachu":[{"to":"raichu","item":"Thunder Stone","conditions":{"gender":"Điều kiện vùng thường","evostone":"Điều kiện vùng thường"}},{"to":"raichualola","item":"Thunder Stone","conditions":{"gender":"Vùng Alola","evostone":"Điều kiện vùng thường"}}],"sandshrewalola":[{"to":"sandslashalola","item":"Ice Stone","conditions":{"form":"Vùng Alola","item":"Điều kiện vùng thường"}}],"nidorina":[{"to":"nidoqueen","item":"Moon Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"nidorino":[{"to":"nidoking","item":"Moon Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"clefairy":[{"to":"clefable","item":"Moon Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"gloom":[{"to":"vileplume","item":"Leaf Stone","conditions":{"evostone":"Điều kiện vùng thường"}},{"to":"bellossom","item":"Sun Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"vulpix":[{"to":"ninetales","item":"Fire Stone","conditions":{"item":"Điều kiện vùng thường"}}],"vulpixalola":[{"to":"ninetalesalola","item":"Ice Stone","conditions":{"form":"Vùng Alola","item":"Điều kiện vùng thường"}}],"jigglypuff":[{"to":"wigglytuff","item":"Moon Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"growlithe":[{"to":"arcanine","item":"Fire Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"growlithehisui":[{"to":"arcaninehisui","item":"Fire Stone","conditions":{"form":"Vùng Hisui","evostone":"Điều kiện vùng thường"}}],"poliwhirl":[{"to":"poliwrath","item":"Water Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"kadabra":[{"to":"alakazam","item":"Linking Cord","conditions":{"item":"Điều kiện vùng thường"}}],"machoke":[{"to":"machamp","item":"Linking Cord","conditions":{"item":"Điều kiện vùng thường"}}],"weepinbell":[{"to":"victreebel","item":"Leaf Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"graveler":[{"to":"golem","item":"Linking Cord","conditions":{"item":"Điều kiện vùng thường"}}],"slowpokegalar":[{"to":"slowbrogalar","item":"Galarica Cuff","conditions":{"form":"Vùng Galar","item":"Điều kiện vùng thường"}},{"to":"slowkinggalar","item":"Galarica Wreath","conditions":{"form":"Vùng Galar","item":"Điều kiện vùng thường"}}],"magneton":[{"to":"magnezone","item":"Thunder Stone","conditions":{"item":"Điều kiện vùng thường","extraa":"Điều kiện vùng thường"}}],"shellder":[{"to":"cloyster","item":"Water Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"haunter":[{"to":"gengar","item":"Linking Cord","conditions":{"item":"Điều kiện vùng thường"}}],"voltorbhisui":[{"to":"electrodehisui","item":"Leaf Stone","conditions":{"form":"Vùng Hisui","item":"Điều kiện vùng thường"}}],"exeggcute":[{"to":"exeggutor","item":"Leaf Stone","conditions":{"gender":"Điều kiện vùng thường","evostone":"Điều kiện vùng thường"}},{"to":"exeggutoralola","item":"Leaf Stone","conditions":{"gender":"Vùng Alola","evostone":"Điều kiện vùng thường"}}],"staryu":[{"to":"starmie","item":"Water Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"scyther":[{"to":"kleavor","item":"Black Augurite","conditions":{"item":"Điều kiện vùng thường"}}],"eevee":[{"to":"vaporeon","item":"Water Stone","conditions":{"evostone":"Điều kiện vùng thường"}},{"to":"jolteon","item":"Thunder Stone","conditions":{"evostone":"Điều kiện vùng thường"}},{"to":"flareon","item":"Fire Stone","conditions":{"evostone":"Điều kiện vùng thường"}},{"to":"leafeon","item":"Leaf Stone","conditions":{"item":"Điều kiện vùng thường","extraa":"Điều kiện vùng thường"}},{"to":"glaceon","item":"Ice Stone","conditions":{"item":"Điều kiện vùng thường","extraa":"Điều kiện vùng thường"}},{"to":"vaporeon","item":"Water Stone","conditions":{"item":"Điều kiện vùng thường"}},{"to":"jolteon","item":"Thunder Stone","conditions":{"item":"Điều kiện vùng thường"}},{"to":"flareon","item":"Fire Stone","conditions":{"item":"Điều kiện vùng thường"}},{"to":"leafeon","item":"Leaf Stone","conditions":{"item":"Điều kiện vùng thường","generation":"Điều kiện vùng thường"}},{"to":"glaceon","item":"Ice Stone","conditions":{"item":"Điều kiện vùng thường","generation":"Điều kiện vùng thường"}}],"togetic":[{"to":"togekiss","item":"Shiny Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"sunkern":[{"to":"sunflora","item":"Sun Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"murkrow":[{"to":"honchkrow","item":"Dusk Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"misdreavus":[{"to":"mismagius","item":"Dusk Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"lombre":[{"to":"ludicolo","item":"Water Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"nuzleaf":[{"to":"shiftry","item":"Leaf Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"kirlia":[{"to":"gallade","item":"Dawn Stone","conditions":{"gender":"M","evostone":"Điều kiện vùng thường"}}],"nosepass":[{"to":"probopass","item":"Thunder Stone","conditions":{"item":"Điều kiện vùng thường","extraa":"Điều kiện vùng thường"}}],"skitty":[{"to":"delcatty","item":"Moon Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"roselia":[{"to":"roserade","item":"Shiny Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"snorunt":[{"to":"froslass","item":"Dawn Stone","conditions":{"gender":"F","evostone":"Điều kiện vùng thường"}}],"pansage":[{"to":"simisage","item":"Leaf Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"pansear":[{"to":"simisear","item":"Fire Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"panpour":[{"to":"simipour","item":"Water Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"munna":[{"to":"musharna","item":"Moon Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"cottonee":[{"to":"whimsicott","item":"Sun Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"petilil":[{"to":"lilligant","item":"Sun Stone","conditions":{"evostone":"Điều kiện vùng thường","extraa":"Điều kiện vùng thường"}},{"to":"lilliganthisui","item":"Sun Stone","conditions":{"evostone":"Điều kiện vùng thường","extraa":"Vùng Hisui"}}],"darumakagalar":[{"to":"darmanitangalar","item":"Ice Stone","conditions":{"form":"Vùng Galar","item":"Điều kiện vùng thường"}}],"minccino":[{"to":"cinccino","item":"Shiny Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"eelektrik":[{"to":"eelektross","item":"Thunder Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"lampent":[{"to":"chandelure","item":"Dusk Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"floette":[{"to":"florges","item":"Shiny Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"doublade":[{"to":"aegislash","item":"Dusk Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"helioptile":[{"to":"heliolisk","item":"Sun Stone","conditions":{"evostone":"Điều kiện vùng thường"}}],"charjabug":[{"to":"vikavolt","item":"Thunder Stone","conditions":{"item":"Điều kiện vùng thường","extraa":"Điều kiện vùng thường"}}],"crabrawler":[{"to":"crabominable","item":"Ice Stone","conditions":{"item":"Điều kiện vùng thường","extraa":"Điều kiện vùng thường"}}],"applin":[{"to":"flapple","item":"Tart Apple","conditions":{"evostone":"Điều kiện vùng thường"}},{"to":"appletun","item":"Sweet Apple","conditions":{"evostone":"Điều kiện vùng thường"}},{"to":"dipplin","item":"Syrupy Apple","conditions":{"evostone":"Điều kiện vùng thường"}},{"to":"flapple","item":"Tart Apple","conditions":{"item":"Điều kiện vùng thường"}},{"to":"appletun","item":"Sweet Apple","conditions":{"item":"Điều kiện vùng thường"}},{"to":"dipplin","item":"Syrupy Apple","conditions":{"item":"Điều kiện vùng thường"}}],"duraludon":[{"to":"archaludon","item":"Metal Alloy","conditions":{"item":"Điều kiện vùng thường"}}],"kubfu":[{"to":"urshifu","item":"Scroll of Waters","conditions":{"item":"Điều kiện vùng thường"}}],"charcadet":[{"to":"ceruledge","item":"Malicious Armor","conditions":{"item":"Điều kiện vùng thường"}},{"to":"armarouge","item":"Auspicious Armor","conditions":{"item":"Điều kiện vùng thường"}}],"tadbulb":[{"to":"bellibolt","item":"Thunder Stone","conditions":{"item":"Điều kiện vùng thường"}}],"capsakid":[{"to":"scovillain","item":"Fire Stone","conditions":{"item":"Điều kiện vùng thường"}}],"cetoddle":[{"to":"cetitan","item":"Ice Stone","conditions":{"item":"Điều kiện vùng thường"}}]};
 const CARE_ALIAS={
- '':'','':'','':'','':'','':'','':'','':'','':'','':'','':'',
- '':'','':'','kingsrock':'','kings-rock':'','king-s-rock':'',
+ 'kingsrock':"King's Rock",'kings-rock':"King's Rock",'king-s-rock':"King's Rock",'metalcoat':'Metal Coat','metal-coat':'Metal Coat','dragonscale':'Dragon Scale','dragon-scale':'Dragon Scale','upgrade':'Up-Grade','up-grade':'Up-Grade',
  'rare-candy':'Rare Candy','potion':'Potion','super-potion':'Super Potion','hyper-potion':'Hyper Potion','max-potion':'Max Potion','full-restore':'Full Restore','antidote':'Antidote','paralyze-heal':'Paralyze Heal','burn-heal':'Burn Heal','ice-heal':'Ice Heal','awakening':'Awakening','full-heal':'Full Heal','revive':'Revive','max-revive':'Max Revive','ether':'Ether','fresh-water':'Fresh Water','soda-pop':'Soda Pop','lemonade':'Lemonade','moomoo-milk':'Moomoo Milk','energy-powder':'Energy Powder','energy-root':'Energy Root','revival-herb':'Revival Herb','berry-juice':'Berry Juice','sweet-heart':'Sweet Heart','pecha-berry':'Pecha Berry','cheri-berry':'Cheri Berry','rawst-berry':'Rawst Berry','aspear-berry':'Aspear Berry','chesto-berry':'Chesto Berry','lum-berry':'Lum Berry','heal-powder':'Heal Powder','lava-cookie':'Lava Cookie','old-gateau':'Old Gateau','rage-candy-bar':'Rage Candy Bar','casteliacone':'Casteliacone','lumiose-galette':'Lumiose Galette','shalour-sable':'Shalour Sable','big-malasada':'Big Malasada','hp-up':'Hp Up','ＨＰ':'HP','protein':'Protein','iron':'Iron','calcium':'Calcium','zinc':'Zinc','carbos':'Carbos'
 };
 const SPECIAL_ITEM_EVOLUTIONS={
@@ -12792,7 +12791,7 @@ async function showMoveAdjust(id){
   const t=e.target.closest?.('[data-move-tab]');if(t){tab=t.dataset.moveTab;d.querySelectorAll('[data-move-tab]').forEach(b=>b.classList.toggle('on',b===t));filter();return;}
   if(e.target===d||e.target.closest('[data-move-close]')){d.remove();return;}
   const saveBtn=e.target.closest('[data-move-save]');if(!saveBtn||saveBtn.disabled||!d.isConnected||!d.contains(saveBtn))return;
-  const ids=[...d.querySelectorAll('[data-move-pick]:checked')].map(x=>Number(x.dataset.movePick)),names=ids.map(i=>options[i]?.name).filter(Boolean);if(names.length>4){toast('。','warning');return;}let res=null;saveBtn.disabled=true;try{requireTarget(target);await writePkm(pkm=>{const m=findMonByUid(pkm,id);if(!m||JSON.stringify(m.moves)!==JSON.stringify(mon.moves)){res=null;return SKIP_SAVE;}res=applyMoveLoadout(m,names,pkm);return res;});}catch(err){saveBtn.disabled=false;toast('Lưu chiêu thức thất bại: '+(err?.message||err),'warning');return;}if(!res?.ok){saveBtn.disabled=false;toast(res?.reason||'Đội hình。','warning');return;}d.remove();renderPanel();toast(`${monName(findMonByUid(readPkm(),id)||mon)}Chiêu thứcđã cập nhật：${res.moves.join('、')||'Chiêu thức'}。`);});
+  const ids=[...d.querySelectorAll('[data-move-pick]:checked')].map(x=>Number(x.dataset.movePick)),names=ids.map(i=>options[i]?.name).filter(Boolean);if(names.length>4){toast('Chỉ được chọn tối đa 4 chiêu thức.','warning');return;}let res=null;saveBtn.disabled=true;try{requireTarget(target);await writePkm(pkm=>{const m=findMonByUid(pkm,id);if(!m||JSON.stringify(m.moves)!==JSON.stringify(mon.moves)){res=null;return SKIP_SAVE;}res=applyMoveLoadout(m,names,pkm);return res;});}catch(err){saveBtn.disabled=false;toast('Lưu chiêu thức thất bại: '+(err?.message||err),'warning');return;}if(!res?.ok){saveBtn.disabled=false;toast(res?.reason||'Đội hình。','warning');return;}d.remove();renderPanel();toast(`${monName(findMonByUid(readPkm(),id)||mon)}Chiêu thứcđã cập nhật：${res.moves.join('、')||'Chiêu thức'}。`);});
  update();
 }
 function showPendingMovePrompt(id){
@@ -12934,7 +12933,7 @@ function showWorldItem(name,mount,targetMon=null){
  try{requireTarget(target);await writePkm(p=>{
    outcome='';
    const n=Number(p.player.bag[item])||0;if(n<1)return SKIP_SAVE;if(isRepelItem(item)){let anchor=targetUid?p.party.slots.find(x=>x.uid===targetUid):null;if(targetUid&&!anchor)return SKIP_SAVE;if(kind&&!anchor)anchor=lead?.uid?p.party.slots.find(x=>x.uid===lead.uid):p.party.slots.find(x=>hasMon(x)&&x.isLead)||p.party.slots.find(hasMon);if(!anchor)return SKIP_SAVE;const st=latestState()?.state||{},step=travelStepValue(st.steps);if(!activateRepel(p,item,anchor,step))return SKIP_SAVE;outcome=kind===GOLDEN_REPEL?`${item}${monName(anchor)} Lv${Math.floor(Number(anchor.lv)||1)}Gần đâyPokémonCấp độ Lv${Math.floor(Number(anchor.lv)||1)}，； 24 ；Thời gian。`:`${item}（${repelStepsOf(item)} Lv${Math.floor(Number(anchor.lv)||1)} ）`;}
- else if(item===''){p.world.bicycleActive=!p.world.bicycleActive;outcome=p.world.bicycleActive?'':'';}
+ else if(/^(?:Bicycle|Xe đạp)$/i.test(item)){p.world.bicycleActive=!p.world.bicycleActive;outcome=p.world.bicycleActive?'Đã lên Xe đạp.':'Đã cất Xe đạp.';}
  else{const from=placeText(p),to=String(p.world.lastSafeLocation||'');if(!CAVE_LOC_RE.test(from)||!to)return SKIP_SAVE;p.world.escapePending={from,to,at:Date.now()};p.world.location=to;p.player.bag[item]=n-1;if(!p.player.bag[item])delete p.player.bag[item];outcome=`Quay lại${to}`;}});}catch(err){d.remove();toast('Dùng vật phẩm thất bại: '+(err?.message||err),'warning');return;}d.remove();if(outcome){toast(outcome);if(mount?.root?.isConnected){if(isRepelItem(item)){mount.tab='near';mount.nearMode='list';}renderDex(mount);}for(const nearMount of dexMounts)if(nearMount!==mount&&nearMount.tab==='near'&&nearMount.nearMode==='list')renderDex(nearMount);}else toast('。','warning');});
 }
 function installBagDrag(win,root){
