@@ -2498,7 +2498,7 @@ import {AI_TEST_UI_BUILD,legacyDifficultyForTest,profileForTestUI} from './ai-te
       .filter(v => typeof v === 'string').join(' ');
     const deniedDouble = /(?:không dùng|không phải|cấm)\s*(?:đấu đôi|double)/i.test(ruleText);
     const deniedSingle = /(?:không dùng|không phải|cấm)\s*(?:đấu đơn|single)/i.test(ruleText);
-    const strongDouble = /__vi__|\bdoubles?\b|\bdouble\s*(?:battle|format)\b|(?:__vi__|__vi__|__vi__).{0,16}(?:__vi__|__vi__|2)__vi__.{0,16}(?:__vi__|__vi__|__vi__|__vi__)|(?:__vi__|__vi__|2)__vi__.{0,12}(?:__vi__|__vi__|__vi__)/i.test(ruleText);
+    const strongDouble = /đấu đôi|trận đôi|\bdoubles?\b|\bdouble\s*(?:battle|format)\b|2\s*(?:v|vs|đấu)\s*2\s*(?:cùng lúc|đồng thời|đôi)/i;
     const saysSingle = /đấu đơn|\bsingles?\b|\bsingle\s*(?:battle|format)\b|\b1\s*(?:v|vs)\s*1\b/i.test(ruleText);
     if (strongDouble && !deniedDouble) return true;
     if (saysSingle && !deniedSingle) return false;

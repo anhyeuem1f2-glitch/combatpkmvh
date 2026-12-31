@@ -1342,7 +1342,7 @@ function ensureFriendship(mon){let changed=false;if(!isObj(mon.friendship)){mon.
 const FRIENDSHIP_SCHEMA_VERSION=2;
 function migrateFriendshipDefaults(pkm){if(!isObj(pkm.integration))pkm.integration={};if(Number(pkm.integration.friendshipSchema)>=FRIENDSHIP_SCHEMA_VERSION)return false;for(const mon of [...(pkm.party?.slots||[]),...(pkm.party?.box||[])]){if(!hasMon(mon))continue;if(!isObj(mon.friendship))mon.friendship={};const f=mon.friendship;if(Object.hasOwn(f,'avs')){f.official=legacyFriendshipValue(f);delete f.avs;}else if(f.official==null||f.official===''){f.official=FRIENDSHIP_DEFAULT;}}pkm.integration.friendshipSchema=FRIENDSHIP_SCHEMA_VERSION;return true;}
 
-const FRIENDSHIP_INTERACTION_RE=/(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)/;
+const FRIENDSHIP_INTERACTION_RE=/(?:vuốt ve|xoa đầu|ôm chầm|ôm lấy|chải lông|cho ăn|đút ăn|tặng quà|khen ngợi|cổ vũ|chơi đùa|chăm sóc|băng bó|tắm rửa|ngủ cùng|đồng hành|tin tưởng|cười vui)/i;
 function hasExplicitPokemonInteraction(body,mon,player){
  const names=[mon?.nickname,mon?.species,mon?.name].map(x=>String(x||'').trim()).filter(Boolean),players=['','',String(player||'').trim()].filter(x=>x&&x!=='{{user}}');
  if(!names.length)return false;
@@ -1350,7 +1350,7 @@ function hasExplicitPokemonInteraction(body,mon,player){
   if(!FRIENDSHIP_INTERACTION_RE.test(clause))return false;
   return names.some(n=>players.some(p=>{
    const ni=clause.indexOf(n),pi=clause.indexOf(p);if(ni<0||pi<0)return false;
-   if(pi<ni){const between=clause.slice(pi+p.length,ni);return /(?:vi|vi|vi|vi|vi|vi|vi|vi|vi|vi|vi)/.test(between)||FRIENDSHIP_INTERACTION_RE.test(between);}
+   if(pi<ni){const between=clause.slice(pi+p.length,ni);return /(?:vuốt ve|xoa đầu|ôm|chải lông|cho ăn|đút|tặng|khen|cổ vũ|chơi đùa|chăm sóc|lau|băng bó)/i.test(between)||FRIENDSHIP_INTERACTION_RE.test(between);}
    return FRIENDSHIP_INTERACTION_RE.test(clause.slice(ni+n.length,pi));
   }));
  }));
@@ -3425,7 +3425,7 @@ function applySync(pkm, mesid, opts = {}) {
   if (names.length) for (const [key, r] of Object.entries(pkm.npcs.records)) {
     if (!isObj(r)) continue;
     const alias = new Set([r.name, String(r.name || '').replace(/__vi__$|__vi__$/, ''), ...(K.NPC_ALIASES[key] || [])].filter(Boolean));
-    if (key === 'meowth' && !names.some(n => /vi|vi|vi/.test(n))) alias.delete('Meowth');
+    if (key === 'meowth' && !names.some(n => /Đội Hỏa Tiễn|Team Rocket|Jessie|James|Musashi|Kojiro/i.test(n))) alias.delete('Meowth');
     if (names.some(n => alias.has(n))) {
       present.push(key);
       if (r.met !== true) { r.met = true; changed = true; }
@@ -5184,7 +5184,7 @@ function dexLove(pkm, st, m) {
   return `<div style="display:flex;align-items:center;margin-bottom:4px"><b>Nhân vật đã quen</b><span class="muted" style="margin-left:6px;font-size:12px">${list.length}/${total}</span><button class="tog ghost" data-love-all="1">${m.loveAll ? 'Chỉ xem nhân vật nữ' : 'Hiện tất cả'}</button></div>
     ${list.length ? list.map(([, r]) => { const v = Math.max(-100, Math.min(100, Number(r.love) || 0)); return `<div class="love-row"><div style="width:84px"><b>${esc(r.name)}</b><br><span class="muted" style="font-size:11px">${esc(r.role || '')}</span></div><div class="love-bar"><i class="${v < 0 ? 'neg' : ''}" style="${v >= 0 ? `left:50%;width:${v / 2}%` : `left:${50 + v / 2}%;width:${-v / 2}%`}"></i></div><div style="width:70px;text-align:right"><b>${v}</b>${r.last ? `<span class="muted" style="font-size:11px"> ${r.last > 0 ? '+' : ''}${esc(r.last)}</span>` : ''}<br><span class="muted" style="font-size:11px">${esc(r.why || '')}</span></div></div>`; }).join('') : `<div class="empty">${total ? 'Chưa quen nhân vật nữ nào, có thể bấm “Hiện tất cả”.' : 'Chưa quen biết ai.'}</div>`}`;
 }
-function locationRegionHint(st,pkm) { const text=[st?.stage,st?.plot,pkm?.world?.stage,pkm?.world?.event].filter(Boolean).join(' ');const m=text.match(/EP(\d{3})/i),n=m?Number(m[1]):0;return /(?:S1[1-8]|vi|vi)/i.test(text)||(n>=118&&n<=275)?'johto':''; }
+function locationRegionHint(st,pkm) { const text=[st?.stage,st?.plot,pkm?.world?.stage,pkm?.world?.event].filter(Boolean).join(' ');const m=text.match(/EP(\d{3})/i),n=m?Number(m[1]):0;return /(?:S1[1-8]|Johto|Thành Đô)/i.test(text)||(n>=118&&n<=275)?'johto':''; }
 function locateNode(loc, hint='') {
   const s=String(loc||'').replace(/(^|[^\d])(19|20|21|40|41)\s*__vi__\s*(?:__vi__|__vi__)/g,(_,prefix,n)=>prefix+n+''), candidates=[];
   const position=name=>{let p=s.lastIndexOf(name);while(p>0&&/^\d/.test(name)&&/\d/.test(s[p-1]))p=s.lastIndexOf(name,p-1);return p;};
@@ -10777,8 +10777,8 @@ function engineConfig(spec, pkm, tag) {
   const entries = rental ? rentalEntries(spec, pkm, cfg, rental) : playerEntries(pkm, { includeFainted: true });
   const fmt = battleFormat(cfg, entries.filter(e => e.hp !== 0).length, { full: !!spec.full }), type = fmt.type;
   const modeHints = [cfg.battleMode, cfg.battleFormat, cfg.mode, cfg.formatType, cfg.format, cfg.rules?.battleMode, cfg.rules?.battleFormat, cfg.rules?.formatMode, cfg.rules?.format, cfg.rules?.mode].filter(Boolean).map(v => String(v).trim().toLowerCase());
-  const explicitDouble = cfg.double === true || cfg.doubles === true || cfg.rules?.double === true || cfg.rules?.doubles === true || modeHints.some(v => /^(double|doubles|doublebattle|double-battle|vi)$/.test(v));
-  const explicitSingle = cfg.single === true || cfg.rules?.single === true || cfg.double === false || cfg.doubles === false || cfg.rules?.double === false || cfg.rules?.doubles === false || modeHints.some(v => /^(single|singles|singlebattle|single-battle|vi)$/.test(v));
+  const explicitDouble = cfg.double === true || cfg.doubles === true || cfg.rules?.double === true || cfg.rules?.doubles === true || modeHints.some(v => /^(double|doubles|doublebattle|double-battle|đấu đôi|trận đôi)$/i.test(v));
+  const explicitSingle = cfg.single === true || cfg.rules?.single === true || cfg.double === false || cfg.doubles === false || cfg.rules?.double === false || cfg.rules?.doubles === false || modeHints.some(v => /^(single|singles|singlebattle|single-battle|đấu đơn|trận đơn)$/i.test(v));
   const ruleText = [cfg.rule, cfg.rules?.rule, cfg.rules?.text, cfg.rules?.description, cfg.rules?.battleRule, cfg.battleRule, cfg.formatDescription, cfg.description, cfg.intro, cfg.title, cfg.rules?.tag, cfg.rules?.label].filter(v => typeof v === 'string').join(' ');
   const deniedDouble = /(?:không phải|không|phi|cấm|not|no)\s*(?:đấu đôi|double)/i.test(ruleText);
   const deniedSingle = /(?:không phải|không|phi|cấm|not|no)\s*(?:đấu đơn|single)/i.test(ruleText);

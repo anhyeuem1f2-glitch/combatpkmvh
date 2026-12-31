@@ -11,11 +11,11 @@ window.KantoInk.periodCue=function(line,recognize){
    const part=window.KantoPixelEnv.timeFromClock(clock);
    return part?pre+words[part]:all;
  });
- text=text.replace(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__(?:__vi__?__vi__|__vi__)|(?:__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__)(?:__vi__|__vi__)__vi__|__vi__|__vi__|__vi__|__vi__/g,' ')
-   .replace(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__|__vi__/g,'Ban đêm')
-   .replace(/__vi__|__vi__|__vi__|__vi__|__vi__|__vi__(?:__vi__|__vi__|__vi__|__vi__)__vi__|__vi__/g,'Sáng sớm')
-   .replace(/__vi__|__vi__|__vi__/g,'Ban ngày')
-   .replace(/__vi__|__vi__|__vi__/g,'Hoàng hôn');
+ text=text.replace(/(?:trong mơ|hồi tưởng|ký ức|kể lại|nhớ lại)/gi,' ')
+   .replace(/(?:nửa đêm|đêm khuya|đêm tối|tối muộn|khuya khoắt)/gi,'Ban đêm')
+   .replace(/(?:rạng sáng|tảng sáng|bình minh|sáng sớm|hừng đông)/gi,'Sáng sớm')
+   .replace(/(?:giữa trưa|buổi trưa|chính ngọ)/gi,'Ban ngày')
+   .replace(/(?:chiều tà|chạng vạng|xế chiều|mặt trời lặn)/gi,'Hoàng hôn');
  const mark=recognize(text);
  if(!mark)return null;
  // A return to light does not on its own create a map jump or reset the weather.
