@@ -2427,18 +2427,37 @@ function placeMon(pkm, mon) {
   }
   delete mon.slot; mon.isLead = false; pkm.party.box.push(mon); try { setHpRegenBaseline(pkm, mon); } catch (_) {} return 'Hộp PC (Viện nghiên cứu Oak)';
 }
-function makeStarter(species, nickname, mode, choice='', plan=null) {
-  const s = K.STARTERS[species],id=speciesId(species);
-  if(!s)throw new Error('Pokémon khởi đầu không xác định');
-  const sex=choice===''?PKMGender.normalize(s.gender):choice===''?PKMGender.roll(id):PKMGender.normalize(choice);
-  if(!PKMGender.allowed(id,sex))throw new Error('Giới tính Pokémon khởi đầu không khớp loài, vui lòng chọn lại.');
+const LOCAL_STARTERS = {
+  ...(K.STARTERS || {}),
+  ...(OPENING.REGION_STARTERS || {}),
+  Bulbasaur: {ability: 'Overgrow', moves: ['Tackle', 'Growl', 'Vine Whip', null], gender: 'M', desc: 'Cỏ/Độc · Điềm tĩnh đáng tin cậy, hạt giống trên lưng hấp thụ ánh nắng để lớn lên.'},
+  Charmander: {ability: 'Blaze', moves: ['Scratch', 'Growl', 'Ember', null], gender: 'M', desc: 'Lửa · Nhiệt huyết mạnh mẽ, ngọn lửa trên đuôi thể hiện sức khỏe và cảm xúc.'},
+  Squirtle: {ability: 'Torrent', moves: ['Tackle', 'Tail Whip', 'Water Gun', null], gender: 'M', desc: 'Nước · Linh hoạt thông minh, có thể rụt vào mai để phòng thủ rồi phun nước phản công.'},
+  Pikachu: {ability: 'Static', moves: ['Thunder Shock', 'Growl', 'Tail Whip', 'Quick Attack'], gender: 'M', desc: 'Điện · Lanh lợi nhưng hơi bướng bỉnh, tích trữ điện năng trong hai túi má.'},
+  Rattata: {ability: 'Run Away', moves: ['Tackle', 'Tail Whip', 'Quick Attack', null], gender: 'M', desc: 'Thường · Nhanh nhẹn cảnh giác, răng cửa sắc bén và phản xạ cực nhanh.'},
+  Pidgey: {ability: 'Keen Eye', moves: ['Tackle', 'Sand Attack', 'Gust', null], gender: 'M', desc: 'Thường/Bay · Ôn hòa nhưng giỏi định hướng, vỗ cánh tạo gió cát đẩy lùi đối thủ.'},
+  'Nidoran-F': {ability: 'Poison Point', moves: ['Growl', 'Scratch', 'Tail Whip', null], gender: 'F', desc: 'Độc · Hiền lành nhưng khi bị đe dọa sẽ dựng gai độc nhỏ để tự vệ.'},
+  Eevee: {ability: 'Run Away', moves: ['Tackle', 'Tail Whip', 'Helping Hand', 'Sand Attack'], gender: 'M', desc: 'Thường · Cấu trúc gen không ổn định, ẩn chứa vô hạn khả năng tiến hóa.'},
+};
+function starterSpec(species) {
+  if (LOCAL_STARTERS[species]) return LOCAL_STARTERS[species];
+  const sp = typeof SPECIES !== 'undefined' ? SPECIES[species] : null;
+  if (!sp) return null;
+  const mv = [...new Set((sp.learn || []).filter(([lv]) => lv <= 5).map(([, m]) => m))].slice(-4);
+  return { ability: sp.abilities?.[0] || null, moves: [...mv, null, null, null, null].slice(0, 4), gender: PKMGender.roll(sp.id) || 'M', desc: '' };
+}
+function makeStarter(species, nickname, mode, choice='Mặc định', plan=null) {
+  const s = starterSpec(species), id = speciesId(species);
+  if (!s) throw new Error('Pokémon khởi đầu không xác định');
+  const sex = (!choice || choice === 'Mặc định') ? PKMGender.normalize(s.gender) : (choice === 'Ngẫu nhiên theo tỷ lệ') ? PKMGender.roll(id) : PKMGender.normalize(choice);
+  if (!PKMGender.allowed(id, sex)) throw new Error('Giới tính Pokémon khởi đầu không khớp loài, vui lòng chọn lại.');
   const mon = emptySlot(1);
   Object.assign(mon, {
     name: species, species, nickname: nickname || null, gender: sex, lv: 5, quality: 'medium',
     nature: K.NATURES[Math.floor(Math.random() * K.NATURES.length)], ability: selectSpeciesAbility(species, null, Math.random), isLead: true, isAce: false,
-    moves: s.moves.slice(), ball: 'Poké Ball', uid: uid(), friendship: { official: FRIENDSHIP_STARTER_BASE },
-    met: plan?.met || (mode === 'Chế độ Sandbox' ? '1997 522Viện nghiên cứu · Giáo sư Okido' : '1997 522Viện nghiên cứu，Giáo sư Okido'),
-    notes: plan?.notes || (mode === 'Chế độ Satoshi' ? 'Giáo sư Okido · Pokémon · Poké Ball' : 'Giáo sư Okido · Pokémon'),
+    moves: [...(s.moves || []), null, null, null, null].slice(0, 4), ball: 'Poké Ball', uid: uid(), friendship: { official: FRIENDSHIP_STARTER_BASE },
+    met: plan?.met || (mode === 'Chế độ Sandbox' ? '22/05/1997 · Sân sau Viện nghiên cứu Okido' : '22/05/1997 · Viện nghiên cứu Okido, Giáo sư Okido trao tặng'),
+    notes: plan?.notes || (mode === 'Chế độ Satoshi' ? 'Pokémon khởi đầu từ Giáo sư Okido' : 'Pokémon khởi đầu do Giáo sư trao tặng'),
   });
   mon.quality = null; ensureIndividual(mon); 
   return mon;
@@ -4562,9 +4581,9 @@ function renderSetup(el) {
       body = head('04', 'CHOOSE YOUR PARTNER', 'Chọn bạn đồng hành đầu tiên', esc(note)) + waysBar +
         `<div class="pko-starters c${list.length}">${list.map(n => { const x = openMon(n); return `<button class="pko-starter ${S.starter === n ? 'on' : ''}" data-act="starter" data-v="${n}" style="--c:${openSoft(x)}">
           <span class="pko-st-no">No.${openNo(x)}</span><span class="pko-st-art">${openArt(n)}</span>
-          <b>${esc(dispSpecies(n))} <small>Lv${ash && S.region !== 'Kanto' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</small></b><span class="pko-st-types">${typeChips(n)}</span><span class="pko-st-desc">${esc(K.STARTERS[n]?.desc || '')}</span><span class="pko-check">✓</span></button>`; }).join('')}</div>
+          <b>${esc(dispSpecies(n))} <small>Lv${ash && S.region !== 'Kanto' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</small></b><span class="pko-st-types">${typeChips(n)}</span><span class="pko-st-desc">${esc(LOCAL_STARTERS[n]?.desc || '')}</span><span class="pko-check">✓</span></button>`; }).join('')}</div>
         <div class="pko-nick"><label class="pko-f">Biệt danh <small>Tùy chọn</small></label><input class="pko-in" type="text" data-f="nickname" maxlength="12" placeholder="Để trống sẽ gọi là ${esc(S.starter)}" value="${esc(S.nickname)}"></div>
-        <div class="pko-nick"><label class="pko-f">Giới tính đồng hành <small>Mặc định giữ thiết lập gốc</small></label>${genderSelect}<div class="pko-note">Mặc định: ${esc(PKMGender.label(K.STARTERS[S.starter]?.gender))}. Bạn có thể chọn giới tính hợp lệ hoặc rút ngẫu nhiên theo tỷ lệ loài khi bắt đầu; không ảnh hưởng Pokémon cũ.</div></div>
+        <div class="pko-nick"><label class="pko-f">Giới tính đồng hành <small>Mặc định giữ thiết lập gốc</small></label>${genderSelect}<div class="pko-note">Mặc định: ${esc(PKMGender.label(LOCAL_STARTERS[S.starter]?.gender))}. Bạn có thể chọn giới tính hợp lệ hoặc rút ngẫu nhiên theo tỷ lệ loài khi bắt đầu; không ảnh hưởng Pokémon cũ.</div></div>
         ${ash && S.region !== 'Kanto' ? `<div class="pko-note"><b>Đội hình nguyên tác lúc này (tự nạp khi đăng ký)</b><br>Mang theo: ${OPENING.ASH_ROSTER[S.region].party.map(([n, lv]) => esc(dispSpecies(n)) + ' Lv' + lv).join(', ')}<br>Viện Okido (PC): ${OPENING.ASH_ROSTER[S.region].box.map(([n, lv]) => esc(dispSpecies(n)) + ' Lv' + lv).join(', ')}</div>` : ''}`;
     }
     if (S.mode === 'Chế độ Sandbox') body += customEditor();
@@ -4575,7 +4594,7 @@ function renderSetup(el) {
     const sub = egg ? (kantoAsh ? 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pokémon nở từ trứng vào đội hình, Pikachu vẫn được đăng ký trước, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.' : 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pokémon nở từ trứng vào đội hình, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.')
       : chosen ? 'Sau khi xác nhận, danh sách tùy chỉnh bên dưới sẽ được ghi vào Đội hình và Hộp PC, rồi gửi tin nhắn mở đầu.' : kantoAsh ? 'Sau khi xác nhận sẽ đăng ký trước Pikachu; sau đó bạn xác nhận có cho vào đội hình hay không.' : ash ? 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, Pikachu và các đồng hành nguyên tác thời điểm này được ghi vào Đội hình & Hộp PC, rồi tự động gửi tin nhắn đầu tiên.' : 'Sau khi xác nhận: hồ sơ sẽ lưu vào biến, đồng hành khởi đầu vào đội hình, và tự động gửi tin nhắn đầu tiên để bắt đầu hành trình.';
     body = head('05', 'READY TO GO', 'Mọi thứ đã sẵn sàng, lên đường thôi!', sub) +
-      `<div class="pko-confirm"><div class="pko-cf-partner" style="--c:${openSoft(px)}">${openArt(p)}<b>${esc(reviewNick ? reviewNick + ' (' + dispSpecies(p) + ')' : dispSpecies(p))}</b><span>${typeChips(p)} Lv${chosen ? Number(chosen.level) : !egg && ash && S.region !== 'Kanto' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</span><span>${egg ? '🥚 Nở trứng · ' : ''}：${esc(chosen ? (chosen.gender===''?'':chosen.gender) : S.starterGender === '' ? '（' + PKMGender.label(K.STARTERS[S.starter]?.gender) + '）' : S.starterGender)}</span></div>${license}</div>
+      `<div class="pko-confirm"><div class="pko-cf-partner" style="--c:${openSoft(px)}">${openArt(p)}<b>${esc(reviewNick ? reviewNick + ' (' + dispSpecies(p) + ')' : dispSpecies(p))}</b><span>${typeChips(p)} Lv${chosen ? Number(chosen.level) : !egg && ash && S.region !== 'Kanto' ? OPENING.ASH_ROSTER[S.region].party[0][1] : 5}</span><span>${egg ? '🥚 Nở trứng · ' : ''}：${esc(chosen ? (chosen.gender===''?'':chosen.gender) : S.starterGender === '' ? '（' + PKMGender.label(LOCAL_STARTERS[S.starter]?.gender) + '）' : S.starterGender)}</span></div>${license}</div>
       <div class="pko-cf-list"><span>🗺️ Vùng ${esc(dispRegion(S.region))}</span><span>${OPEN_MODES[S.mode].icon} ${esc(dispMode(S.mode))}</span>${ways ? `<span>${egg ? '🥚 Tự chọn từ trứng' : ash ? '🧪 Khởi đầu nguyên tác' : '🧪 Khởi đầu Starter'}</span>` : ''}<span>🎒 Poké Ball ×10 · Potion ×20 · Revive ×5 · Ether ×5</span><span>💴 10,000 ₽</span>${r.dex ? `<span>📕 ${esc(r.dex)}</span>` : ''}<span>🕖 ${esc(o.time)}</span><span>📍 ${esc(o.loc)}</span>${S.mode === 'Chế độ Đồng hành' ? `<span>${S.ashNpc === 'Satoko' ? 'Đồng hành: ♀ Satoshi (bản nữ)' : 'Đồng hành: ♂ Ash (nguyên tác)'}</span>` : ''}</div>
       <div class="pko-scene"><div class="pko-scene-art" style="background-image:url('${OIMG(o.art)}')"></div><div class="pko-scene-txt"><h4>Mở đầu · ${esc(o.title)}</h4><div class="m">${esc(o.time)} · ${esc(o.loc)}</div>${o.text.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>
       ${S.error ? `<div class="pko-err">${esc(S.error)}</div>` : ''}`;
@@ -4604,7 +4623,7 @@ function drawOpenHatch(el) {
   const box = el.querySelector('[data-hatch]'); if (!box) return;
   const S = setupState, x = S.egg ? openMon(S.egg) : null;
   box.innerHTML = `<div class="pko-hatch" style="--c:${x ? openSoft(x) : '#c9a36b'}"><div class="pko-hatch-scene" style="background-image:url('${OIMG('start-egg')}')"><em>🥚 Nở sáng nay</em></div>
-    <div class="pko-hatch-body">${x ? `${openArt(x.n)}<span class="pko-hatch-no">No.${openNo(x)}${x.g ? ' · ' + OPENING.GEN_ZH[x.g] : ''}</span><b>${esc(dispSpecies(x.n))} <small>Lv5</small></b><span class="pko-st-types">${typeChips(x.n)}</span><p>${esc(K.STARTERS[x.n]?.desc || '。')}</p>`
+    <div class="pko-hatch-body">${x ? `${openArt(x.n)}<span class="pko-hatch-no">No.${openNo(x)}${x.g ? ' · ' + OPENING.GEN_ZH[x.g] : ''}</span><b>${esc(dispSpecies(x.n))} <small>Lv5</small></b><span class="pko-st-types">${typeChips(x.n)}</span><p>${esc(LOCAL_STARTERS[x.n]?.desc || '。')}</p>`
       : `<span style="font-size:64px;line-height:116px">🥚</span><b>Chưa chọn</b><p>Nếu chọn dạng tiến hóa, quả trứng sẽ nở ra dạng cơ bản của nó.</p>`}</div></div>`;
   const nick = el.querySelector('[data-f="nickname"]'); if (nick) nick.placeholder = x ? 'Để trống sẽ gọi là ' + dispSpecies(x.n) : 'Hãy chọn 1 Pokémon trước';
   const go = el.querySelector('.pko-foot .pko-go'); if (go) go.disabled = !x || S.busy;
@@ -4678,7 +4697,7 @@ function makeCustomSetupMon(p, index, box = false) {
   const moves = [...new Set(eligible)].slice(-4);
   // An evolved/form-only species may have no level-appropriate native moves; use its earliest native moves.
   if (!moves.length) moves.push(...[...new Set(data.learn.map(([,m])=>m))].slice(0,4));
-  if (!moves.length && K.STARTERS[p.name]) moves.push(...K.STARTERS[p.name].moves.slice(0,4));
+  if (!moves.length && LOCAL_STARTERS[p.name]) moves.push(...LOCAL_STARTERS[p.name].moves.slice(0,4));
   Object.assign(mon, {name:p.name, species:p.name, nickname:String(p.nickname || '').trim().slice(0,20) || null,
     lv, gender,
     nature:p.nature === '' ? rollNature() : p.nature,
@@ -4697,7 +4716,7 @@ function openingMoves(species, lv) {
   const damaging = MOVE_CARD_DATA ? mid => { const r = MOVE_CARD_DATA[mid]; return !!r && !!r[1] && r[1] !== 'Trạng thái' && r[1] !== 'Status' && r[1] !== '变化'; } : null;
   let moves = Array.isArray(rows) ? OPENING.movesAtLevel(rows.map(r => ({ level: r.level, move: r.move, name: ZH?.moves?.[r.move] || MOVE_ZH_BY_ID[r.move] || r.name })), lv, damaging) : [];
   if (!moves.length) moves = [...new Set((eggData(species)?.learn || []).filter(([l]) => l <= lv).map(([, m]) => m))].slice(-4);
-  if (!moves.length && K.STARTERS[species]) moves = K.STARTERS[species].moves.filter(Boolean);
+  if (!moves.length && LOCAL_STARTERS[species]) moves = LOCAL_STARTERS[species].moves.filter(Boolean);
   return moves;
 }
 function makeOpeningMon(species, { lv = 5, nickname = '', genderChoice = 'Ngẫu nhiên theo tỷ lệ', met = '', notes = '', box = false } = {}) {
